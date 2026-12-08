@@ -1,452 +1,499 @@
-@import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap');
 
-/* 基本設定 */
-*{
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
+/* ========================================
+   P3｜探探生命樹
+   全站共用樣式由 common.css 管理
+======================================== */
+
+/* 頁面基本設定 */
+.p3-page {
+    padding-top: var(--header-height, 100px);
+    width: 100%;
+    min-height: 100vh;
 }
 
-html,
-body{
-    overflow-x: hidden;
-}
+/* ========================================
+   大樹 Hero：滿版橫條
+======================================== */
 
-body{
-    font-family: "Chiron GoRound TC", sans-serif;
-    font-size: 1.2rem;
+.hero-tree {
+    width: 100%;
     background: #f0ead2;
-    color: rgba(108,88,76,1);
-}
-
-/* header：和首頁 NAV 一樣 */
-header{
-    position: fixed;
-    top: 0;
-    width: 100%;
-    height: 100px;
-    z-index: 1000;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    background: rgb(247,252,236);
-}
-
-/* logo */
-.logo{
-    width: 70px;
-    background: none;
-    margin-left: 0;
-}
-
-.logo img{
-    width: 100%;
-    display: block;
-}
-
-nav{
-    flex: 1;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 24px;
-
-    padding-right: 36px;
-    background: none;
-
-    white-space: nowrap;
-}
-
-nav a{
-    display: block;
-    padding: 0;
-    text-decoration: none;
-    color: rgba(108,88,76,1);
-    font-weight: bold;
-    font-size: 1.05em;
-    transition: transform 0.3s ease;
-    background: none;
-}
-
-nav a:hover{
-    text-decoration: underline;
-    color: rgba(108,88,76,1);
-    font-weight: 800;
-    transform: scale(1.08);
-    background: none;
-}
-
-/* 隱藏 checkbox */
-#nav-toggle{
-    display: none;
-}
-
-/* 桌機版不顯示三條線 */
-.nav-btn{
-    display: none;
-}
-
-/* 頁面標題區 */
-.page-title{
-    width: 78%;
-    max-width: 1200px;
-    margin: 115px auto 45px;
-    text-align: center;
-
-    background: rgba(108,88,76,0.52);
-    padding: 34px 58px;
-    border-radius: 32px;
-
-    animation: fadeUp 1.5s ease-out forwards;
-    opacity: 0;
-}
-
-.page-title h1{
-    margin: 0 0 16px;
-    font-size: 42px;
-    color: rgba(108,88,76,1);
-
-    animation-name: fadeUp;
-    animation-duration: 1.5s;
-    animation-fill-mode: forwards;
-    animation-timing-function: ease-out;
-    opacity: 0;
-}
-
-.page-title p{
-    margin: 0 auto;
-    max-width: 980px;
-    font-size: 20px;
-    line-height: 1.8;
-    color: rgba(108,88,76,1);
-
-    animation-name: fadeUp;
-    animation-duration: 1.8s;
-    animation-delay: 0.3s;
-    animation-fill-mode: forwards;
-    animation-timing-function: ease-out;
-    opacity: 0;
-}
-
-/* 動畫設定 */
-@keyframes fadeUp{
-    from{
-        opacity: 0;
-        transform: translateY(35px);
-    }
-
-    to{
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* 左右兩半版面 */
-.intro-layout{
-    width: 88%;
-    max-width: 1400px;
-    margin: 0 auto 60px;
-
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 32px;
-    align-items: start;
-}
-
-/* 左半 */
-.intro-left{
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-}
-
-/* 資訊卡片 */
-.info-card{
-    background: #fefae0;
-    border-radius: 24px;
-    padding: 28px 34px;
-    box-shadow: 0 8px 20px rgba(108,88,76,0.10);
-    transition: 0.35s ease;
-}
-
-.info-card:hover{
-    transform: translateY(-4px);
-    box-shadow: 0 14px 28px rgba(108,88,76,0.16);
-}
-
-.info-card h2{
-    font-size: 28px;
-    margin-bottom: 12px;
-    color: rgba(108,88,76,1);
-}
-
-.info-card p{
-    font-size: 18px;
-    line-height: 1.9;
-    color: rgba(108,88,76,1);
-}
-
-/* 第一張研究邀請卡片 */
-.main-invite-card{
-    background: rgba(108,88,76,0.16);
-}
-
-.main-invite-card h2{
-    font-size: 30px;
-}
-
-.main-invite-card p{
-    margin-bottom: 12px;
-}
-
-.main-invite-card p:last-child{
-    margin-bottom: 0;
-}
-
-.contact-card p{
-    line-height: 2;
-}
-
-/* 問卷按鈕區 */
-.start-area{
-    margin-top: 8px;
-    padding: 34px 28px;
-    text-align: center;
-    background: rgba(108,88,76,0.16);
-    border-radius: 28px;
-}
-
-.start-area p{
-    font-size: 18px;
-    line-height: 1.9;
-    margin-bottom: 24px;
-    color: rgba(108,88,76,1);
-}
-
-/* 兩個同意按鈕外層 */
-.btn-group{
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 22px;
-    flex-wrap: wrap;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
 }
 
-/* 按鈕共用樣式 */
-.start-btn{
-    display: inline-block;
-    padding: 18px 36px;
-    color: #fefae0;
-    text-decoration: none;
-    font-size: 19px;
-    font-weight: bold;
-    border-radius: 999px;
-    transition: 0.35s ease;
-    min-width: 280px;
-}
-
-/* 紙本問卷按鈕 */
-.paper-btn{
-    background: rgba(108,88,76,1);
-}
-
-/* 電子問卷按鈕 */
-.online-btn{
-    background: #a98467;
-}
-
-.paper-btn:hover,
-.online-btn:hover{
-    background: rgba(72,54,43,1);
-    color: #fefae0;
-    transform: translateY(-4px);
-    box-shadow: 0 12px 22px rgba(108,88,76,0.25);
-}
-
-/* 右半 */
-.intro-right{
-    position: sticky;
-    top: 130px;
-}
-
-/* 海報框 */
-.poster-box{
-    background: #fefae0;
-    border-radius: 28px;
-    padding: 22px;
-    box-shadow: 0 10px 24px rgba(108,88,76,0.12);
-}
-
-.poster-box img{
+.hero-tree img {
     width: 100%;
+    height: 320px;
+    object-fit: cover;
+    object-position: center center;
     display: block;
-    border-radius: 16px;
+    border-radius: 0;
+    box-shadow: none;
 }
 
-/* footer */
-footer{
-    clear: both;
+/* ========================================
+   生命樹探索進度
+======================================== */
+
+.p3-page .life-progress {
+    width: 84%;
+    max-width: 1180px;
+    margin: 16px auto 0;
+    padding: 14px 24px;
+    background: rgba(254, 250, 224, 0.86);
+    border: 1px solid rgba(169, 132, 103, 0.16);
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(108, 88, 76, 0.06);
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: #6c584c;
+    margin-bottom: 10px;
+}
+
+.progress-track {
     width: 100%;
-    padding: 20px 40px;
+    height: 8px;
+    background: #e0dfce;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #87986a;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* ========================================
+   主要內容區
+======================================== */
+
+.content-wrap {
+    width: 84%;
+    max-width: 1180px;
+    margin: 18px auto 60px;
+}
+
+/* ========================================
+   研究與網站說明
+======================================== */
+
+.research-notice {
+    padding: 30px 40px;
+    border-radius: 28px;
+    background: rgba(254, 250, 224, 0.86);
+    color: #6c584c;
+    line-height: 1.75;
+    box-shadow: 0 8px 24px rgba(108, 88, 76, 0.10);
+    border: 1px solid rgba(169, 132, 103, 0.18);
+}
+
+.research-notice h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+    letter-spacing: 0.3px;
     text-align: center;
-    color: rgba(108,88,76,1);
+    font-weight: 700;
+}
+
+.research-notice p {
+    font-size: 18px;
+    line-height: 1.75;
+    letter-spacing: 0;
+    margin-bottom: 14px;
+}
+
+.research-notice p:last-child {
+    margin-bottom: 0;
+}
+
+.research-notice strong {
+    font-weight: 800;
+}
+
+/* ========================================
+   查看研究與網站完整說明
+======================================== */
+
+.research-details {
+    margin-top: 20px;
+    padding: 18px 22px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.58);
+    color: #6c584c;
+    line-height: 1.75;
+    border: 1px solid rgba(169, 132, 103, 0.16);
+}
+
+.research-details summary {
+    cursor: pointer;
     font-weight: bold;
-    font-size: 14px;
+    font-size: 17px;
+    color: #6c584c;
+    list-style-position: inside;
+    letter-spacing: 0.2px;
+    transition: color 0.3s ease;
+}
+
+.research-details summary:hover {
+    color: #a98467;
+}
+
+.details-content {
+    margin-top: 16px;
+}
+
+.details-content p {
+    font-size: 16px;
+    line-height: 1.75;
+    margin-bottom: 12px;
+    letter-spacing: 0;
+}
+
+.details-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* ========================================
+   生命樹旅程開場
+======================================== */
+
+.survey-intro {
+    margin: 24px auto;
+    padding: 32px 40px;
+    border-radius: 28px;
+    text-align: center;
+    background: rgba(254, 250, 224, 0.84);
+    border: 1px solid rgba(169, 132, 103, 0.16);
+    box-shadow: 0 8px 24px rgba(108, 88, 76, 0.10);
+}
+
+.survey-intro h1 {
+    font-size: 34px;
+    color: #6c584c;
+    margin-bottom: 20px;
+    line-height: 1.4;
+    letter-spacing: 0.3px;
+    font-weight: 700;
+}
+
+.survey-intro p {
+    font-size: 19px;
     line-height: 1.8;
+    color: #6c584c;
+    margin-bottom: 14px;
+    letter-spacing: 0;
 }
 
-/* 平板 */
-@media only screen and (max-width: 1200px){
+/* 小提醒 */
 
-    nav{
-        padding-right: 20px;
+.small-note {
+    max-width: 900px;
+    margin: 22px auto 0;
+    padding: 16px 22px;
+    border-radius: 18px;
+    background: rgba(169, 132, 103, 0.16);
+    font-size: 17px !important;
+    line-height: 1.7 !important;
+    text-align: left;
+}
+
+/* ========================================
+   SurveyCake 問卷
+======================================== */
+
+.surveycake-box {
+    margin-top: 20px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.90);
+    box-shadow: 0 8px 24px rgba(108, 88, 76, 0.12);
+}
+
+.surveycake-box iframe {
+    display: block;
+    width: 100%;
+    height: 760px;
+    border: none;
+}
+
+/* ========================================
+   個人資料暫存提示
+======================================== */
+
+.storage-notice {
+    margin: 22px auto;
+    padding: 16px 22px;
+    background: #e9eddf;
+    color: #65764c;
+    border: 1px solid #d5dfc7;
+    border-radius: 16px;
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.save-status {
+    color: #65764c;
+    text-align: center;
+    font-size: 15px;
+    margin: 16px 0;
+}
+
+/* ========================================
+   生命樹旅程：前往下一站
+======================================== */
+
+.journey-actions {
+    margin: 30px auto 10px;
+    padding: 26px 20px;
+    text-align: center;
+}
+
+.journey-actions h2 {
+    font-size: 25px;
+    color: #6c584c;
+    margin-bottom: 14px;
+}
+
+.journey-actions p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #6c584c;
+    margin-bottom: 22px;
+}
+
+.journey-actions .life-button {
+    display: inline-block;
+    min-width: 240px;
+    max-width: 100%;
+    padding: 15px 30px;
+    background: #79895e;
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(108, 88, 76, 0.12);
+    transition: background 0.3s ease,
+                transform 0.3s ease;
+}
+
+.journey-actions .life-button:hover {
+    background: #65764c;
+    transform: translateY(-3px);
+}
+
+/* ========================================
+   平板版
+======================================== */
+
+@media screen and (max-width: 1100px) {
+
+    .hero-tree img {
+        height: 280px;
     }
 
-    nav a{
-        padding: 20px 18px;
-        font-size: 0.95em;
-    }
-
-    .page-title{
+    .p3-page .life-progress {
         width: 88%;
-        padding: 30px 34px;
+        margin-top: 14px;
     }
 
-    .page-title h1{
-        font-size: 36px;
+    .content-wrap {
+        width: 88%;
+        margin-top: 18px;
     }
 
-    .page-title p{
-        font-size: 18px;
+    .research-notice,
+    .survey-intro {
+        padding: 28px 32px;
     }
 
-    .intro-layout{
-        width: 90%;
-        grid-template-columns: 1fr;
-        gap: 28px;
-    }
-
-    .intro-right{
-        position: static;
-    }
-}
-
-/* 手機版 */
-@media only screen and (max-width: 768px){
-
-    header{
-        height: auto;
-        min-height: 90px;
-        align-items: center;
-        background: rgba(240,234,210,1);
-    }
-
-    .logo{
-        width: 70px;
-    }
-
-    .nav-btn{
-        display: block;
-        padding: 25px 30px;
-        font-size: 36px;
-        color: rgba(108,88,76,1);
-        cursor: pointer;
-        font-weight: bold;
-        line-height: 1;
-    }
-
-    nav{
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        padding: 0;
-        background: rgba(240,234,210,1);
-        text-align: center;
-    }
-
-    nav a{
-        display: block;
-        padding: 18px 0;
-        font-size: 1.1em;
-        border-top: 1px solid rgba(108,88,76,0.25);
-    }
-
-    #nav-toggle:checked ~ nav{
-        display: block;
-    }
-
-    .page-title{
-        width: 90%;
-        margin-top: 130px;
-        padding: 24px 22px;
-    }
-
-    .page-title h1{
+    .research-notice h2 {
         font-size: 28px;
     }
 
-    .page-title p{
+    .survey-intro h1 {
+        font-size: 30px;
+    }
+
+    .survey-intro p {
+        font-size: 18px;
+    }
+
+}
+
+/* ========================================
+   手機版
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    .hero-tree {
+        padding: 0;
+        margin: 0;
+    }
+
+    .hero-tree img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        object-position: center center;
+    }
+
+    /* 探索進度 */
+
+    .p3-page .life-progress {
+        width: 90%;
+        margin: 12px auto 0;
+        padding: 12px 16px;
+        border-radius: 14px;
+    }
+
+    .progress-label {
         font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .progress-track {
+        height: 7px;
+    }
+
+    /* 主要內容 */
+
+    .content-wrap {
+        width: 90%;
+        margin: 14px auto 40px;
+    }
+
+    .research-notice,
+    .survey-intro {
+        padding: 22px 18px;
+        border-radius: 22px;
+    }
+
+    .research-notice h2 {
+        font-size: 24px;
+        margin-bottom: 18px;
+        letter-spacing: 0.2px;
+    }
+
+    .research-notice p {
+        font-size: 15px;
+        line-height: 1.75;
+        margin-bottom: 12px;
+    }
+
+    /* 完整研究說明 */
+
+    .research-details {
+        padding: 14px 16px;
+        border-radius: 16px;
+    }
+
+    .research-details summary {
+        font-size: 16px;
+    }
+
+    .details-content p {
+        font-size: 14.5px;
         line-height: 1.75;
     }
 
-    .intro-layout{
-        width: 90%;
-        grid-template-columns: 1fr;
-        gap: 24px;
-        margin-bottom: 50px;
+    /* 生命樹開場 */
+
+    .survey-intro {
+        margin: 20px auto;
     }
 
-    .info-card{
-        padding: 24px 22px;
-        border-radius: 22px;
+    .survey-intro h1 {
+        font-size: 25px;
+        line-height: 1.45;
+        margin-bottom: 16px;
+        letter-spacing: 0.2px;
     }
 
-    .info-card h2{
+    .survey-intro p {
+        font-size: 16px;
+        line-height: 1.75;
+    }
+
+    .small-note {
+        font-size: 15px !important;
+        padding: 14px 16px;
+        line-height: 1.7 !important;
+        border-radius: 14px;
+    }
+
+    /* SurveyCake */
+
+    .surveycake-box {
+        margin-top: 18px;
+        border-radius: 18px;
+    }
+
+    .surveycake-box iframe {
+        height: 780px;
+    }
+
+    /* 暫存提示 */
+
+    .storage-notice {
+        padding: 14px 16px;
+        font-size: 14px;
+    }
+
+    .save-status {
+        font-size: 14px;
+    }
+
+    /* 下一站 */
+
+    .journey-actions {
+        margin-top: 20px;
+        padding: 22px 10px;
+    }
+
+    .journey-actions h2 {
         font-size: 22px;
     }
 
-    .info-card p{
+    .journey-actions p {
         font-size: 15px;
-        line-height: 1.8;
+        line-height: 1.75;
     }
 
-    .main-invite-card h2{
-        font-size: 23px;
-    }
-
-    .start-area{
-        padding: 28px 20px;
-    }
-
-    .start-area p{
-        font-size: 15px;
-    }
-
-    .btn-group{
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    .start-btn{
-        width: 100%;
+    .journey-actions .life-button {
         min-width: 0;
-        padding: 16px 20px;
+        width: 100%;
+        max-width: 320px;
         font-size: 16px;
-        text-align: center;
+        padding: 14px 20px;
     }
 
-    .poster-box{
-        padding: 16px;
-        border-radius: 22px;
-    }
+}
+/* 探索進度與主要內容區塊等寬 */
 
-    footer{
-        font-size: 12px;
-        padding: 18px 24px;
-    }
+.p3-page .life-progress,
+.p3-page .content-wrap {
+    width: 96%;
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
 }

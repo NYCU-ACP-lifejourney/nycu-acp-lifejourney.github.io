@@ -1,0 +1,842 @@
+/* ========================================
+   P9｜望望生命大樹
+
+   Header / NAV / Footer
+   由 common.css 統一管理
+======================================== */
+
+.p9-page {
+    width: 100%;
+    min-height: 100vh;
+
+    padding-top: var(--header-height, 100px);
+
+    color: #6c584c;
+}
+
+/* ========================================
+   一、主視覺
+======================================== */
+
+.p9-page .hero-tree {
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    background: #f0ead2;
+
+    overflow: hidden;
+}
+
+.p9-page .hero-tree img {
+    display: block;
+
+    width: 100%;
+    height: 320px;
+
+    object-fit: cover;
+    object-position: center center;
+
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* ========================================
+   二、全站探索進度
+======================================== */
+
+.p9-page .life-progress {
+    width: 96%;
+    max-width: none;
+
+    margin: 16px auto 0;
+    padding: 14px 24px;
+
+    background: rgba(254, 250, 224, 0.86);
+
+    border: 1px solid rgba(169, 132, 103, 0.16);
+    border-radius: 18px;
+
+    box-shadow:
+        0 4px 12px rgba(108, 88, 76, 0.06);
+}
+
+.p9-content {
+    width: 96%;
+    max-width: none;
+
+    margin: 18px auto 20px;
+}
+
+/* ========================================
+   三、主要內容區塊
+======================================== */
+
+.journey-review,
+.handbook-section,
+.research-section,
+.privacy-section {
+    width: 100%;
+
+    margin-bottom: 18px;
+    padding: 22px;
+
+    background: rgba(254, 250, 224, 0.9);
+
+    border: 1px solid rgba(169, 132, 103, 0.18);
+    border-radius: 20px;
+
+    box-shadow:
+        0 5px 18px rgba(108, 88, 76, 0.06);
+}
+
+.section-heading {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+
+    border-bottom:
+        1px solid rgba(169, 132, 103, 0.2);
+
+    text-align: center;
+}
+
+.section-heading h1 {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* ========================================
+   四、五張探索成果卡片
+
+   桌面版：五張同一橫列
+======================================== */
+
+.journey-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 12px;
+}
+
+.journey-card {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 0;
+
+    background: #fffdf5;
+    color: #6c584c;
+
+    border: 1px solid #ded5c3;
+    border-radius: 15px;
+
+    font: inherit;
+
+    overflow: hidden;
+
+    cursor: pointer;
+    text-align: center;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.journey-card:hover {
+    transform: translateY(-3px);
+
+    border-color: #a1ae88;
+
+    box-shadow:
+        0 6px 16px rgba(108, 88, 76, 0.12);
+}
+
+.journey-card img {
+    display: block;
+
+    width: 100%;
+    height: 145px;
+
+    object-fit: cover;
+    object-position: center;
+
+    background: #f4f3e6;
+}
+
+.journey-card-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: 16px 10px;
+}
+
+.journey-card-title {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.journey-card-subtitle {
+    display: block;
+
+    margin-bottom: 14px;
+
+    color: #887768;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.journey-status {
+    display: block;
+
+    margin-top: auto;
+    padding: 8px 10px;
+
+    background: #eee9dc;
+    color: #887768;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.journey-status.has-record {
+    background: #e2ead6;
+    color: #53613f;
+}
+
+/* ========================================
+   五、生命探索手冊
+
+   不再顯示任何額外設定欄位
+======================================== */
+
+.handbook-section {
+    padding: 28px 24px;
+
+    text-align: center;
+}
+
+.handbook-section h2 {
+    margin-bottom: 10px;
+
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.handbook-section > p {
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* PDF 按鈕 */
+
+.handbook-actions {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+    max-width: 650px;
+
+    margin: 22px auto 0;
+}
+
+.generate-button {
+    width: 100%;
+    max-width: 360px;
+
+    min-height: 52px;
+
+    padding: 14px 24px;
+
+    border-radius: 25px;
+
+    font-size: 18px;
+}
+
+.pdf-action-row {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    width: 100%;
+}
+
+.pdf-action-row .life-button {
+    min-width: 160px;
+    min-height: 46px;
+
+    padding: 12px 22px;
+
+    border-radius: 25px;
+
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.p9-page button:disabled {
+    opacity: 0.45;
+
+    cursor: not-allowed;
+}
+
+.p9-page .save-status {
+    margin: 12px auto 0;
+
+    color: #65764c;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    text-align: center;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.p9-page .save-status:empty {
+    display: none;
+}
+
+.p9-page .save-status.is-error {
+    color: #98644e;
+}
+
+.share-note {
+    display: block;
+
+    margin-top: 14px;
+
+    color: #887768;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   六、SurveyCake 研究回饋
+======================================== */
+
+.research-section {
+    padding: 26px 24px;
+
+    text-align: center;
+}
+
+.research-section h2 {
+    margin-bottom: 12px;
+
+    font-size: 25px;
+    line-height: 1.5;
+}
+
+.research-section > p {
+    max-width: 850px;
+
+    margin: 0 auto 12px;
+
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.research-section .life-button {
+    margin-top: 8px;
+
+    padding: 14px 24px;
+
+    border-radius: 25px;
+}
+
+.research-section small {
+    display: block;
+
+    margin-top: 14px;
+
+    color: #887768;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.research-section .survey-status {
+    margin: 10px auto 0;
+
+    color: #887768;
+
+    font-size: 13px;
+}
+
+.survey-status:empty {
+    display: none;
+}
+
+/* ========================================
+   七、個人紀錄管理
+
+   預設收合
+======================================== */
+
+.privacy-section {
+    padding: 0;
+
+    overflow: hidden;
+}
+
+.privacy-section summary {
+    padding: 16px 20px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    text-align: center;
+
+    cursor: pointer;
+}
+
+.privacy-content {
+    padding: 8px 24px 20px;
+
+    text-align: center;
+}
+
+.privacy-content p {
+    color: #887768;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.clear-all-button {
+    margin: 14px auto;
+    padding: 12px 20px;
+
+    background: #f3e8dd;
+    color: #98644e;
+
+    border: 1px solid #c9aa94;
+    border-radius: 18px;
+
+    font: inherit;
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+.clear-all-button:hover {
+    background: #ead8cb;
+}
+
+.privacy-content small {
+    display: block;
+
+    color: #887768;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+#privacyStatus {
+    margin-top: 10px;
+
+    font-weight: 600;
+}
+
+#privacyStatus:empty {
+    display: none;
+}
+
+/* ========================================
+   八、個人紀錄檢視視窗
+======================================== */
+
+.review-dialog {
+    position: fixed;
+    inset: 0;
+
+    width: min(950px, 94vw);
+    max-width: 94vw;
+
+    max-height: 90vh;
+    max-height: 90dvh;
+
+    margin: auto;
+    padding: 0;
+
+    background: #fefae0;
+    color: #6c584c;
+
+    border: none;
+    border-radius: 20px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.25);
+
+    overflow: auto;
+
+    font-family: inherit;
+}
+
+.review-dialog::backdrop {
+    background: rgba(50, 43, 37, 0.58);
+}
+
+.dialog-header {
+    position: sticky;
+    top: 0;
+
+    z-index: 5;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 18px 22px;
+
+    background: #f7f4e3;
+
+    border-bottom: 1px solid #ded5c3;
+}
+
+.dialog-header h2 {
+    font-size: 24px;
+    line-height: 1.5;
+}
+
+.dialog-close {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    background: #e8dfcc;
+    color: #6c584c;
+
+    border: none;
+    border-radius: 50%;
+
+    font: inherit;
+    font-size: 28px;
+
+    cursor: pointer;
+}
+
+.dialog-close:hover {
+    background: #dcd0b7;
+}
+
+.dialog-content {
+    padding: 22px;
+}
+
+/* 個人資料區塊 */
+
+.review-block {
+    margin-bottom: 12px;
+    padding: 16px;
+
+    background: #fffdf5;
+
+    border: 1px solid #ded5c3;
+    border-radius: 12px;
+}
+
+.review-block h3 {
+    margin-bottom: 8px;
+
+    color: #65764c;
+
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.review-block p {
+    font-size: 16px;
+    line-height: 1.85;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.review-image {
+    display: block;
+
+    width: 100%;
+    height: auto;
+    max-height: 650px;
+
+    margin: 0 auto;
+
+    object-fit: contain;
+}
+
+.empty-review {
+    padding: 24px 16px;
+
+    color: #887768;
+
+    font-size: 16px;
+    line-height: 1.9;
+
+    text-align: center;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    padding: 0 18px 22px;
+}
+
+/* ========================================
+   九、頁面導覽
+======================================== */
+
+.journey-actions {
+    width: 100%;
+
+    margin: 20px auto 0;
+    padding: 10px 0 20px;
+
+    text-align: center;
+}
+
+.journey-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 14px;
+}
+
+.journey-buttons .life-button {
+    border-radius: 25px;
+}
+
+/* ========================================
+   十、鍵盤操作
+======================================== */
+
+.p9-page button:focus-visible,
+.p9-page a:focus-visible,
+.p9-page summary:focus-visible,
+.review-dialog button:focus-visible,
+.review-dialog a:focus-visible {
+    outline: 2px solid #65764c;
+
+    outline-offset: 3px;
+}
+
+/* ========================================
+   十一、平板版
+======================================== */
+
+@media screen and (max-width: 1100px) {
+
+    .p9-page .hero-tree img {
+        height: 280px;
+    }
+
+    .journey-grid {
+        gap: 10px;
+    }
+
+    .journey-card img {
+        height: 110px;
+    }
+
+    .journey-card-title {
+        font-size: 17px;
+    }
+
+    .journey-card-subtitle {
+        font-size: 13px;
+    }
+
+}
+
+/* ========================================
+   十二、手機版
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    .p9-page .hero-tree img {
+        height: 190px;
+    }
+
+    .p9-page .life-progress {
+        width: 96%;
+
+        margin: 12px auto 0;
+        padding: 12px 16px;
+
+        border-radius: 14px;
+    }
+
+    .p9-content {
+        margin: 14px auto;
+    }
+
+    .journey-review,
+    .handbook-section,
+    .research-section {
+        margin-bottom: 14px;
+        padding: 16px;
+    }
+
+    .section-heading h1,
+    .handbook-section h2,
+    .research-section h2 {
+        font-size: 22px;
+    }
+
+    .journey-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .journey-card img {
+        height: 120px;
+    }
+
+    .handbook-section > p,
+    .research-section > p {
+        font-size: 15px;
+    }
+
+    .dialog-header {
+        padding: 14px 16px;
+    }
+
+    .dialog-header h2 {
+        font-size: 20px;
+    }
+
+    .dialog-content {
+        padding: 14px;
+    }
+
+}
+
+/* ========================================
+   十三、小尺寸手機
+======================================== */
+
+@media screen and (max-width: 480px) {
+
+    .journey-review,
+    .handbook-section,
+    .research-section {
+        padding: 14px;
+    }
+
+    .journey-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .journey-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .journey-card img {
+        height: 100px;
+    }
+
+    .journey-card-content {
+        padding: 12px 8px;
+    }
+
+    .journey-card-title {
+        font-size: 17px;
+    }
+
+    .journey-card-subtitle {
+        font-size: 13px;
+    }
+
+    .journey-status {
+        font-size: 12px;
+    }
+
+    .pdf-action-row {
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+    .pdf-action-row .life-button,
+    .generate-button {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .research-section .life-button {
+        width: 100%;
+        max-width: 340px;
+
+        font-size: 15px;
+    }
+
+    .journey-buttons {
+        flex-direction: column;
+    }
+
+    .journey-buttons .life-button {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .dialog-actions .life-button {
+        padding: 12px 16px;
+
+        font-size: 14px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .journey-card {
+        transition: none;
+    }
+
+}

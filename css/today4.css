@@ -1,886 +1,1565 @@
-@import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap');
 
-/* 基本設定 */
-*{
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-}
+/* ========================================
+   P4｜聊聊重要關係
 
-html,
-body{
-    overflow-x: hidden;
-}
+   四題探索、三層同心圓
+   左右面板等高
+   支援關係圖縮放
 
-body{
-    font-family: "Chiron GoRound TC", sans-serif;
-    font-size: 1.2rem;
-    background: #f0ead2;
-    color: rgba(108,88,76,1);
-}
+   Header / NAV / Footer
+   由 common.css 統一管理
+======================================== */
 
-/* header */
-header{
-    position: fixed;
-    top: 0;
+.p4-page {
     width: 100%;
-    height: 100px;
-    z-index: 1000;
+    min-height: 100vh;
+    padding-top: var(--header-height, 100px);
+    color: #6c584c;
+}
 
+.p4-page [hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   一、Hero 主題圖片
+======================================== */
+
+.p4-page .hero-tree {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #f0ead2;
+}
+
+.p4-page .hero-tree img {
+    display: block;
+    width: 100%;
+    height: 320px;
+
+    object-fit: cover;
+    object-position: center center;
+
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* ========================================
+   二、全站探索進度
+======================================== */
+
+.p4-page .life-progress {
+    width: 96%;
+    max-width: none;
+
+    margin: 16px auto 0;
+    padding: 14px 24px;
+
+    background: rgba(254, 250, 224, 0.86);
+
+    border: 1px solid rgba(169, 132, 103, 0.16);
+    border-radius: 18px;
+
+    box-shadow: 0 4px 12px rgba(108, 88, 76, 0.06);
+}
+
+.p4-content {
+    width: 96%;
+    max-width: none;
+    margin: 18px auto 20px;
+}
+
+/* ========================================
+   三、收合式網頁操作說明
+======================================== */
+
+.relationship-guide {
+    width: 100%;
+    margin-bottom: 18px;
+
+    background: rgba(254, 250, 224, 0.86);
+
+    border: 1px solid rgba(169, 132, 103, 0.18);
+    border-radius: 20px;
+
+    box-shadow: 0 5px 18px rgba(108, 88, 76, 0.06);
+
+    overflow: hidden;
+}
+
+.guide-summary {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 18px 55px;
+
+    list-style: none;
+    cursor: pointer;
+}
+
+.guide-summary::-webkit-details-marker,
+.category-summary::-webkit-details-marker,
+.summary-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.guide-summary::marker,
+.category-summary::marker,
+.summary-details summary::marker {
+    content: "";
+}
+
+.guide-summary:hover {
+    background: rgba(169, 132, 103, 0.08);
+}
+
+.guide-heading {
+    width: 100%;
+    text-align: center;
+}
+
+.guide-heading h1 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 5px;
+}
+
+.guide-heading p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #887768;
+}
+
+.guide-open-text {
+    display: none;
+}
+
+.relationship-guide[open] .guide-open-text {
+    display: block;
+}
+
+.relationship-guide[open] .guide-closed-text {
+    display: none;
+}
+
+.guide-arrow {
+    position: absolute;
+
+    right: 28px;
+    top: 50%;
+
+    width: 12px;
+    height: 12px;
+
+    border-right: 2px solid #6c584c;
+    border-bottom: 2px solid #6c584c;
+
+    transform: translateY(-70%) rotate(45deg);
+
+    transition: transform 0.2s ease;
+}
+
+.relationship-guide[open] .guide-arrow {
+    transform: translateY(-30%) rotate(225deg);
+}
+
+.relationship-guide[open] .guide-summary {
+    border-bottom: 1px solid rgba(169, 132, 103, 0.2);
+}
+
+/* ========================================
+   四、展開後的操作說明
+======================================== */
+
+.relationship-intro {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 55fr)
+        minmax(0, 45fr);
+
+    align-items: center;
+
+    gap: 24px;
+    padding: 20px 32px;
+}
+
+.intro-story {
+    min-width: 0;
+    padding: 10px 20px;
+    text-align: center;
+}
+
+.intro-story h2 {
+    font-size: 24px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.intro-story p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.intro-story .story-note {
+    margin: 12px 0 0;
+
+    font-size: 15px;
+    line-height: 1.7;
+    color: #887768;
+}
+
+.intro-steps {
+    min-width: 0;
+
+    padding: 4px 0 4px 36px;
+
+    border-left: 1px solid rgba(169, 132, 103, 0.3);
+}
+
+.intro-steps h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.step-item span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 27px;
+    height: 27px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #87986a;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.step-item p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   五、主要版面配置
+   左側40%、右側60%
+   左右面板等高
+======================================== */
+
+.relationship-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 40fr)
+        minmax(0, 60fr);
+
+    align-items: stretch;
+
+    width: 100%;
+    gap: 16px;
+}
+
+.explore-panel,
+.relationship-panel {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    padding: 18px;
+
+    background: rgba(254, 250, 224, 0.9);
+
+    border: 1px solid rgba(169, 132, 103, 0.18);
+    border-radius: 18px;
+
+    box-shadow: 0 5px 18px rgba(108, 88, 76, 0.08);
+}
+
+.explore-panel > *,
+.relationship-panel > * {
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+/* 面板標題 */
+
+.panel-heading {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid rgba(169, 132, 103, 0.2);
+}
+
+.panel-heading h2 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+.panel-heading p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #887768;
+}
+
+/* ========================================
+   六、四題探索進度
+======================================== */
+
+.question-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+#questionNumber {
+    color: #65764c;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.question-hint {
+    font-size: 12px;
+    color: #887768;
+}
+
+.question-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.question-step {
+    min-width: 0;
+    min-height: 36px;
+
+    padding: 5px;
+
+    background: #e0dfce;
+    color: #6c584c;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.question-step.has-answer {
+    background: #cbd7b0;
+}
+
+.question-step.active {
+    background: #79895e;
+    color: #ffffff;
+}
+
+.question-step:hover {
+    border-color: #79895e;
+}
+
+/* ========================================
+   七、目前探索問題
+======================================== */
+
+.question-box {
+    margin-bottom: 16px;
+    padding: 15px;
+
+    background: #e9eddf;
+
+    border: 1px solid #d5dfc7;
+    border-radius: 12px;
+
+    scroll-margin-top:
+        calc(var(--header-height, 100px) + 20px);
+}
+
+.question-topic {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #65764c;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.question-box h3 {
+    font-size: 20px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.question-box p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #65764c;
+}
+
+/* ========================================
+   八、六大關係分類
+======================================== */
+
+.category-heading {
+    margin-bottom: 8px;
+}
+
+.category-heading h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.category-heading p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #887768;
+}
+
+.card-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.card-group {
+    min-width: 0;
+
+    background: #fffdf2;
+
+    border: 1px solid rgba(169, 132, 103, 0.2);
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+.card-group[open] {
+    grid-column: 1 / -1;
+}
+
+.category-summary {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 96px;
+
+    padding: 10px 6px;
+    gap: 5px;
+
+    text-align: center;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.category-summary:hover {
+    background: rgba(135, 152, 106, 0.08);
+}
+
+.card-group[open] .category-summary {
+    flex-direction: row;
+    justify-content: flex-start;
+
+    min-height: auto;
+    padding: 12px 14px;
+
+    text-align: left;
+
+    background: #e9eddf;
+
+    border-bottom: 1px solid #d5dfc7;
+}
+
+.category-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 30px;
+    height: 30px;
+
+    background: #e9eddf;
+    border-radius: 9px;
+
+    font-size: 17px;
+}
+
+.category-name {
+    min-width: 0;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.card-group[open] .category-name {
+    flex: 1;
+}
+
+.category-count {
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 11px;
+    font-weight: 400;
+    color: #887768;
+}
+
+.category-arrow {
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    border-bottom: 2px solid #79895e;
+    border-right: 2px solid #79895e;
+
+    transform: rotate(45deg);
+}
+
+.card-group[open] .category-arrow {
+    transform: rotate(225deg);
+}
+
+/* ========================================
+   九、關係牌卡
+======================================== */
+
+.card-bank {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 7px;
+    padding: 10px;
+}
+
+.relation-card {
+    max-width: 100%;
+
+    padding: 8px 13px;
+
+    background: #ffffff;
+    color: #6c584c;
+
+    border: 1px solid #d7cbb8;
+    border-radius: 25px;
+
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.relation-card:hover {
+    background: #eef0e1;
+    border-color: #87986a;
+}
+
+.relation-card.selected {
+    background: #79895e;
+    color: #ffffff;
+    border-color: #79895e;
+}
+
+.relation-card.selected::before {
+    content: "✓ ";
+}
+
+.p4-page button:focus-visible,
+.p4-page summary:focus-visible,
+.p4-page a:focus-visible,
+.circle-scroll:focus-visible {
+    outline: 2px solid #65764c;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   十、第四題專屬選項
+======================================== */
+
+.farewell-options {
+    margin-bottom: 14px;
+    padding: 12px;
+
+    background: #f2eadc;
+
+    border: 1px solid #dfd1bd;
+    border-radius: 12px;
+}
+
+.farewell-options h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.farewell-options p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #887768;
+}
+
+.farewell-options .card-bank {
+    padding: 10px 0 0;
+}
+
+/* ========================================
+   十一、自訂關係人
+======================================== */
+
+.custom-section {
+    margin-bottom: 14px;
+}
+
+.custom-section label {
+    display: block;
+
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.custom-card-area {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto;
+
+    gap: 8px;
+}
+
+.custom-card-area input,
+.farewell-note-area textarea {
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px 12px;
+
+    background: #ffffff;
+    color: #6c584c;
+
+    border: 1px solid #d7cbb8;
+    border-radius: 12px;
+
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.7;
+
+    outline: none;
+}
+
+.custom-card-area input:focus,
+.farewell-note-area textarea:focus {
+    border-color: #87986a;
+
+    box-shadow:
+        0 0 0 3px rgba(135, 152, 106, 0.12);
+}
+
+.custom-card-area input::placeholder,
+.farewell-note-area textarea::placeholder {
+    color: #948678;
+}
+
+.custom-card-area .life-button {
+    padding: 9px 16px;
+
+    font-size: 14px;
+    border-radius: 12px;
+}
+
+/* ========================================
+   十二、本題已選擇的關係
+======================================== */
+
+.selected-area {
+    margin-bottom: 14px;
+    padding: 12px;
+
+    background: #eef0e1;
+
+    border: 1px solid #d5dfc7;
+    border-radius: 14px;
+}
+
+.selected-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.selected-heading h3 {
+    font-size: 15px;
+}
+
+#selectedCount {
+    font-size: 12px;
+    color: #65764c;
+}
+
+.selected-people,
+.farewell-people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.selected-chip {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+    max-width: 100%;
+
+    padding: 5px 8px 5px 10px;
+
+    background: #dce5cf;
+    color: #53613f;
+
+    border: 1px solid #c2ceb0;
+    border-radius: 25px;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.selected-chip > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.remove-chip {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 25px;
+    height: 25px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.5);
+    color: #65764c;
+
+    font: inherit;
+    font-size: 17px;
+
+    cursor: pointer;
+}
+
+.remove-chip:hover {
+    background: #79895e;
+    color: #ffffff;
+}
+
+.empty-selection {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #887768;
+}
+
+/* ========================================
+   十三、告別補充文字
+======================================== */
+
+.farewell-note-area {
+    margin-bottom: 14px;
+}
+
+.farewell-note-area label {
+    display: block;
+
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.7;
+
+    margin-bottom: 8px;
+}
+
+.farewell-note-area label span {
+    font-size: 12px;
+    font-weight: 400;
+    color: #887768;
+}
+
+.farewell-note-area textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* ========================================
+   十四、上一題與下一題
+   固定在左側面板底部
+======================================== */
+
+.question-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.question-navigation .life-button {
+    min-height: 44px;
+
+    padding: 10px 18px;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.question-navigation button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+/* ========================================
+   十五、關係圖縮放工具
+======================================== */
+
+.diagram-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    width: 100%;
+    max-width: 600px;
+
+    margin: 0 auto 10px;
+}
+
+.diagram-toolbar-label {
+    color: #887768;
+    font-size: 13px;
+}
+
+.zoom-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.zoom-buttons button {
+    min-width: 34px;
+    min-height: 34px;
+
+    padding: 6px 10px;
+
+    background: #e9eddf;
+    color: #65764c;
+
+    border: 1px solid #d5dfc7;
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.zoom-buttons button:hover {
+    background: #dce5cf;
+}
+
+.zoom-buttons button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+#zoomLabel {
+    min-width: 48px;
+
+    font-size: 13px;
+    color: #65764c;
+
+    text-align: center;
+}
+
+/* ========================================
+   十六、三層同心圓
+
+   預設完整呈現
+   放大時可以捲動查看
+======================================== */
+
+.circle-scroll {
+    width: 100%;
+    max-width: 600px;
+    max-height: 600px;
+
+    aspect-ratio: 1 / 1;
+
+    margin: 0 auto 10px;
+
+    overflow: auto;
+
+    background: #fffdf5;
+
+    border: 1px solid rgba(169, 132, 103, 0.12);
+    border-radius: 14px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #a1ae88 #f0ead2;
+}
+
+.circle-container {
+    width: 100%;
+    min-width: 0;
+}
+
+.circle-container svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    margin: 0;
+}
+
+.circle-note {
+    margin: 8px 0 12px;
+
+    color: #887768;
+
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* ========================================
+   十七、同心圓圖例
+======================================== */
+
+.circle-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px 12px;
+
+    margin-bottom: 12px;
+    padding: 12px 14px;
+
+    background: #fffdf2;
+    border-radius: 12px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.legend-dot {
+    display: inline-block;
+    flex-shrink: 0;
+
+    width: 15px;
+    height: 15px;
+
+    border: 1px solid rgba(108, 88, 76, 0.2);
+    border-radius: 4px;
+}
+
+/* ========================================
+   十八、完整關係探索結果
+======================================== */
+
+.summary-details {
+    margin-bottom: 12px;
+
+    background: #fffdf2;
+
+    border: 1px solid rgba(169, 132, 103, 0.2);
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+.summary-details summary {
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    background: rgb(247,252,236);
-}
-
-/* logo */
-.logo{
-    width: 70px;
-    background: none;
-    margin-left: 0;
-}
-
-.logo img{
-    width: 100%;
-    display: block;
-}
-
-/* nav */
-nav{
-    flex: 1;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 24px;
-
-    padding-right: 36px;
-    background: none;
-
-    white-space: nowrap;
-}
-
-nav a{
-    display: block;
-    padding: 0;
-    text-decoration: none;
-    color: rgba(108,88,76,1);
-    font-weight: bold;
-    font-size: 1.05em;
-    transition: transform 0.3s ease;
-    background: none;
-}
-nav a:hover{
-    text-decoration: underline;
-    color: rgba(108,88,76,1);
-    font-weight: 800;
-    transform: scale(1.08);
-    background: none;
-}
-
-/* 隱藏 checkbox */
-#nav-toggle{
-    display: none;
-}
-
-/* 桌機版不顯示三條線 */
-.nav-btn{
-    display: none;
-}
-
-/* 頁面標題區 */
-.page-title{
-    width: 78%;
-    max-width: 1200px;
-    margin: 125px auto 45px;
-    text-align: center;
-
-    background: rgba(108,88,76,0.52);
-    padding: 34px 58px;
-    border-radius: 32px;
-
-    animation: fadeUp 1.5s ease-out forwards;
-    opacity: 0;
-}
-
-.page-title h1{
-    margin: 0 0 16px;
-    font-size: 42px;
-    color: rgba(108,88,76,1);
-
-    animation-name: fadeUp;
-    animation-duration: 1.3s;
-    animation-fill-mode: forwards;
-    animation-timing-function: ease-out;
-    opacity: 0;
-}
-
-.page-title p{
-    margin: 0 auto;
-    max-width: 980px;
-    font-size: 20px;
-    line-height: 1.8;
-    color: rgba(108,88,76,1);
-
-    animation-name: fadeUp;
-    animation-duration: 1.6s;
-    animation-delay: 0.3s;
-    animation-fill-mode: forwards;
-    animation-timing-function: ease-out;
-    opacity: 0;
-}
-
-@keyframes fadeUp{
-    from{
-        opacity: 0;
-        transform: translateY(35px);
-    }
-
-    to{
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* 操作說明 */
-.guide-box{
-    width: 82%;
-    max-width: 1350px;
-    margin: 0 auto 34px;
-
-    background: #fefae0;
-    border-radius: 26px;
-    padding: 26px 38px;
-    box-shadow: 0 8px 20px rgba(108,88,76,0.10);
-}
-
-.guide-box h2{
-    font-size: 28px;
-    margin-bottom: 10px;
-}
-
-.guide-box p{
-    font-size: 17px;
-    line-height: 1.8;
-}
-
-.mobile-tip{
-    margin-top: 8px;
-    font-weight: bold;
-    color: #8b5e3c;
-}
-
-/* 顏色圖例 */
-.legend-area{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 18px;
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(108,88,76,0.18);
-}
-
-.legend-item{
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 15px;
-    font-weight: bold;
-}
-
-.legend-dot{
-    width: 18px;
-    height: 18px;
-    display: inline-block;
-    border-radius: 50%;
-}
-
-/* 主遊戲布局 */
-.tree-game-layout{
-    width: 88%;
-    max-width: 1450px;
-    margin: 0 auto 50px;
-
-    display: grid;
-    grid-template-columns: 0.9fr 1.35fr;
-    gap: 30px;
-    align-items: start;
-}
-
-/* 左側牌卡面板 */
-.card-panel{
-    background: #fefae0;
-    border-radius: 28px;
-    padding: 26px;
-    box-shadow: 0 10px 24px rgba(108,88,76,0.12);
-
-    position: sticky;
-    top: 125px;
-}
-
-.panel-title{
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.panel-title h2,
-.tree-title h2{
-    font-size: 32px;
-    margin-bottom: 8px;
-}
-
-.panel-title p,
-.tree-title p{
-    font-size: 16px;
-    line-height: 1.6;
-}
-
-/* 自訂牌卡 */
-.custom-card-area{
-    display: grid;
-    grid-template-columns: 1fr auto;
     gap: 10px;
-    margin-bottom: 18px;
-}
+    padding: 12px 14px;
 
-.custom-card-area input{
-    width: 100%;
-    border: 2px solid rgba(108,88,76,0.25);
-    border-radius: 999px;
-    padding: 12px 16px;
-    background: white;
-    color: rgba(108,88,76,1);
-    font-family: "Chiron GoRound TC", sans-serif;
-    font-size: 15px;
-    outline: none;
-}
+    font-size: 14px;
+    font-weight: 700;
 
-.custom-card-area input:focus{
-    border-color: rgba(108,88,76,0.85);
-}
-
-.custom-card-area button{
-    border: none;
-    border-radius: 999px;
-    padding: 12px 18px;
-    background: rgba(108,88,76,1);
-    color: #fefae0;
-    font-family: "Chiron GoRound TC", sans-serif;
-    font-size: 15px;
-    font-weight: bold;
+    list-style: none;
     cursor: pointer;
-    transition: 0.3s ease;
 }
 
-.custom-card-area button:hover{
-    background: #a98467;
-    transform: translateY(-2px);
+.summary-details summary:hover {
+    background: rgba(135, 152, 106, 0.08);
 }
 
-/* 牌卡區 */
-.card-bank{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    max-height: 680px;
-    overflow-y: auto;
-    padding-right: 6px;
+.summary-arrow {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-bottom: 2px solid #79895e;
+    border-right: 2px solid #79895e;
+
+    transform: rotate(45deg);
 }
 
-/* 關係牌卡 */
-.relation-card{
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-
-    min-width: 88px;
-    padding: 12px 18px;
-
-    color: #fff;
-    border-radius: 999px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: grab;
-    user-select: none;
-
-    transition: 0.25s ease;
-    box-shadow: 0 4px 10px rgba(108,88,76,0.18);
+.summary-details[open] .summary-arrow {
+    transform: rotate(225deg);
 }
 
-.relation-card:hover{
-    filter: brightness(1.08);
-    transform: translateY(-4px);
-}
-
-.relation-card:active{
-    cursor: grabbing;
-}
-
-.relation-card.selected{
-    outline: 4px solid rgba(255,255,255,0.75);
-    transform: translateY(-4px);
-}
-
-/* 分類顏色 */
-.cat-family{
-    background: #bc6c25;
-}
-
-.cat-partner{
-    background: #9c6644;
-}
-
-.cat-children{
-    background: #7f5539;
-}
-
-.cat-relative{
-    background: #b08968;
-}
-
-.cat-friend{
-    background: #6b8e23;
-}
-
-.cat-professional{
-    background: #4f772d;
-}
-
-.cat-self{
-    background: #6c584c;
-}
-
-/* 右側生命樹區 */
-.tree-panel{
-    background: rgba(254,250,224,0.75);
-    border-radius: 30px;
-    padding: 28px;
-    box-shadow: 0 10px 24px rgba(108,88,76,0.10);
-}
-
-.tree-title{
-    text-align: center;
-    margin-bottom: 24px;
-}
-
-/* 生命樹整體 */
-.tree-area{
+.relationship-summary {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+
+    gap: 9px;
+    padding: 12px;
 }
 
-/* 每一層 */
-.tree-layer{
-    background: #fefae0;
-    border-radius: 26px;
-    padding: 22px 24px;
-    box-shadow: 0 6px 16px rgba(108,88,76,0.10);
-    border-left: 12px solid rgba(108,88,76,0.55);
-    transition: 0.3s ease;
+.summary-item {
+    padding: 10px 12px;
+
+    background: #f6f4e8;
+
+    border-left: 6px solid #a1ae88;
+    border-radius: 8px;
 }
 
-.tree-layer:hover{
-    transform: translateY(-3px);
-    box-shadow: 0 12px 24px rgba(108,88,76,0.16);
-}
-
-/* 不同層次顏色 */
-.layer-1{
-    border-left-color: #ccd5ae;
-}
-
-.layer-2{
-    border-left-color: #d4a373;
-}
-
-.layer-3{
-    border-left-color: #a98467;
-}
-
-.layer-4{
-    border-left-color: #8b5e3c;
-}
-
-.layer-5{
-    border-left-color: #6c584c;
-}
-
-/* 層次問題 */
-.layer-question{
-    margin-bottom: 14px;
-}
-
-.layer-number{
-    display: inline-block;
-    margin-bottom: 8px;
-    padding: 5px 14px;
-
-    background: rgba(108,88,76,1);
-    color: #fefae0;
-
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.layer-question h3{
-    font-size: 21px;
-    line-height: 1.5;
-}
-
-/* 拖放區 */
-.drop-zone{
-    min-height: 72px;
-    padding: 14px;
-    border-radius: 18px;
-
-    background: rgba(240,234,210,0.95);
-    border: 2px dashed rgba(108,88,76,0.35);
-
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-
-    transition: 0.25s ease;
-}
-
-.drop-zone.drag-over{
-    background: rgba(204,213,174,0.55);
-    border-color: rgba(108,88,76,0.9);
-    transform: scale(1.01);
-}
-
-/* 已放入層次中的小牌卡 */
-.selected-chip{
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-
-    padding: 10px 14px;
-    border-radius: 999px;
-
-    color: #fff;
-
+.summary-item h4 {
     font-size: 15px;
-    font-weight: bold;
+    margin-bottom: 5px;
 }
 
-.remove-chip{
-    width: 22px;
-    height: 22px;
+.summary-item p {
+    font-size: 15px;
+    line-height: 1.8;
 
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-
-    border-radius: 50%;
-    background: rgba(254,250,224,0.28);
-    color: #fff;
-
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.2s ease;
+    overflow-wrap: anywhere;
 }
 
-.remove-chip:hover{
-    background: #fefae0;
-    color: rgba(108,88,76,1);
-}
+/* ========================================
+   十九、生命最後的告別
+======================================== */
 
-/* 結果區 */
-.result-section{
-    width: 88%;
-    max-width: 1200px;
-    margin: 0 auto 70px;
-
-    background: #fefae0;
-    border-radius: 30px;
-    padding: 34px;
-    box-shadow: 0 10px 24px rgba(108,88,76,0.12);
-    text-align: center;
-}
-
-.result-section h2{
-    font-size: 32px;
+.farewell-result {
     margin-bottom: 12px;
+    padding: 14px;
+
+    background: #f2eadc;
+
+    border: 1px solid #dfd1bd;
+    border-radius: 12px;
 }
 
-.result-section p{
-    font-size: 17px;
-    line-height: 1.8;
-    margin-bottom: 22px;
+.farewell-result h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
 }
 
-.result-buttons{
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-bottom: 22px;
-}
+.farewell-result > p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #887768;
 
-.result-buttons button{
-    border: none;
-    border-radius: 999px;
-    padding: 14px 24px;
-
-    background: rgba(108,88,76,1);
-    color: #fefae0;
-
-    font-family: "Chiron GoRound TC", sans-serif;
-    font-size: 16px;
-    font-weight: bold;
-
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.result-buttons button:hover{
-    background: #a98467;
-    transform: translateY(-3px);
-}
-
-#resultText{
-    width: 100%;
-    min-height: 240px;
-    padding: 20px;
-
-    border: 2px solid rgba(108,88,76,0.25);
-    border-radius: 20px;
-    resize: vertical;
-
-    background: white;
-    color: rgba(108,88,76,1);
-
-    font-family: "Chiron GoRound TC", sans-serif;
-    font-size: 16px;
-    line-height: 1.8;
-}
-
-/* 圖片輸出區：隱藏在畫面外，但 html2canvas 仍可截圖 */
-.capture-area{
-    position: absolute;
-    left: -9999px;
-    top: 0;
-
-    width: 1000px;
-    padding: 36px;
-    border-radius: 24px;
-
-    background: #fffaf0;
-    text-align: left;
-    box-shadow: none;
-}
-
-.capture-header{
-    text-align: center;
-    margin-bottom: 22px;
-}
-
-.capture-header h3{
-    font-size: 28px;
-    color: rgba(108,88,76,1);
     margin-bottom: 8px;
 }
 
-.capture-header p{
-    font-size: 16px;
-    color: rgba(108,88,76,0.85);
-    margin-bottom: 0;
-}
-.capture-date{
-    font-size: 16px;
-    font-weight: bold;
-    color: rgba(108,88,76,0.9);
-    margin-bottom: 10px;
-}
-.capture-content{
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
+.farewell-tag {
+    max-width: 100%;
 
-.capture-block{
-    background: #fefae0;
+    padding: 6px 12px;
+
+    background: #fffdf5;
+    color: #6c584c;
+
+    border: 1px solid #ded0b9;
     border-radius: 20px;
-    padding: 18px 20px;
-    border-left: 8px solid #a98467;
+
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
 }
 
-.capture-block h4{
-    font-size: 18px;
-    margin-bottom: 10px;
-    color: rgba(108,88,76,1);
-    line-height: 1.6;
+.farewell-result-note {
+    margin-top: 10px;
+    padding-top: 10px;
+
+    border-top: 1px solid #ded0b9;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
-.capture-chip-list{
+/* ========================================
+   二十、結果操作按鈕
+   與左側面板底部對齊
+======================================== */
+
+.relationship-panel .result-buttons {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.capture-chip{
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
-    padding: 10px 14px;
-    border-radius: 999px;
-    color: #fff;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.result-buttons .life-button {
+    min-height: 44px;
+
+    padding: 10px 16px;
+
     font-size: 14px;
-    font-weight: bold;
+    line-height: 1.6;
+
+    border-radius: 20px;
 }
 
-.capture-empty{
-    color: rgba(108,88,76,0.7);
-    font-size: 15px;
+.result-buttons button:disabled {
+    opacity: 0.5;
+    cursor: default;
 }
 
-/* 下一頁 */
-.next-area{
-    margin-top: 28px;
-}
+/* 暫存訊息 */
 
-.next-btn{
-    display: inline-block;
-    padding: 16px 42px;
+.p4-page .save-status {
+    margin: 8px 0 0;
 
-    background: #a98467;
-    color: #fefae0;
-    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.6;
 
-    border-radius: 999px;
-    font-size: 18px;
-    font-weight: bold;
-
-    transition: 0.35s ease;
-}
-
-.next-btn:hover{
-    background: rgba(108,88,76,1);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 22px rgba(108,88,76,0.25);
-}
-
-/* footer */
-footer{
-    clear: both;
-    width: 100%;
-    padding: 20px 40px;
+    color: #65764c;
     text-align: center;
-    color: rgba(108,88,76,1);
-    font-weight: bold;
-    font-size: 14px;
-    line-height: 1.8;
+
+    overflow-wrap: anywhere;
 }
 
-/* 平板 */
-@media only screen and (max-width: 1200px){
-
-    nav{
-        padding-right: 20px;
-    }
-
-    nav a{
-        padding: 20px 12px;
-        font-size: 0.85em;
-    }
-
-    .page-title,
-    .guide-box{
-        width: 88%;
-    }
-
-    .tree-game-layout{
-        width: 90%;
-        grid-template-columns: 1fr;
-    }
-
-    .card-panel{
-        position: static;
-    }
-
-    .card-bank{
-        max-height: none;
-    }
+.p4-page .save-status:empty {
+    display: none;
 }
 
-/* 手機 */
-@media only screen and (max-width: 768px){
+.p4-page .save-status.is-error {
+    color: #98644e;
+}
 
-    header{
-        height: auto;
-        min-height: 90px;
-        align-items: center;
-        background: rgba(240,234,210,1);
+@media screen and (min-width: 901px) {
+
+    .relationship-layout:has(.save-status:not(:empty))
+    .explore-panel {
+        padding-bottom: 47px;
     }
 
-    .logo{
-        width: 70px;
+}
+
+/* ========================================
+   二十一、簡潔頁面結尾
+======================================== */
+
+.journey-actions {
+    width: 100%;
+
+    margin: 20px auto 0;
+    padding: 10px 0 20px;
+
+    text-align: center;
+}
+
+.journey-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 14px;
+    margin: 0;
+}
+
+.journey-buttons .life-button {
+    border-radius: 25px;
+}
+
+/* ========================================
+   二十二、平板版
+======================================== */
+
+@media screen and (max-width: 1100px) {
+
+    .p4-page .hero-tree img {
+        height: 280px;
     }
 
-    .nav-btn{
-        display: block;
-        padding: 25px 30px;
-        font-size: 36px;
-        color: rgba(108,88,76,1);
-        cursor: pointer;
-        font-weight: bold;
-        line-height: 1;
+    .p4-page .life-progress {
+        margin-top: 14px;
     }
 
-    nav{
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        padding: 0;
-        background: rgba(240,234,210,1);
-        text-align: center;
+    .p4-content {
+        margin-top: 16px;
     }
 
-    nav a{
-        display: block;
-        padding: 18px 0;
-        font-size: 1.1em;
-        border-top: 1px solid rgba(108,88,76,0.25);
-    }
-
-    #nav-toggle:checked ~ nav{
-        display: block;
-    }
-
-    .page-title{
-        width: 90%;
-        margin-top: 130px;
-        padding: 26px 24px;
-    }
-
-    .page-title h1{
-        font-size: 28px;
-    }
-
-    .page-title p{
-        font-size: 14px;
-        line-height: 1.75;
-    }
-
-    .guide-box{
-        width: 90%;
-        padding: 24px 22px;
-    }
-
-    .guide-box h2{
-        font-size: 22px;
-    }
-
-    .guide-box p{
-        font-size: 15px;
-    }
-
-    .legend-item{
-        font-size: 13px;
-    }
-
-    .tree-game-layout{
-        width: 90%;
-        gap: 24px;
-    }
-
-    .card-panel,
-    .tree-panel,
-    .result-section{
-        padding: 22px;
-        border-radius: 24px;
-    }
-
-    .panel-title h2,
-    .tree-title h2,
-    .result-section h2{
+    .guide-heading h1 {
         font-size: 26px;
     }
 
-    .custom-card-area{
-        grid-template-columns: 1fr;
+    .relationship-intro {
+        padding: 20px 24px;
+        gap: 18px;
     }
 
-    .relation-card{
-        min-width: auto;
-        font-size: 15px;
-        padding: 10px 15px;
+    .intro-story {
+        padding: 10px 12px;
     }
 
-    .tree-layer{
-        padding: 20px 18px;
-        border-left-width: 8px;
+    .intro-story p {
+        font-size: 16px;
     }
 
-    .layer-question h3{
-        font-size: 17px;
+    .intro-steps {
+        padding-left: 24px;
     }
 
-    .drop-zone{
-        min-height: 80px;
-        padding: 12px;
+    .relationship-layout {
+        grid-template-columns:
+            minmax(0, 45fr)
+            minmax(0, 55fr);
+
+        gap: 14px;
     }
 
-    .selected-chip{
-        font-size: 14px;
-    }
-
-    .result-buttons{
-        flex-direction: column;
-    }
-
-    .result-buttons button{
-        width: 100%;
-    }
-
-    #resultText{
-        min-height: 260px;
-        font-size: 15px;
-    }
-
-    .capture-area{
-    position: absolute;
-    left: -9999px;
-    top: 0;
-    width: 1000px;
-    padding: 36px;
-    border-radius: 24px;
-}
-
-    .capture-header h3{
-        font-size: 22px;
-    }
-
-    .capture-header p{
-        font-size: 14px;
-    }
-
-    .capture-block{
+    .explore-panel,
+    .relationship-panel {
         padding: 16px;
     }
 
-    .capture-block h4{
-        font-size: 16px;
-    }
-
-    .capture-chip{
-        font-size: 13px;
-        padding: 8px 12px;
-    }
-
-    .next-btn{
-        width: 100%;
-        font-size: 16px;
-    }
-
-    footer{
+    .category-name {
         font-size: 12px;
-        padding: 18px 24px;
     }
+
+    .category-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 16px;
+    }
+
+    .circle-scroll {
+        max-width: 500px;
+        max-height: 500px;
+    }
+
+    .diagram-toolbar {
+        max-width: 500px;
+    }
+
+}
+
+/* ========================================
+   二十三、手機版
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    .p4-page .hero-tree img {
+        height: 190px;
+    }
+
+    .p4-page .life-progress {
+        width: 96%;
+
+        margin: 12px auto 0;
+        padding: 12px 16px;
+
+        border-radius: 14px;
+    }
+
+    .p4-content {
+        width: 96%;
+        margin: 14px auto;
+    }
+
+    .relationship-guide {
+        margin-bottom: 14px;
+        border-radius: 16px;
+    }
+
+    .guide-summary {
+        padding: 16px 36px;
+    }
+
+    .guide-heading h1 {
+        font-size: 22px;
+    }
+
+    .guide-heading p {
+        font-size: 14px;
+    }
+
+    .guide-arrow {
+        right: 18px;
+        width: 10px;
+        height: 10px;
+    }
+
+    .relationship-intro {
+        grid-template-columns: 1fr;
+
+        padding: 18px;
+        gap: 16px;
+    }
+
+    .intro-story {
+        padding: 4px 0;
+    }
+
+    .intro-story h2 {
+        font-size: 21px;
+        margin-bottom: 12px;
+    }
+
+    .intro-story p {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    .intro-story .story-note {
+        font-size: 14px;
+    }
+
+    .intro-steps {
+        padding: 16px 0 0;
+
+        border-left: none;
+
+        border-top:
+            1px solid rgba(169, 132, 103, 0.3);
+    }
+
+    .intro-steps h2 {
+        font-size: 19px;
+    }
+
+    .step-item p {
+        font-size: 14px;
+    }
+
+    /* 手機改為上下排列 */
+
+    .relationship-layout {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 14px;
+    }
+
+    .explore-panel,
+    .relationship-panel {
+        height: auto;
+
+        padding: 16px;
+
+        border-radius: 16px;
+    }
+
+    .panel-heading h2 {
+        font-size: 21px;
+    }
+
+    .question-box h3 {
+        font-size: 19px;
+    }
+
+    .category-name {
+        font-size: 13px;
+    }
+
+    .custom-card-area input,
+    .farewell-note-area textarea {
+        font-size: 16px;
+    }
+
+    .circle-scroll {
+        max-width: 460px;
+        max-height: 460px;
+    }
+
+    .diagram-toolbar {
+        max-width: 460px;
+    }
+
+    .question-navigation,
+    .relationship-panel .result-buttons {
+        margin-top: 12px;
+        padding-top: 0;
+    }
+
+    .journey-actions {
+        margin-top: 14px;
+        padding: 8px 0 14px;
+    }
+
+}
+
+/* ========================================
+   二十四、小尺寸手機
+======================================== */
+
+@media screen and (max-width: 480px) {
+
+    .explore-panel,
+    .relationship-panel {
+        padding: 14px;
+    }
+
+    .card-groups {
+        gap: 7px;
+    }
+
+    .category-summary {
+        min-height: 94px;
+        padding: 8px 4px;
+    }
+
+    .category-name {
+        font-size: 12px;
+    }
+
+    .category-count {
+        font-size: 11px;
+    }
+
+    .category-icon {
+        width: 26px;
+        height: 26px;
+        font-size: 16px;
+    }
+
+    .question-box h3 {
+        font-size: 18px;
+    }
+
+    .question-hint {
+        font-size: 11px;
+    }
+
+    .circle-legend {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .legend-item {
+        font-size: 12px;
+    }
+
+    .result-buttons .life-button {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .diagram-toolbar-label {
+        font-size: 12px;
+    }
+
+    .journey-buttons {
+        flex-direction: column;
+    }
+
+    .journey-buttons .life-button {
+        width: 100%;
+        max-width: 340px;
+    }
+
+}
+
+/* 減少不必要動畫 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .guide-arrow,
+    .relation-card {
+        transition: none;
+    }
+
 }

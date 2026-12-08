@@ -1,0 +1,305 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap');
+
+/* ========================================
+   全站共用 CSS
+======================================== */
+
+:root {
+    --header-height: 100px;
+    --main-color: #6c584c;
+    --page-bg: #f0ead2;
+    --header-bg: rgb(247, 252, 236);
+}
+
+/* 基本設定 */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Chiron GoRound TC", sans-serif;
+    background-color: #f0ead2;
+    color: rgba(108, 88, 76, 1);
+}
+
+/* ========================================
+   Header：恢復原始 P3 設計
+======================================== */
+
+header {
+    width: 100%;
+    height: 100px;
+    background-color: rgb(247, 252, 236);
+    display: flex;
+    align-items: center;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    box-shadow: 0 2px 12px rgba(108, 88, 76, 0.12);
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    margin-left: 36px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo {
+    width: 75px;
+    height: auto;
+    display: block;
+}
+
+/* ========================================
+   NAV：恢復原始 P3 設計
+======================================== */
+
+nav {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 24px;
+    padding-right: 36px;
+    background: none;
+    white-space: nowrap;
+}
+
+nav a {
+    display: block;
+    padding: 0;
+    text-decoration: none;
+    color: rgba(108, 88, 76, 1);
+    font-weight: bold;
+    font-size: 1.05em;
+    transition: transform 0.3s ease;
+    background: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+    color: rgba(108, 88, 76, 1);
+    font-weight: 800;
+    transform: scale(1.08);
+    background: none;
+}
+
+/* Hamburger */
+
+#menu-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    font-size: 34px;
+    color: rgba(108, 88, 76, 1);
+    cursor: pointer;
+    margin-left: auto;
+    padding-right: 28px;
+}
+
+/* ========================================
+   全站探索進度
+======================================== */
+
+.life-progress {
+    width: 84%;
+    max-width: 1180px;
+    margin: 16px auto;
+    padding: 14px 24px;
+    background: rgba(254, 250, 224, 0.86);
+    border-radius: 18px;
+    border: 1px solid rgba(169, 132, 103, 0.16);
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: #6c584c;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: #e0dfce;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #87986a;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* ========================================
+   全站共用按鈕
+======================================== */
+
+.life-button {
+    display: inline-block;
+    padding: 14px 26px;
+    border: none;
+    border-radius: 20px;
+    background: #79895e;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: center;
+}
+
+.life-button:hover {
+    background: #65764c;
+}
+
+.life-button.secondary {
+    background: #e8dfcc;
+    color: #6c584c;
+}
+
+.life-button.secondary:hover {
+    background: #dcd0b7;
+}
+
+/* 暫存狀態 */
+
+.save-status {
+    color: #65764c;
+    text-align: center;
+    font-size: 15px;
+    margin: 16px 0;
+}
+
+/* ========================================
+   Footer
+======================================== */
+
+footer {
+    background-color: rgb(247, 252, 236);
+    color: rgba(108, 88, 76, 1);
+    text-align: center;
+    padding: 28px 16px;
+    line-height: 1.7;
+    font-size: 16px;
+    box-shadow: 0 -2px 12px rgba(108, 88, 76, 0.08);
+}
+
+/* ========================================
+   平板版：原始 P3 設定
+======================================== */
+
+@media screen and (max-width: 1100px) {
+
+    nav {
+        gap: 13px;
+        padding-right: 22px;
+    }
+
+    nav a {
+        font-size: 0.88em;
+    }
+
+}
+
+/* ========================================
+   手機版：原始 P3 設定
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    :root {
+        --header-height: 90px;
+    }
+
+    header {
+        height: 90px;
+    }
+
+    .logo-link {
+        margin-left: 24px;
+    }
+
+    .logo {
+        width: 68px;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    nav {
+        position: absolute;
+        top: 90px;
+        left: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding: 10px 0 18px;
+        background-color: rgb(247, 252, 236);
+        box-shadow: 0 12px 20px rgba(108, 88, 76, 0.16);
+        white-space: normal;
+        max-height: calc(100vh - 90px);
+        overflow-y: auto;
+    }
+
+    nav a {
+        width: 100%;
+        text-align: center;
+        padding: 13px 0;
+        font-size: 1em;
+    }
+
+    #menu-toggle:checked ~ nav {
+        display: flex;
+    }
+
+    .life-progress {
+        width: 90%;
+        padding: 12px 16px;
+    }
+
+    .progress-label {
+        font-size: 14px;
+    }
+
+    footer {
+        font-size: 14px;
+        padding: 24px 18px;
+    }
+
+}
+/* 全站統一生命樹探索進度條寬度 */
+
+.life-progress {
+    width: 96%;
+    max-width: none;
+    margin: 16px auto;
+}
+
+/* 手機版維持相同寬度 */
+
+@media screen and (max-width: 900px) {
+    .life-progress {
+        width: 96%;
+        max-width: none;
+        margin: 12px auto;
+    }
+}

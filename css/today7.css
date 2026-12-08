@@ -1,601 +1,1347 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap');
+/* ========================================
+   P7｜寫寫未來準備
 
-/* 基本設定 */
-*{
-    padding: 0;
+   六大主題
+   左右面板等高
+   即時個人紀錄
+
+   Header / NAV / Footer
+   由 common.css 統一管理
+======================================== */
+
+.p7-page {
+    width: 100%;
+    min-height: 100vh;
+
+    padding-top: var(--header-height, 100px);
+
+    color: #6c584c;
+}
+
+.p7-page [hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   一、Hero 主題圖片
+======================================== */
+
+.p7-page .hero-tree {
+    width: 100%;
+
     margin: 0;
-    box-sizing: border-box;
-}
-
-body{
-    font-family: "Chiron GoRound TC", sans-serif;
-    font-size: 1.2rem;
-    background: #f0ead2;
-    color: rgba(108,88,76,1);
-}
-
-/* header */
-header{
-    position: fixed;
-    top: 0;
-    width: 100%;
-    height: 100px;
-    z-index: 1000;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    background: rgb(247,252,236);
-}
-
-.logo{
-    width: 70px;
-    background: none;
-    margin-left: 0;
-}
-
-.logo img{
-    width: 100%;
-    display: block;
-}
-
-/* nav */
-nav{
-    flex: 1;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 18px;
-
-    padding-right: 32px;
-    background: none;
-    white-space: nowrap;
-}
-
-nav a{
-    display: block;
     padding: 0;
-    text-decoration: none;
-    color: rgba(108,88,76,1);
-    font-weight: bold;
-    font-size: 0.95em;
-    transition: transform 0.3s ease;
-    background: none;
+
+    overflow: hidden;
+
+    background: #f0ead2;
 }
 
-nav a:hover{
-    text-decoration: underline;
-    color: rgba(108,88,76,1);
-    font-weight: 800;
-    transform: scale(1.08);
-    background: none;
-}
+.p7-page .hero-tree img {
+    display: block;
 
-#nav-toggle{
-    display: none;
-}
-
-.nav-btn{
-    display: none;
-}
-
-/* 頁面標題 */
-.page-title{
-    width: 78%;
-    max-width: 1200px;
-    margin: 125px auto 45px;
-    text-align: center;
-
-    background: rgba(108,88,76,0.52);
-    padding: 34px 58px;
-    border-radius: 32px;
-
-    animation: fadeUp 1.5s ease-out forwards;
-    opacity: 0;
-}
-
-.page-title h1{
-    margin-bottom: 16px;
-    font-size: 42px;
-    color: rgba(108,88,76,1);
-}
-
-.page-title p{
-    font-size: 20px;
-    line-height: 1.8;
-    color: rgba(108,88,76,1);
-}
-
-@keyframes fadeUp{
-    from{
-        opacity: 0;
-        transform: translateY(35px);
-    }
-
-    to{
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* 操作方式 */
-.steps-banner{
-    width: 88%;
-    max-width: 1280px;
-    margin: -15px auto 45px;
-    padding: 26px 30px;
-
-    background: #fefae0;
-    border-radius: 28px;
-    box-shadow: 0 10px 24px rgba(108,88,76,0.12);
-}
-
-.steps-banner h2{
-    text-align: center;
-    font-size: 28px;
-    margin-bottom: 22px;
-}
-
-.steps-grid{
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px 22px;
-}
-
-.step-item{
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-
-    font-size: 16px;
-    line-height: 1.65;
-}
-
-.step-item span{
-    flex: 0 0 28px;
-    width: 28px;
-    height: 28px;
-
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-
-    border-radius: 50%;
-    background: rgba(108,88,76,1);
-    color: #fefae0;
-    font-size: 15px;
-    font-weight: bold;
-}
-
-/* 主區塊 */
-.future-wrap{
-    width: 88%;
-    max-width: 1280px;
-    margin: 0 auto 70px;
-
-    display: grid;
-    grid-template-columns: 1fr 330px;
-    gap: 28px;
-    align-items: start;
-}
-
-/* 左側表單 */
-.form-card{
-    background: #fefae0;
-    border-radius: 28px;
-    padding: 30px;
-    box-shadow: 0 10px 24px rgba(108,88,76,0.12);
-}
-
-.form-top{
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 20px;
-    margin-bottom: 24px;
-}
-
-.form-top h2{
-    font-size: 32px;
-    margin-bottom: 6px;
-}
-
-#todayText{
-    font-size: 15px;
-    color: rgba(108,88,76,0.75);
-}
-
-/* 名稱 */
-.name-row{
-    display: grid;
-    grid-template-columns: 110px 1fr;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 24px;
-}
-
-.name-row label{
-    font-weight: bold;
-    font-size: 16px;
-}
-
-.name-row input{
     width: 100%;
-    padding: 12px 14px;
-    border: 2px solid rgba(108,88,76,0.25);
-    border-radius: 14px;
-    background: #fffdf0;
-    color: rgba(108,88,76,1);
-    font-family: "Chiron GoRound TC", sans-serif;
-    font-size: 16px;
+    height: 320px;
+
+    object-fit: cover;
+    object-position: center center;
+
+    border-radius: 0;
+    box-shadow: none;
 }
 
-/* 進度 */
-.progress-box{
-    width: 240px;
-    flex: 0 0 240px;
+/* ========================================
+   二、全站探索進度
+======================================== */
+
+.p7-page .life-progress {
+    width: 96%;
+    max-width: none;
+
+    margin: 16px auto 0;
+    padding: 14px 24px;
+
+    background: rgba(254, 250, 224, 0.86);
+
+    border: 1px solid rgba(169, 132, 103, 0.16);
+    border-radius: 18px;
+
+    box-shadow:
+        0 4px 12px rgba(108, 88, 76, 0.06);
 }
 
-.progress-text{
-    font-size: 15px;
-    font-weight: bold;
-    margin-bottom: 8px;
-    text-align: right;
+.p7-content {
+    width: 96%;
+    max-width: none;
+
+    margin: 18px auto 20px;
 }
 
-.progress-track{
+/* ========================================
+   三、收合式網頁操作說明
+======================================== */
+
+.future-guide {
     width: 100%;
-    height: 14px;
-    background: rgba(169,132,103,0.18);
-    border-radius: 999px;
+
+    margin-bottom: 18px;
+
+    background: rgba(254, 250, 224, 0.86);
+
+    border: 1px solid rgba(169, 132, 103, 0.18);
+    border-radius: 20px;
+
+    box-shadow:
+        0 5px 18px rgba(108, 88, 76, 0.06);
+
     overflow: hidden;
 }
 
-.progress-fill{
-    width: 0%;
-    height: 100%;
-    background: rgba(108,88,76,1);
-    border-radius: 999px;
-    transition: width 0.4s ease;
-}
-
-/* 題目列表 */
-.question-list{
-    display: grid;
-    gap: 22px;
-}
-
-.question-card{
-    display: grid;
-    grid-template-columns: 72px 1fr;
-    gap: 18px;
-
-    background: #fffdf0;
-    border-radius: 24px;
-    padding: 24px;
-    border: 2px solid rgba(108,88,76,0.08);
-    box-shadow: 0 8px 20px rgba(108,88,76,0.08);
-}
-
-.question-card.completed{
-    border-color: rgba(108,88,76,0.35);
-    background: rgba(204,213,174,0.26);
-}
-
-.question-number{
-    width: 58px;
-    height: 58px;
+.guide-summary {
+    position: relative;
 
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
 
-    border-radius: 50%;
-    background: rgba(108,88,76,1);
-    color: #fefae0;
-    font-size: 20px;
-    font-weight: bold;
+    padding: 18px 55px;
+
+    list-style: none;
+    cursor: pointer;
 }
 
-.question-content h3{
-    font-size: 25px;
+.guide-summary::-webkit-details-marker {
+    display: none;
+}
+
+.guide-summary::marker {
+    content: "";
+}
+
+.guide-summary:hover {
+    background: rgba(169, 132, 103, 0.08);
+}
+
+.guide-heading {
+    width: 100%;
+
+    text-align: center;
+}
+
+.guide-heading h1 {
+    margin-bottom: 5px;
+
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.guide-heading p {
+    color: #887768;
+
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.guide-open-text {
+    display: none;
+}
+
+.future-guide[open] .guide-open-text {
+    display: block;
+}
+
+.future-guide[open] .guide-closed-text {
+    display: none;
+}
+
+/* 展開箭頭 */
+
+.guide-arrow {
+    position: absolute;
+
+    right: 28px;
+    top: 50%;
+
+    width: 12px;
+    height: 12px;
+
+    border-right: 2px solid #6c584c;
+    border-bottom: 2px solid #6c584c;
+
+    transform: translateY(-70%) rotate(45deg);
+
+    transition: transform 0.2s ease;
+}
+
+.future-guide[open] .guide-arrow {
+    transform: translateY(-30%) rotate(225deg);
+}
+
+.future-guide[open] .guide-summary {
+    border-bottom:
+        1px solid rgba(169, 132, 103, 0.2);
+}
+
+/* ========================================
+   四、展開後的操作說明
+======================================== */
+
+.future-intro {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 55fr)
+        minmax(0, 45fr);
+
+    align-items: center;
+
+    gap: 24px;
+    padding: 20px 32px;
+}
+
+/* 左側生命引導文字 */
+
+.intro-story {
+    min-width: 0;
+
+    padding: 10px 20px;
+
+    text-align: center;
+}
+
+.intro-story h2 {
+    margin-bottom: 16px;
+
+    font-size: 24px;
+    line-height: 1.5;
+}
+
+.intro-story p {
+    margin-bottom: 10px;
+
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.intro-story .story-note {
+    margin: 12px 0 0;
+
+    color: #887768;
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* 右側操作說明 */
+
+.intro-steps {
+    min-width: 0;
+
+    padding: 4px 0 4px 36px;
+
+    border-left:
+        1px solid rgba(169, 132, 103, 0.3);
+}
+
+.intro-steps h2 {
+    margin-bottom: 12px;
+
+    font-size: 20px;
+}
+
+.steps-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.step-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+}
+
+.step-item span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 27px;
+    height: 27px;
+
+    background: #87986a;
+    color: #ffffff;
+
+    border-radius: 50%;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.step-item p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   五、六大主題導覽
+
+   電腦版六欄
+   平板版三欄
+   手機版兩欄
+======================================== */
+
+.topic-navigation {
+    width: 100%;
+
+    margin-bottom: 16px;
+}
+
+.topic-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 10px;
+}
+
+/* 單一主題卡片 */
+
+.topic-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 0;
+    min-height: 116px;
+
+    padding: 12px 8px;
+
+    background: rgba(254, 250, 224, 0.9);
+    color: #6c584c;
+
+    border: 1px solid rgba(169, 132, 103, 0.2);
+    border-radius: 16px;
+
+    box-shadow:
+        0 4px 12px rgba(108, 88, 76, 0.05);
+
+    font: inherit;
+
+    text-align: center;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.topic-card:hover {
+    background: #eef0e1;
+
+    border-color: #a1ae88;
+}
+
+.topic-card.active {
+    background: #dce5cf;
+
+    border-color: #87986a;
+}
+
+/* 主題編號 */
+
+.topic-number {
+    position: absolute;
+
+    top: 10px;
+    left: 12px;
+
+    color: #887768;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* 主題圖示 */
+
+.topic-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    margin-bottom: 7px;
+
+    font-size: 26px;
+}
+
+/* 主題名稱 */
+
+.topic-name {
+    color: #6c584c;
+
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* 主題填寫狀態 */
+
+.topic-status {
+    margin-top: 5px;
+
+    color: #887768;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.topic-card.has-answer .topic-status {
+    color: #65764c;
+}
+
+/* ========================================
+   六、主要探索版面
+
+   左側55%
+   右側45%
+
+   自動等高
+======================================== */
+
+.future-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 55fr)
+        minmax(0, 45fr);
+
+    align-items: stretch;
+
+    width: 100%;
+
+    gap: 16px;
+}
+
+.future-explore-panel,
+.future-result-panel {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 20px;
+
+    background: rgba(254, 250, 224, 0.9);
+
+    border: 1px solid rgba(169, 132, 103, 0.18);
+    border-radius: 18px;
+
+    box-shadow:
+        0 5px 18px rgba(108, 88, 76, 0.08);
+}
+
+.future-explore-panel > *,
+.future-result-panel > * {
+    min-width: 0;
+
+    flex-shrink: 0;
+}
+
+/* ========================================
+   七、面板標題
+======================================== */
+
+.panel-heading {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+
+    border-bottom:
+        1px solid rgba(169, 132, 103, 0.2);
+}
+
+.panel-heading h2 {
+    margin-bottom: 5px;
+
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.panel-heading p {
+    color: #887768;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   八、目前探索主題
+======================================== */
+
+.question-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
     margin-bottom: 10px;
 }
 
-.question-content p{
-    font-size: 16px;
-    line-height: 1.7;
-    margin-bottom: 16px;
+#questionNumber {
+    color: #65764c;
+
+    font-size: 14px;
+    font-weight: 700;
 }
 
-/* 選項 */
-.option-grid{
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin-bottom: 16px;
+.question-hint {
+    color: #887768;
+
+    font-size: 12px;
 }
 
-.option-grid label{
+/* 問題區 */
+
+.question-box {
+    padding: 16px;
+
+    margin-bottom: 16px;
+
+    background: #e9eddf;
+
+    border: 1px solid #d5dfc7;
+    border-radius: 14px;
+
+    scroll-margin-top:
+        calc(var(--header-height, 100px) + 20px);
+}
+
+.question-topic-row {
     display: flex;
     align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 8px;
+}
+
+.question-icon {
+    font-size: 23px;
+}
+
+.question-topic {
+    color: #65764c;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.question-box h3 {
+    margin-bottom: 8px;
+
+    font-size: 21px;
+    line-height: 1.6;
+}
+
+.question-box p {
+    color: #65764c;
+
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+/* ========================================
+   九、探索選項
+
+   桌機版兩欄
+   可自由複選
+======================================== */
+
+.option-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    align-items: stretch;
+
     gap: 9px;
 
-    background: rgba(169,132,103,0.13);
-    border-radius: 16px;
-    padding: 12px 14px;
-    font-size: 15px;
-    line-height: 1.4;
-    cursor: pointer;
-    transition: 0.25s ease;
-}
-
-.option-grid label:hover{
-    background: rgba(169,132,103,0.24);
-}
-
-.option-grid input{
-    accent-color: rgba(108,88,76,1);
-    transform: scale(1.15);
-}
-
-textarea{
-    width: 100%;
-    min-height: 88px;
-    resize: vertical;
-    padding: 12px 14px;
-    border: 2px solid rgba(108,88,76,0.22);
-    border-radius: 16px;
-    background: #fefae0;
-    color: rgba(108,88,76,1);
-    font-family: "Chiron GoRound TC", sans-serif;
-    font-size: 15px;
-    line-height: 1.7;
-}
-
-/* 右側操作 */
-.side-panel{
-    background: #fefae0;
-    border-radius: 28px;
-    padding: 28px;
-    box-shadow: 0 10px 24px rgba(108,88,76,0.12);
-    position: sticky;
-    top: 120px;
-}
-
-.side-panel h2{
-    font-size: 27px;
-    margin-bottom: 14px;
-}
-
-.side-panel p{
-    font-size: 16px;
-    line-height: 1.75;
-    margin-bottom: 20px;
-}
-
-.side-progress{
-    background: rgba(169,132,103,0.18);
-    border-radius: 18px;
-    padding: 16px;
-    font-weight: bold;
     margin-bottom: 18px;
 }
 
-.file-buttons{
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-}
+.future-option {
+    display: flex;
+    align-items: center;
 
-button{
-    border: none;
-    padding: 13px 14px;
-    border-radius: 18px;
-    font-family: "Chiron GoRound TC", sans-serif;
+    min-width: 0;
+    min-height: 46px;
+
+    padding: 11px 13px;
+
+    gap: 10px;
+
+    background: #fffdf5;
+    color: #6c584c;
+
+    border: 1px solid #dcd3c1;
+    border-radius: 12px;
+
     font-size: 15px;
-    font-weight: bold;
+    line-height: 1.6;
+
     cursor: pointer;
-    background: rgba(108,88,76,1);
-    color: #fefae0;
-    transition: 0.3s ease;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
 }
 
-button:hover{
-    background: #a98467;
-    transform: translateY(-3px);
+.future-option:hover {
+    background: #eef0e1;
+
+    border-color: #a1ae88;
 }
 
-#clearAllBtn{
-    background: #a98467;
+.future-option.selected {
+    background: #dce5cf;
+
+    border-color: #87986a;
 }
 
-.hint{
-    background: rgba(169,132,103,0.2);
-    padding: 14px 16px;
-    border-radius: 18px;
-    font-size: 15px;
+.future-option input {
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+
+    accent-color: #79895e;
+
+    cursor: pointer;
+}
+
+.future-option span {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   十、自由書寫區
+======================================== */
+
+.note-section {
+    margin-bottom: 18px;
+}
+
+.note-section label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 16px;
+    font-weight: 700;
     line-height: 1.7;
-    margin-top: 20px;
 }
 
-/* 下面提醒 */
-.note{
-    width: 88%;
-    max-width: 1280px;
-    margin: -35px auto 60px;
-    padding: 22px 28px;
-    border-radius: 24px;
-    background: rgba(169,132,103,0.18);
-    line-height: 1.8;
-    font-size: 17px;
+.note-section label span {
+    color: #887768;
+
+    font-size: 13px;
+    font-weight: 400;
 }
 
-/* footer */
-footer{
-    clear: both;
+.note-section textarea {
+    display: block;
+
     width: 100%;
-    padding: 25px 40px;
-    text-align: center;
-    color: rgba(108,88,76,1);
-    font-weight: bold;
+    min-width: 0;
+    min-height: 160px;
+
+    padding: 14px 16px;
+
+    background: #ffffff;
+    color: #6c584c;
+
+    border: 1px solid #d7cbb8;
+    border-radius: 12px;
+
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.85;
+
+    resize: vertical;
+
+    outline: none;
+}
+
+.note-section textarea:focus {
+    border-color: #87986a;
+
+    box-shadow:
+        0 0 0 3px rgba(135, 152, 106, 0.12);
+}
+
+.note-section textarea::placeholder {
+    color: #948678;
+}
+
+/* ========================================
+   十一、上一個及下一個主題
+
+   維持左側底部對齊
+======================================== */
+
+.question-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.question-navigation .life-button {
+    min-height: 44px;
+
+    padding: 10px 18px;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.question-navigation button:disabled {
+    opacity: 0.4;
+
+    cursor: default;
+}
+
+/* ========================================
+   十二、右側本頁填寫狀態
+
+   與全站進度使用不同 CSS
+======================================== */
+
+.future-progress-box {
+    margin-bottom: 16px;
+
+    padding: 13px 15px;
+
+    background: #e9eddf;
+
+    border: 1px solid #d5dfc7;
+    border-radius: 12px;
+}
+
+.future-progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 9px;
+
+    color: #65764c;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.future-progress-track {
+    width: 100%;
+    height: 7px;
+
+    background: #d6ddca;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.future-progress-fill {
+    width: 0%;
+    height: 100%;
+
+    background: #87986a;
+
+    border-radius: 20px;
+
+    transition: width 0.25s ease;
+}
+
+/* ========================================
+   十三、個人未來準備手冊
+======================================== */
+
+.future-summary {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-bottom: 16px;
+}
+
+/* 單一主題紀錄 */
+
+.summary-card {
+    min-width: 0;
+
+    padding: 12px 14px;
+
+    background: #fffdf5;
+
+    border: 1px solid #e0d9c8;
+    border-left: 5px solid #d7d3be;
+    border-radius: 12px;
+}
+
+.summary-card.has-answer {
+    background: #f4f5ea;
+
+    border-left-color: #87986a;
+}
+
+/* 主題紀錄標題 */
+
+.summary-card-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+}
+
+.summary-icon {
+    flex-shrink: 0;
+
+    font-size: 20px;
+}
+
+.summary-title {
+    flex: 1;
+
+    min-width: 0;
+
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* 編輯按鈕 */
+
+.summary-edit-btn {
+    flex-shrink: 0;
+
+    padding: 5px 10px;
+
+    background: #e9eddf;
+    color: #65764c;
+
+    border: 1px solid #d5dfc7;
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.summary-edit-btn:hover {
+    background: #dce5cf;
+}
+
+/* 主題選擇結果 */
+
+.summary-options {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    margin-top: 9px;
+}
+
+.summary-tag {
+    max-width: 100%;
+
+    padding: 5px 9px;
+
+    background: #e2ead6;
+    color: #53613f;
+
+    border: 1px solid #cbd7b8;
+    border-radius: 15px;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* 自由書寫內容 */
+
+.summary-note {
+    margin-top: 8px;
+
+    color: #6c584c;
+
     font-size: 14px;
     line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
-/* 平板 */
-@media only screen and (max-width: 1100px){
-    nav{
-        gap: 14px;
-    }
+/* 尚未填寫的主題 */
 
-    nav a{
-        font-size: 0.88em;
-    }
+.summary-empty {
+    margin-top: 5px;
 
-    .future-wrap{
-        grid-template-columns: 1fr;
-    }
+    color: #887768;
 
-    .side-panel{
-        position: static;
-    }
+    font-size: 13px;
+    line-height: 1.7;
 }
 
-/* 手機版 */
-@media only screen and (max-width: 768px){
+/* ========================================
+   十四、結果操作
 
-    header{
-        height: auto;
-        min-height: 90px;
-        align-items: center;
-        background: rgba(240,234,210,1);
+   左右面板按鈕靠底對齊
+======================================== */
+
+.future-result-panel .result-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.result-buttons .life-button {
+    min-height: 44px;
+
+    padding: 10px 18px;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* 暫存訊息 */
+
+.p7-page .save-status {
+    margin: 8px 0 0;
+
+    color: #65764c;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+.p7-page .save-status:empty {
+    display: none;
+}
+
+.p7-page .save-status.is-error {
+    color: #98644e;
+}
+
+@media screen and (min-width: 901px) {
+
+    .future-layout:has(.save-status:not(:empty))
+    .future-explore-panel {
+        padding-bottom: 49px;
     }
 
-    .logo{
-        width: 70px;
+}
+
+/* ========================================
+   十五、鍵盤操作提示
+======================================== */
+
+.p7-page button:focus-visible,
+.p7-page summary:focus-visible,
+.p7-page a:focus-visible,
+.future-option:focus-within {
+    outline: 2px solid #65764c;
+
+    outline-offset: 3px;
+}
+
+/* ========================================
+   十六、簡潔版旅程導覽
+======================================== */
+
+.journey-actions {
+    width: 100%;
+
+    margin: 20px auto 0;
+    padding: 10px 0 20px;
+
+    text-align: center;
+}
+
+.journey-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin: 0;
+}
+
+.journey-buttons .life-button {
+    border-radius: 25px;
+}
+
+/* ========================================
+   十七、平板版
+======================================== */
+
+@media screen and (max-width: 1100px) {
+
+    .p7-page .hero-tree img {
+        height: 280px;
     }
 
-    .nav-btn{
-        display: block;
-        padding: 25px 30px;
-        font-size: 36px;
-        color: rgba(108,88,76,1);
-        cursor: pointer;
-        font-weight: bold;
-        line-height: 1;
+    .p7-page .life-progress {
+        margin-top: 14px;
     }
 
-    nav{
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        padding: 0;
-        background: rgba(240,234,210,1);
-        text-align: center;
-        white-space: normal;
-    }
-
-    nav a{
-        display: block;
-        padding: 18px 0;
-        font-size: 1.1em;
-        border-top: 1px solid rgba(108,88,76,0.25);
-    }
-
-    #nav-toggle:checked ~ nav{
-        display: block;
-    }
-
-    .page-title{
-        width: 88%;
-        margin-top: 110px;
-        padding: 28px 24px;
-    }
-
-    .page-title h1{
-        font-size: 30px;
-    }
-
-    .page-title p{
-        font-size: 15px;
-    }
-
-    .steps-banner{
-        width: 88%;
-        margin: -20px auto 35px;
-        padding: 22px 20px;
-    }
-
-    .steps-banner h2{
-        font-size: 24px;
-    }
-
-    .steps-grid{
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .step-item{
-        font-size: 15px;
-    }
-
-    .future-wrap{
-        width: 90%;
-        gap: 24px;
-    }
-
-    .form-card,
-    .side-panel{
-        padding: 22px;
-    }
-
-    .form-top{
-        display: block;
-    }
-
-    .form-top h2{
-        font-size: 25px;
-    }
-
-    .progress-box{
-        width: 100%;
+    .p7-content {
         margin-top: 16px;
     }
 
-    .progress-text{
-        text-align: left;
+    .relationship-intro,
+    .future-intro {
+        gap: 18px;
+
+        padding: 20px 24px;
     }
 
-    .name-row{
-        grid-template-columns: 1fr;
+    .intro-story {
+        padding: 10px 12px;
     }
 
-    .question-card{
-        grid-template-columns: 1fr;
-        padding: 20px;
+    .intro-story p {
+        font-size: 16px;
     }
 
-    .question-number{
-        width: 50px;
-        height: 50px;
-        font-size: 18px;
+    .intro-steps {
+        padding-left: 24px;
     }
 
-    .question-content h3{
+    /* 主題改為三欄 */
+
+    .topic-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 8px;
+    }
+
+    .topic-card {
+        min-height: 100px;
+    }
+
+    .future-layout {
+        grid-template-columns:
+            minmax(0, 53fr)
+            minmax(0, 47fr);
+
+        gap: 14px;
+    }
+
+    .future-explore-panel,
+    .future-result-panel {
+        padding: 16px;
+    }
+
+    .future-option {
+        padding: 10px;
+
+        font-size: 14px;
+    }
+
+}
+
+/* ========================================
+   十八、手機版
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    .p7-page .hero-tree img {
+        height: 190px;
+    }
+
+    .p7-page .life-progress {
+        width: 96%;
+
+        margin: 12px auto 0;
+        padding: 12px 16px;
+
+        border-radius: 14px;
+    }
+
+    .p7-content {
+        width: 96%;
+
+        margin: 14px auto;
+    }
+
+    /* 收合式說明 */
+
+    .future-guide {
+        margin-bottom: 14px;
+
+        border-radius: 16px;
+    }
+
+    .guide-summary {
+        padding: 16px 36px;
+    }
+
+    .guide-heading h1 {
         font-size: 22px;
     }
 
-    .option-grid{
+    .guide-heading p {
+        font-size: 14px;
+    }
+
+    .guide-arrow {
+        right: 18px;
+
+        width: 10px;
+        height: 10px;
+    }
+
+    .future-intro {
+        grid-template-columns: 1fr;
+
+        padding: 18px;
+
+        gap: 16px;
+    }
+
+    .intro-story {
+        padding: 4px 0;
+    }
+
+    .intro-story h2 {
+        margin-bottom: 12px;
+
+        font-size: 21px;
+    }
+
+    .intro-story p {
+        font-size: 15px;
+    }
+
+    .intro-story .story-note {
+        font-size: 14px;
+    }
+
+    .intro-steps {
+        padding: 16px 0 0;
+
+        border-left: none;
+
+        border-top:
+            1px solid rgba(169, 132, 103, 0.3);
+    }
+
+    .intro-steps h2 {
+        font-size: 19px;
+    }
+
+    .step-item p {
+        font-size: 14px;
+    }
+
+    /* 上下排列，不強制等高 */
+
+    .future-layout {
+        grid-template-columns: 1fr;
+
+        align-items: start;
+
+        gap: 14px;
+    }
+
+    .future-explore-panel,
+    .future-result-panel {
+        height: auto;
+
+        padding: 16px;
+
+        border-radius: 16px;
+    }
+
+    .panel-heading h2 {
+        font-size: 21px;
+    }
+
+    .question-box h3 {
+        font-size: 19px;
+    }
+
+    .topic-card {
+        min-height: 100px;
+
+        border-radius: 12px;
+    }
+
+    .topic-name {
+        font-size: 14px;
+    }
+
+    .topic-icon {
+        font-size: 24px;
+    }
+
+    .question-navigation,
+    .future-result-panel .result-buttons {
+        margin-top: 12px;
+        padding-top: 0;
+    }
+
+    .journey-actions {
+        margin-top: 14px;
+
+        padding: 8px 0 14px;
+    }
+
+}
+
+/* ========================================
+   十九、小尺寸手機
+======================================== */
+
+@media screen and (max-width: 480px) {
+
+    .topic-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 8px;
+    }
+
+    .topic-card {
+        min-height: 94px;
+
+        padding: 10px 6px;
+    }
+
+    .topic-number {
+        top: 8px;
+        left: 10px;
+
+        font-size: 11px;
+    }
+
+    .topic-icon {
+        width: 32px;
+        height: 32px;
+
+        font-size: 22px;
+    }
+
+    .topic-name {
+        font-size: 13px;
+    }
+
+    .topic-status {
+        font-size: 11px;
+    }
+
+    .future-explore-panel,
+    .future-result-panel {
+        padding: 14px;
+    }
+
+    .question-box {
+        padding: 14px;
+    }
+
+    .question-box h3 {
+        font-size: 18px;
+    }
+
+    .option-grid {
         grid-template-columns: 1fr;
     }
 
-    .note{
-        width: 90%;
+    .future-option {
+        min-height: 46px;
+
         font-size: 15px;
     }
+
+    .question-navigation .life-button {
+        padding: 10px 13px;
+
+        font-size: 13px;
+    }
+
+    .journey-buttons {
+        flex-direction: column;
+    }
+
+    .journey-buttons .life-button {
+        width: 100%;
+        max-width: 340px;
+    }
+
+}
+
+/* ========================================
+   二十、減少不必要動畫
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .guide-arrow,
+    .topic-card,
+    .future-option,
+    .future-progress-fill {
+        transition: none;
+    }
+
 }

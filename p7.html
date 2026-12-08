@@ -1,241 +1,471 @@
-```html
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>為未來做準備｜生命旅程中的決策輔助網</title>
 
-<link href="css/today7.css" rel="stylesheet" type="text/css">
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="探索未來生活、醫療價值、照顧安排與生命心願。">
+
+    <title>寫寫未來準備｜生命旅程中的決策輔助網</title>
+
+    <link href="css/common.css" rel="stylesheet">
+    <link href="css/today7.css" rel="stylesheet">
+
+    <script src="js/life-storage.js" defer></script>
+    <script src="js/life-progress.js" defer></script>
+    <script src="js/today7.js" defer></script>
+
 </head>
 
 <body>
 
+<!-- ========================================
+     全站統一 Header / NAV
+======================================== -->
+
 <header>
-    <div class="logo">
-        <a href="index.html">
-            <img src="images/TLOGO.png" alt="Logo">
-        </a>
-    </div>
 
-    <input type="checkbox" id="nav-toggle">
-    <label for="nav-toggle" class="nav-btn">☰</label>
+    <a href="index.html" class="logo-link">
+        <img class="logo"
+             src="images/TLOGO.png"
+             alt="網站Logo">
+    </a>
 
-       <nav>
-        <a href="p3.html">介紹網站緣起</a>
-        <a href="p5.html">繪製生命歷程</a>
-        <a href="p4.html">生命關係牌卡</a>
-        <a href="p2.html">認識維生醫療</a>
-        <a href="p6.html">ACP生命故事</a>
-        <a href="p7.html">為未來做準備</a>
-        <a href="p8.html">推薦相關網站</a>
+    <input type="checkbox" id="menu-toggle">
+
+    <label for="menu-toggle" class="hamburger">
+        &#9776;
+    </label>
+
+    <nav>
+        <a href="p3.html">探探生命樹</a>
+        <a href="p5.html">畫畫生命軌跡</a>
+        <a href="p6.html">聽聽生命故事</a>
+        <a href="p4.html">聊聊重要關係</a>
+        <a href="p7.html">寫寫未來準備</a>
+        <a href="p2.html">想想醫療選擇</a>
+        <a href="p9.html">望望生命大樹</a>
+        <a href="p8.html">看看延伸資源</a>
     </nav>
+
 </header>
 
-<section class="page-title">
-    <h1>為未來做準備</h1>
-    <p>
-    這份準備表不是要一次完成所有答案，而是幫助自己慢慢整理未來可能面對的選擇。
-    有些答案現在還不確定也沒關係，您可以先寫下目前的想法，之後再回來修改。
-</div>
+<main class="p7-page">
 
-    </p>
-</section>
+    <!-- ========================================
+         Hero 主題圖片
+    ========================================= -->
 
+    <section class="hero-tree">
 
-<main class="future-wrap">
-
-    <section class="form-card" id="futureCapture">
-
-        <div class="form-top">
-            <div>
-                <h2 id="resultTitle">我的未來準備表</h2>
-                <p id="todayText"></p>
-            </div>
-
-            <div class="progress-box">
-                <div class="progress-text" id="progressText">完成進度：0 / 7</div>
-                <div class="progress-track">
-                    <div class="progress-fill" id="progressFill"></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="name-row">
-            <label for="userName">您的名稱</label>
-            <input type="text" id="userName" placeholder="例如：小樹">
-        </div>
-
-        <div class="question-list">
-
-            <section class="question-card" data-section="medical">
-                <div class="question-number">01</div>
-                <div class="question-content">
-                    <h3>醫療準備</h3>
-                    <p>如果未來面臨重大疾病或生命末期，您決定是否維持生命治療最主要的原因是什麼？</p>
-
-                    <div class="option-grid">
-                        <label><input type="radio" name="medical" value="身體感覺舒適、不痛苦">身體感覺舒適、不痛苦</label>
-                        <label><input type="radio" name="medical" value="盡量延長生命，陪家人久一點">盡量延長生命，陪家人久一點</label>
-                        <label><input type="radio" name="medical" value="保有意識清醒">保有意識清醒</label>
-                        <label><input type="radio" name="medical" value="保有身體自主,行動自如">保有身體自主,行動自如</label>
-                        <label><input type="radio" name="medical" value="造成家人照顧與經濟負擔">造成家人照顧與經濟負擔</label>
-                        <label><input type="radio" name="medical" value="其它">其它</label>
-                    </div>
-
-                    <textarea id="medicalNote" placeholder="可以補充您對急救、插管、維生醫療或人工營養的想法。"></textarea>
-                </div>
-            </section>
-
-            <section class="question-card" data-section="finance">
-                <div class="question-number">02</div>
-                <div class="question-content">
-                    <h3>財務準備</h3>
-                    <p>目前是否已整理重要財務、保險或照顧費用相關資訊？</p>
-
-                    <div class="option-grid">
-                        <label><input type="radio" name="finance" value="已整理清楚">已整理清楚</label>
-                        <label><input type="radio" name="finance" value="部分整理">部分整理</label>
-                        <label><input type="radio" name="finance" value="還沒有整理">還沒有整理</label>
-                        <label><input type="radio" name="finance" value="不知道從何開始">不知道從何開始</label>
-                        <label><input type="radio" name="finance" value="希望家人協助">希望家人協助</label>
-                        <label><input type="radio" name="finance" value="還不確定">還不確定</label>
-                    </div>
-
-                    <textarea id="financeNote" placeholder="例如：保險、帳戶、重要文件位置、照顧費用安排。"></textarea>
-                </div>
-            </section>
-
-
-            <section class="question-card" data-section="oldPlace">
-                <div class="question-number">03</div>
-                <div class="question-content">
-                    <h3>老後照顧地點</h3>
-                    <p>如果有一天老了需要被照顧，您希望主要住在哪裡？</p>
-
-                    <div class="option-grid">
-                        <label><input type="radio" name="oldPlace" value="自己家">自己家</label>
-                        <label><input type="radio" name="oldPlace" value="子女家">子女家</label>
-                        <label><input type="radio" name="oldPlace" value="親友家">親友家</label>
-                        <label><input type="radio" name="oldPlace" value="長照機構/安養中心">長照機構</label>
-                        <label><input type="radio" name="oldPlace" value="其它">還不確定</label>
-                    </div>
-
-                    <textarea id="oldPlaceNote" placeholder="請填下其它的地點或是為什麼這個地點對您重要？"></textarea>
-                </div>
-            </section>
-
-            <section class="question-card" data-section="lastPlace">
-                <div class="question-number">04</div>
-                <div class="question-content">
-                    <h3>最後一口氣</h3>
-                    <p>如果有一天只剩下最後一口氣，您希望在哪裡？</p>
-
-                    <div class="option-grid">
-                        <label><input type="radio" name="lastPlace" value="家裡">家裡</label>
-                        <label><input type="radio" name="lastPlace" value="醫院">醫院</label>
-                        <label><input type="radio" name="lastPlace" value="安寧病房">安寧病房</label>
-                        <label><input type="radio" name="lastPlace" value="熟悉的人身邊">長照機構</label>
-                        <label><input type="radio" name="lastPlace" value="其它">還不確定</label>
-                    </div>
-
-                    <textarea id="lastPlaceNote" placeholder="那一刻，您希望身邊有誰？想聽見什麼？想避免什麼？"></textarea>
-                </div>
-            </section>
-
-            <section class="question-card" data-section="funeral">
-                <div class="question-number">05</div>
-                <div class="question-content">
-                    <h3>告別與喪禮準備</h3>
-                    <p>您希望自己的告別方式比較接近哪一種？</p>
-
-                    <div class="option-grid">
-                        <label><input type="radio" name="funeral" value="簡單安靜">簡單安靜</label>
-                        <label><input type="radio" name="funeral" value="依照宗教或信仰">依照宗教或信仰</label>
-                        <label><input type="radio" name="funeral" value="家人決定即可">家人決定即可</label>
-                        <label><input type="radio" name="funeral" value="溫馨、有回憶">溫馨、有回憶</label>
-                        <label><input type="radio" name="funeral" value="不希望太鋪張">不希望太鋪張</label>
-                        <label><input type="radio" name="funeral" value="還沒想過">還沒想過</label>
-                    </div>
-
-                    <textarea id="funeralNote" placeholder="例如：音樂、照片、儀式、想通知的人、不想造成家人負擔。"></textarea>
-                </div>
-            </section>
-
-            <section class="question-card" data-section="words">
-                <div class="question-number">06</div>
-                <div class="question-content">
-                    <h3>想說的話</h3>
-                    <p>如果可以先留下一句話，您最想把這些話留給誰？</p>
-
-                    <div class="option-grid">
-                        <label><input type="radio" name="words" value="父母">父母</label>
-                        <label><input type="radio" name="words" value="伴侶">伴侶</label>
-                        <label><input type="radio" name="words" value="孩子">孩子</label>
-                        <label><input type="radio" name="words" value="手足">手足</label>
-                        <label><input type="radio" name="words" value="朋友">朋友</label>
-                        <label><input type="radio" name="words" value="自己">自己</label>
-                    </div>
-
-                    <textarea id="wordsNote" placeholder="可以是感謝、道歉、祝福、交代，或一句一直想說的話。"></textarea>
-                </div>
-            </section>
-
-            <section class="question-card" data-section="proxy">
-                <div class="question-number">07</div>
-                <div class="question-content">
-                    <h3>重要代理人／決策支持者</h3>
-                    <p>如果未來需要有人協助醫療決策，您希望誰最理解您的想法？</p>
-
-                    <div class="option-grid">
-                        <label><input type="radio" name="proxy" value="配偶／伴侶">配偶／伴侶</label>
-                        <label><input type="radio" name="proxy" value="子女">子女</label>
-                        <label><input type="radio" name="proxy" value="父母">父母</label>
-                        <label><input type="radio" name="proxy" value="手足">手足</label>
-                        <label><input type="radio" name="proxy" value="朋友">朋友</label>
-                        <label><input type="radio" name="proxy" value="還不確定">還不確定</label>
-                    </div>
-
-                    <textarea id="proxyNote" placeholder="為什麼是這個人？他／她理解您什麼？"></textarea>
-                </div>
-            </section>
-
-        
-        </div>
+        <img src="images/pfuture.png"
+             alt="不同生命階段的人們在草地上奔跑，迎向充滿希望的未來">
 
     </section>
 
-    <aside class="side-panel">
-        <h2>完成後可以保存</h2>
-        <p>
-            您可以將這份未來準備表下載成圖片，也可以下載可編輯檔，之後再回來繼續修改。
-        </p>
+    <!-- 全站探索進度 -->
 
-        <div class="side-progress">
-            <div id="sideProgressText">目前完成 0 題</div>
-        </div>
+    <div id="life-progress"
+         class="life-progress"></div>
 
-        <div class="file-buttons">
-            <button id="saveBtn" type="button">暫存進度</button>
-            <button id="downloadImageBtn" type="button">下載圖片</button>
-            <button id="exportBtn" type="button">下載可編輯檔</button>
-            <button id="importBtn" type="button">匯入繼續編輯</button>
-            <button id="clearAllBtn" type="button">清除重填</button>
-            <input type="file" id="importInput" accept=".json" style="display:none;">
-        </div>
+    <div class="p7-content">
 
-        <div class="hint">
-            小提醒：圖片適合保存成果；可編輯檔適合之後回到網站繼續修改。
-        </div>
-    </aside>
+        <!-- ========================================
+             收合式操作說明
+        ========================================= -->
+
+        <details class="future-guide">
+
+            <summary class="guide-summary">
+
+                <div class="guide-heading">
+
+                    <h1>寫寫未來準備</h1>
+
+                    <p class="guide-closed-text">
+                        點選觀看該網頁操作說明
+                    </p>
+
+                    <p class="guide-open-text">
+                        點選收合網頁操作說明
+                    </p>
+
+                </div>
+
+                <span class="guide-arrow"
+                      aria-hidden="true"></span>
+
+            </summary>
+
+            <section class="future-intro">
+
+                <div class="intro-story">
+
+                    <h2>帶著心願，迎向未來</h2>
+
+                    <p>
+                        未來或許充滿未知，<br>
+                        但我們仍然可以為自己留下些許準備。
+                    </p>
+
+                    <p>
+                        我們可以思考希望如何生活、如何被照顧，
+                        也可以想想生命最後的心願，
+                        以及有哪些話想留給重要的人。
+                    </p>
+
+                    <p>
+                        這份未來準備手冊，
+                        不是要您現在就決定所有事情，
+                        而是邀請您慢慢整理自己的想法。
+                    </p>
+
+                    <p class="story-note">
+                        未來的想法可以改變，<br>
+                        現在還沒有答案，也沒有關係。
+                    </p>
+
+                </div>
+
+                <div class="intro-steps">
+
+                    <h2>網頁操作方式</h2>
+
+                    <div class="steps-list">
+
+                        <div class="step-item">
+                            <span>1</span>
+                            <p>
+                                點選下方六個主題，
+                                探索您對未來生活的期待。
+                            </p>
+                        </div>
+
+                        <div class="step-item">
+                            <span>2</span>
+                            <p>
+                                每個主題皆可自由複選，
+                                也可以暫時留白。
+                            </p>
+                        </div>
+
+                        <div class="step-item">
+                            <span>3</span>
+                            <p>
+                                您可以在補充欄位中，
+                                寫下更多個人的想法與心願。
+                            </p>
+                        </div>
+
+                        <div class="step-item">
+                            <span>4</span>
+                            <p>
+                                右側會即時整理您的選擇，
+                                您可以隨時返回修改。
+                            </p>
+                        </div>
+
+                        <div class="step-item">
+                            <span>5</span>
+                            <p>
+                                個人紀錄僅暫存於目前的瀏覽器。
+                                請勿填寫帳號、密碼或其他可辨識個人身分的資訊。
+                            </p>
+                        </div>
+
+                        <div class="step-item">
+                            <span>6</span>
+                            <p>
+                                完成探索後，即可前往下一站。
+                                本紀錄僅供個人探索，不具有法律效力。
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </details>
+
+        <!-- ========================================
+             六大主題導覽
+        ========================================= -->
+
+        <section class="topic-navigation">
+
+            <div id="topicGrid"
+                 class="topic-grid"
+                 aria-label="未來準備主題導覽">
+
+                <!-- JS 自動產生六個主題 -->
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             主要探索區
+        ========================================= -->
+
+        <section class="future-layout">
+
+            <!-- ========================================
+                 左側：未來準備探索
+            ========================================= -->
+
+            <section class="future-explore-panel">
+
+                <div class="panel-heading">
+
+                    <h2>探索我的未來準備</h2>
+
+                    <p>
+                        慢慢整理自己對未來的期待與想法。
+                    </p>
+
+                </div>
+
+                <div class="question-progress">
+
+                    <span id="questionNumber">
+                        未來準備 1 / 6
+                    </span>
+
+                    <span class="question-hint">
+                        自由複選・可以留白
+                    </span>
+
+                </div>
+
+                <div class="question-box">
+
+                    <div class="question-topic-row">
+
+                        <span id="questionIcon"
+                              class="question-icon"
+                              aria-hidden="true">
+
+                            🌿
+
+                        </span>
+
+                        <span id="questionTopic"
+                              class="question-topic">
+
+                            生活與醫療價值
+
+                        </span>
+
+                    </div>
+
+                    <h3 id="questionTitle">
+
+                        如果未來面臨重大疾病或生命末期，
+                        您最重視的是什麼？
+
+                    </h3>
+
+                    <p id="questionDescription">
+
+                        想想什麼樣的生活品質，
+                        對您而言是重要的。
+
+                    </p>
+
+                </div>
+
+                <!-- 主題選項 -->
+
+                <div id="optionGrid"
+                     class="option-grid"
+                     aria-label="目前主題的選項">
+
+                    <!-- JS 自動產生選項 -->
+
+                </div>
+
+                <!-- 自由書寫 -->
+
+                <div class="note-section">
+
+                    <label for="futureNote">
+
+                        我還有一些想法……
+
+                        <span>（選填）</span>
+
+                    </label>
+
+                    <textarea
+                        id="futureNote"
+                        rows="6"
+                        placeholder="寫下您目前的想法與心願……"></textarea>
+
+                </div>
+
+                <!-- 上一個與下一個主題 -->
+
+                <div class="question-navigation">
+
+                    <button
+                        type="button"
+                        id="previousQuestionBtn"
+                        class="life-button secondary">
+
+                        ← 上一個主題
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="nextQuestionBtn"
+                        class="life-button">
+
+                        下一個主題 →
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- ========================================
+                 右側：個人未來準備手冊
+            ========================================= -->
+
+            <section class="future-result-panel"
+                     id="futureResult">
+
+                <div class="panel-heading">
+
+                    <h2>我的未來準備手冊</h2>
+
+                    <p>
+                        記錄此刻的想法，為未來留下準備。
+                    </p>
+
+                </div>
+
+                <!-- 本頁填寫狀態 -->
+
+                <div class="future-progress-box">
+
+                    <div class="future-progress-label">
+
+                        <span>已留下想法的主題</span>
+
+                        <span id="futureProgressText">
+                            0 / 6
+                        </span>
+
+                    </div>
+
+                    <div class="future-progress-track"
+                         id="futureProgressTrack"
+                         role="progressbar"
+                         aria-label="已留下想法的主題"
+                         aria-valuemin="0"
+                         aria-valuemax="6"
+                         aria-valuenow="0">
+
+                        <div
+                            id="futureProgressFill"
+                            class="future-progress-fill">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- 六個主題的即時結果 -->
+
+                <div id="futureSummary"
+                     class="future-summary">
+
+                    <!-- JS 自動產生結果 -->
+
+                </div>
+
+                <!-- 結果操作 -->
+
+                <div class="result-buttons">
+
+                    <button
+                        type="button"
+                        id="clearAllBtn"
+                        class="life-button secondary">
+
+                        重新填寫
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="saveBtn"
+                        class="life-button">
+
+                        暫存紀錄
+
+                    </button>
+
+                </div>
+
+                <div id="saveStatus"
+                     class="save-status"
+                     role="status"
+                     aria-live="polite"></div>
+
+            </section>
+
+        </section>
+
+        <!-- ========================================
+             簡潔版旅程導覽
+        ========================================= -->
+
+        <section class="journey-actions">
+
+            <div class="journey-buttons">
+
+                <a href="p4.html"
+                   id="previousPageBtn"
+                   class="life-button secondary">
+
+                    ← 上一站｜聊聊重要關係
+
+                </a>
+
+                <a href="p2.html"
+                   id="nextPageBtn"
+                   class="life-button">
+
+                    下一站｜想想醫療選擇 →
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
 
 </main>
 
 <footer>
+
     生命旅程中的決策輔助網｜本網站目前為測試階段，感謝您的參與與回饋
+
 </footer>
 
-<script src="js/today7.js"></script>
 </body>
+
 </html>
-```

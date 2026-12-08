@@ -1,468 +1,424 @@
 @charset "utf-8";
 
-@import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap');
+/* 首頁基本設定 */
 
-/* 基本設定 */
-* {
-    box-sizing: border-box;
-}
-
-body {
-    padding: 0;
-    margin: 0;
-    font-family: "Chiron GoRound TC", sans-serif;
-    font-size: 1.2rem;
-    background: rgba(240, 234, 210, 1);
-}
-
-/* header */
-header {
-    position: fixed;
-    top: 0;
+.home-page {
     width: 100%;
-    height: 100px;
-    z-index: 200000;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    background: rgba(247, 252, 236, 1);
+    min-height: 100vh;
+    padding-top: var(--header-height, 100px);
+    color: #6c584c;
 }
 
-.logo {
-    width: 90px;
-    background: none;
-}
+/* ========================================
+   一、主視覺輪播
+======================================== */
 
-.logo img {
-    width: 100%;
-    display: block;
-    margin: auto;
-}
-
-/* 隱藏 checkbox */
-#nav-toggle {
-    display: none;
-}
-
-/* 桌機版不要顯示三條線 */
-.nav-btn {
-    display: none;
-}
-
-/* 桌機版 nav */
-nav{
-    flex: 1;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 24px;
-
-    padding-right: 36px;
-    background: none;
-
-    white-space: nowrap;
-}
-
-nav a{
-    display: block;
-    padding: 0;
-    text-decoration: none;
-    color: rgba(108,88,76,1);
-    font-weight: bold;
-    font-size: 1.05em;
-    transition: transform 0.3s ease;
-    background: none;
-}
-
-nav a:hover {
-    text-decoration: underline;
-    color: rgba(108, 88, 76, 1);
-    font-weight: 800;
-    transform: scale(1.12);
-}
-
-/* hero */
 .hero {
     position: relative;
     width: 100%;
     height: 650px;
+    margin: 0;
+    padding: 0;
     overflow: hidden;
-    margin-top: 100px;
+    background: #f0ead2;
 }
 
-.swiper {
+.hero .swiper,
+.hero .swiper-wrapper,
+.hero .swiper-slide {
     width: 100%;
     height: 100%;
 }
 
-.swiper-wrapper {
-    width: 100%;
-    height: 100%;
-}
-
-.swiper-slide {
-    width: 100%;
-    height: 100%;
-}
-
-.swiper-slide img {
+.hero .swiper-slide img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: saturate(65%) brightness(100%);
+    object-position: center center;
 }
 
-/* hero 文字區 */
+/* ========================================
+   二、主視覺文字
+======================================== */
+
 .hero_text {
     position: absolute;
     top: 18%;
     left: 3%;
     z-index: 10;
 
-    background: rgba(240, 234, 210, 0.55);
+    width: fit-content;
+    max-width: 90%;
     padding: 30px 40px;
+
+    background: rgba(254,250,224,0.78);
+    border: 1px solid rgba(255,255,255,0.45);
     border-radius: 20px;
 
-    color: rgba(108, 88, 76, 1);
-    opacity: 0;
+    color: #6c584c;
 
-    animation-name: ant;
-    animation-duration: 3s;
-    animation-iteration-count: 1;
-    animation-direction: normal;
-    animation-fill-mode: forwards;
+    box-shadow: 0 5px 18px rgba(108,88,76,0.06);
+
+    animation: heroFadeIn 2.5s ease-out both;
 }
 
 .hero_text h1 {
-    font-size: 90px;
-    margin: 0 0 20px 0;
-    color: rgba(108, 88, 76, 1);
+    margin: 0 0 18px;
+    color: #6c584c;
+    font-size: clamp(36px, 5.5vw, 90px);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 1px;
 }
 
 .hero_text p {
-    font-size: 20px;
-    color: rgba(108, 88, 76, 0.85);
     margin: 0;
+    color: #6c584c;
+    font-size: 20px;
+    line-height: 1.8;
 }
 
-/* hero 文字動畫 */
-@keyframes ant {
+/* ========================================
+   三、開始生命旅程按鈕
+======================================== */
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    margin-top: 24px;
+}
+
+.hero-actions .start-button {
+    display: inline-block;
+    padding: 15px 30px;
+    background: #79895e;
+    color: #ffffff;
+    border-radius: 25px;
+
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: background 0.25s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.hero-actions .start-button:hover {
+    background: #65764c;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(108,88,76,0.12);
+}
+
+/* ========================================
+   四、文字進場動畫
+======================================== */
+
+@keyframes heroFadeIn {
     from {
-        top: 0%;
         opacity: 0;
+        transform: translateY(-40px);
     }
 
     to {
-        top: 18%;
         opacity: 1;
+        transform: translateY(0);
     }
 }
 
-/* swiper 箭頭與點點 */
-.swiper-button-next,
-.swiper-button-prev {
-    color: rgba(108, 88, 76, 1);
+/* ========================================
+   五、Swiper 箭頭與輪播頁數
+======================================== */
+
+.hero .swiper-button-next,
+.hero .swiper-button-prev {
+    color: #6c584c;
+    z-index: 11;
 }
 
-.swiper-pagination-bullet-active {
-    background: rgba(108, 88, 76, 1);
+.hero .swiper-pagination {
+    bottom: 20px;
 }
 
-/* section 標題 */
-section h1 {
-    color: rgba(108, 88, 76, 1);
-    text-align: center;
+.hero .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    background: #6c584c;
+    opacity: 0.4;
 }
 
-/* article */
-article {
-    clear: both;
-    width: 80%;
-    height: 350px;
-    margin: auto;
-    margin-bottom: 30px;
+.hero .swiper-pagination-bullet-active {
+    background: #6c584c;
+    opacity: 1;
 }
 
-article:hover {
-    cursor: pointer;
+/* ========================================
+   六、關於本團隊
+======================================== */
+
+.about-section {
+    width: 96%;
+    max-width: none;
+    margin: 20px auto 30px;
 }
+
+.about-card {
+    display: grid;
+    grid-template-columns: minmax(0,45fr) minmax(0,55fr);
+    align-items: stretch;
+
+    width: 100%;
+    background: #fefae0;
+    border: 1px solid rgba(169,132,103,0.18);
+    border-radius: 20px;
+    box-shadow: 0 5px 18px rgba(108,88,76,0.06);
+
+    overflow: hidden;
+}
+
+/* 左側圖片 */
 
 .a_left {
     position: relative;
-    float: left;
-    width: 50%;
-    height: 100%;
-}
-
-.a_left a {
-    display: block;
-    position: relative;
-    width: 100%;
-    height: 100%;
-    text-decoration: none;
-    color: inherit;
+    min-width: 0;
+    min-height: 340px;
+    overflow: hidden;
+    background: #e9eddf;
 }
 
 .a_left img {
-    float: left;
+    position: absolute;
+    inset: 0;
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center center;
 }
 
-.moreb {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-	
-    background: rgba(108, 88, 76, 1);
-    padding: 30px;
-    color: rgba(240, 234, 210, 1);
-
-    opacity: 0;
-    transition: opacity 1s ease-in-out;
-}
-
-article:hover .moreb {
-    opacity: 1;
-}
+/* 右側團隊介紹 */
 
 .a_right {
-    float: left;
-    width: 50%;
-    height: 100%;
-    padding: 50px;
-	
-    color: rgba(240, 234, 210, 1);
-    background: rgba(169, 132, 103, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+    padding: 36px 42px;
+
+    background: rgba(254,250,224,0.9);
+    color: #6c584c;
     text-align: left;
-
-    transition: color 1.5s ease-in-out, background 0.5s ease-in-out;
 }
 
-article:hover .a_right {
-    background: rgba(169, 132, 103, 1);
-    color: rgba(240, 234, 210, 0.8);
-}
-
-/* More Details 區塊 */
-.more-detail {
-    width: 100%;
-    padding: 30px 0 60px;
-    background: rgba(240, 234, 210, 1);
-}
-
-/* More Details 標題 */
-.detailtitle {
-    text-align: center;
-    font-size: 40px;
-    font-weight: 900;
-    margin: 55px 0 55px;
-    color: rgba(108, 88, 76, 1);;
-}
-
-/* 四張圖片外層：桌機四張平行 */
-.detail-images {
-    width: 94%;
-    max-width: 1800px;
-    margin: 0 auto 80px;
-
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 54px;
-}
-
-/* 單張圖片盒子 */
-.s_img {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    overflow: hidden;
-    cursor: pointer;
-}
-
-/* 圖片 */
-.s_img{
-    position: relative;
-    display: block;
-    overflow: hidden;
-    border-radius: 24px;
-    text-decoration: none;
-    color: inherit;
-    cursor: pointer;
-}
-
-.s_img img{
-    width: 100%;
-    display: block;
-}
-
-/* More Details 的按鈕：預設隱藏 */
-.s_img_bt {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-
-    background: rgba(108, 88, 76, 0.95);
-    color: rgba(240, 234, 210, 1);
-
-    padding: 22px 32px;
-    font-size: 14px;
+.a_right h2 {
+    margin: 0 0 18px;
+    font-size: 30px;
     font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-
-    z-index: 5;
-    opacity: 0;
-
-    transition: opacity 0.8s ease-in-out;
+    line-height: 1.5;
 }
 
-/* 滑鼠移到圖片時，more 才出現 */
-.s_img:hover .s_img_bt {
-    opacity: 1;
+.a_right p {
+    margin: 0 0 14px;
+    font-size: 18px;
+    line-height: 1.9;
 }
 
-/* 滑鼠移到圖片時，圖片微放大 */
-.s_img:hover img {
-    transform: scale(1.08);
+.a_right p:last-child {
+    margin-bottom: 0;
 }
 
-/* footer */
-footer {
-    clear: both;
-    width: 100%;
-    padding: 10px 0;
-    text-align: center;
-    color: rgba(108, 88, 76, 1);
-    font-weight: bold;
-    font-size: 14px;
+/* 鍵盤操作 */
+
+.home-page a:focus-visible {
+    outline: 3px solid #65764c;
+    outline-offset: 4px;
 }
 
-/* 平板版 */
-@media only screen and (max-width: 1024px) {
-    nav a {
-        padding: 20px 24px;
-        font-size: 1em;
-    }
+/* ========================================
+   七、平板版
+======================================== */
 
-    .hero_text h1 {
-        font-size: 64px;
-    }
-
-    .detail-images {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 36px;
-        width: 88%;
-    }
-}
-
-/* 手機版 */
-@media only screen and (max-width: 768px) {
-
-    header {
-        align-items: center;
-        background: rgba(240, 234, 210, 0.92);
-    }
-
-    .logo {
-        width: 90px;
-    }
-
-    .nav-btn {
-        display: block;
-        padding: 25px 30px;
-        font-size: 36px;
-        color: rgba(108, 88, 76, 1);
-        cursor: pointer;
-        font-weight: bold;
-        line-height: 1;
-    }
-
-    nav {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        padding: 0;
-        background: rgba(240, 234, 210, 0.98);
-        text-align: center;
-    }
-
-    nav a {
-        display: block;
-        padding: 18px 0;
-        font-size: 1.1em;
-        border-top: 1px solid rgba(108, 88, 76, 0.25);
-    }
-
-    #nav-toggle:checked ~ nav {
-        display: block;
-    }
+@media screen and (max-width: 1100px) {
 
     .hero {
-        height: 520px;
-        margin-top: 100px;
+        height: 580px;
     }
 
     .hero_text {
-        top: 25%;
-        left: 5%;
-        right: 5%;
-        padding: 20px;
+        padding: 26px 32px;
     }
 
     .hero_text h1 {
+        font-size: clamp(36px,5.5vw,64px);
+    }
+
+    .hero_text p {
+        font-size: 18px;
+    }
+
+    .about-card {
+        grid-template-columns: minmax(0,42fr) minmax(0,58fr);
+    }
+
+    .a_right {
+        padding: 28px 32px;
+    }
+
+    .a_right h2 {
+        font-size: 26px;
+    }
+
+    .a_right p {
+        font-size: 16px;
+    }
+}
+
+/* ========================================
+   八、手機版
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    .hero {
+        height: 520px;
+    }
+
+    .hero_text {
+        top: 22%;
+        left: 5%;
+        right: 5%;
+        width: auto;
+        max-width: none;
+        padding: 24px;
+        border-radius: 18px;
+    }
+
+    .hero_text h1 {
+        margin-bottom: 14px;
         font-size: 42px;
+        line-height: 1.4;
     }
 
     .hero_text p {
         font-size: 16px;
-        line-height: 1.6em;
+        line-height: 1.8;
     }
 
-    article {
-        width: 90%;
-        height: auto;
+    .hero-actions {
+        margin-top: 18px;
     }
 
-    .a_left,
-    .a_right {
-        float: none;
-        width: 100%;
-        height: auto;
+    .hero-actions .start-button {
+        padding: 13px 24px;
+        font-size: 16px;
+    }
+
+    .about-section {
+        width: 96%;
+        margin: 14px auto 24px;
+    }
+
+    .about-card {
+        grid-template-columns: 1fr;
+        border-radius: 18px;
     }
 
     .a_left {
-        height: 260px;
+        min-height: 0;
+        height: 300px;
     }
 
     .a_right {
-        padding: 30px;
+        padding: 26px 28px;
     }
 
-    .detailtitle {
-        font-size: 38px;
-        margin: 50px 0 35px;
+    .a_right h2 {
+        margin-bottom: 14px;
+        font-size: 25px;
     }
 
-    .detail-images {
-        width: 88%;
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .s_img {
-        aspect-ratio: 1 / 1;
-    }
-
-    .s_img_bt {
-        padding: 18px 28px;
+    .a_right p {
         font-size: 16px;
+        line-height: 1.9;
+    }
+}
+
+/* ========================================
+   九、小尺寸手機
+======================================== */
+
+@media screen and (max-width: 480px) {
+
+    .hero {
+        height: 480px;
+    }
+
+    .hero_text {
+        top: 18%;
+        left: 9%;
+        right: 9%;
+        padding: 20px 18px;
+    }
+
+    .hero_text h1 {
+        font-size: 32px;
+        line-height: 1.45;
+        letter-spacing: 0;
+    }
+
+    .hero_text p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-actions .start-button {
+        width: 100%;
+        padding: 13px 16px;
+        font-size: 15px;
+        text-align: center;
+    }
+
+    .hero .swiper-button-next,
+    .hero .swiper-button-prev {
+        --swiper-navigation-size: 24px;
+    }
+
+    .a_left {
+        height: 240px;
+    }
+
+    .a_right {
+        padding: 24px 20px;
+    }
+
+    .a_right h2 {
+        font-size: 23px;
+    }
+
+    .a_right p {
+        font-size: 15px;
+    }
+}
+
+/* 減少動畫模式 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero_text {
+        animation: none;
+    }
+
+    .hero-actions .start-button {
+        transition: none;
+    }
+
+    .hero-actions .start-button:hover {
+        transform: none;
     }
 }

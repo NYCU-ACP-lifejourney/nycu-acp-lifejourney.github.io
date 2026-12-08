@@ -1,86 +1,239 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>網站說明與知情同意</title>
-    <link href="css/today3.css" rel="stylesheet" type="text/css">
+
+    <meta charset="UTF-8">
+    <meta name="description" content="生命樹旅程與預立醫療準備研究說明頁">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>探探生命樹｜生命旅程中的決策輔助網</title>
+
+    <!-- 全站共用 CSS -->
+    <link href="css/common.css" rel="stylesheet">
+
+    <!-- P3 專屬 CSS -->
+    <link href="css/today3.css" rel="stylesheet">
+
+    <!-- 全站資料暫存系統 -->
+    <script src="js/life-storage.js" defer></script>
+
+    <!-- 全站探索進度系統 -->
+    <script src="js/life-progress.js" defer></script>
+
 </head>
 
 <body>
 
-   <!-- Header / NAV -->
-    <header>
-        <a href="index.html" class="logo">
-            <img src="images/TLOGO.png" alt="ACP網站Logo">
-        </a>
+<!-- 全站導覽列 -->
 
-        <input type="checkbox" id="nav-toggle">
-        <label for="nav-toggle" class="nav-btn">☰</label>
+<header>
+
+    <a href="index.html" class="logo-link">
+        <img class="logo" src="images/TLOGO.png" alt="網站Logo">
+    </a>
+
+    <input type="checkbox" id="menu-toggle">
+
+    <label for="menu-toggle" class="hamburger">&#9776;</label>
 
     <nav>
-        <a href="p3.html">介紹網站緣起</a>
-        <a href="p5.html">繪製生命歷程</a>
-        <a href="p4.html">生命關係牌卡</a>
-        <a href="p2.html">認識維生醫療</a>
-        <a href="p6.html">ACP生命故事</a>
-        <a href="p7.html">為未來做準備</a>
-        <a href="p8.html">推薦相關網站</a>
+        <a href="p3.html">探探生命樹</a>
+        <a href="p5.html">畫畫生命軌跡</a>
+        <a href="p6.html">聽聽生命故事</a>
+        <a href="p4.html">聊聊重要關係</a>
+        <a href="p7.html">寫寫未來準備</a>
+        <a href="p2.html">想想醫療選擇</a>
+        <a href="p9.html">望望生命大樹</a>
+        <a href="p8.html">看看延伸資源</a>
     </nav>
-    </header>
 
-    <!-- 頁面標題 -->
-    <section class="page-title">
-        <h1>網站說明與知情同意</h1>
-        <p>
-            歡迎您參與本網站體驗。本網站目前仍為測試階段，您的使用經驗與回饋將協助我們持續修正與完善網站內容。
-本網站希望透過生命故事、生命歷程繪製、身體與醫療器材認識等內容，陪伴您從自身經驗出發，思考未來照護選擇與重要價值。感謝您的參與，讓本網站能更加貼近使用者需求。<a href="https://www.surveycake.com/s/7zp0A" target="_blank" class="start-btn online-btn">
-                        我同意參加本研究，填寫電子問卷
-                    </a>
-        </p>
+</header>
+
+<main class="p3-page">
+
+    <!-- 生命樹 Hero 圖片 -->
+
+    <section class="hero-tree">
+
+        <img src="images/trrbg.png" alt="我們的生命樹">
+
     </section>
 
-    <!-- 左右兩半主區塊 -->
-    <main class="intro-layout">
+    <!-- 全站生命樹探索進度 -->
 
-        <!-- 左半：研究說明與知情同意 -->
-        <section class="intro-left">
+    <div id="life-progress" class="life-progress"></div>
 
-            <div class="info-card main-invite-card">
-                <h2>親愛的參與者您好</h2>
+    <!-- 主要內容 -->
 
-                <p>
-                    誠摯邀請您參與本研究。本研究為許樹珍教授獲國科會補助之研究計畫，
-                    計畫名稱為「反思和創新本土預立醫療決策輔助模式：敘事、未來觀與設計思考的網站建構」。
-                </p>
+    <section class="content-wrap">
 
-                <p>
-                    本網站將會引領您從自己的生命軌跡出發，探討與您重要的生命關係卡牌排序，並且帶領您認識身體與維生醫療器材之間的關係與運作，最後歡迎您留下您希望預先思索預立醫療的契機與初步思索自己未來的生命規劃。
-                </p>
+        <!-- 研究與網站說明 -->
 
-                <p>
-                    本計畫已通過國立陽明交通大學人體研究倫理審查委員會審查，
-                    審查編號為 <strong>NYCU115060AE</strong>。
-                </p>
+        <div class="research-notice">
 
-            </div>
-            </div>
+            <h2>研究與網站說明</h2>
 
-        </section>
+            <p>
+                本網站由國立陽明交通大學許樹珍教授指導之博士生江家璇建構，
+                目的為協助民眾透過生命樹旅程，整理個人生命經驗、重要關係與未來醫療照護想法。
+            </p>
 
-        <!-- 右半：招募海報 -->
-        <aside class="intro-right">
-            <div class="poster-box">
-                <img src="images/image.png" alt="招募受試者海報">
-            </div>
-        </aside>
+            <p>
+                本網站內容不具法律效力，僅供個人紀錄、研究發表使用。
+                研究成果將以匿名方式呈現，以保護個人隱私。
+            </p>
 
-    </main>
+            <p>
+                您可以自由使用本網站進行紀錄與探索；若您中途停止、未完成所有頁面，
+                皆不會影響您的任何權益。
+            </p>
 
-    <footer>
-        Copyright © 2026 ACP Decision Aid Education Website. All Rights Reserved.
-    </footer>
+            <p>
+                本計畫已通過國立陽明交通大學人體研究倫理審查委員會審查，
+                審查編號為 <strong>NYCU115060AE</strong>。
+            </p>
+
+            <!-- 完整研究說明 -->
+
+            <details class="research-details">
+
+                <summary>查看研究與網站完整說明</summary>
+
+                <div class="details-content">
+
+                    <p>
+                        本網站由國立陽明交通大學許樹珍教授指導之博士生江家璇建構。
+                        網站內容以預立醫療、生命經驗回顧、重要關係整理與未來照護準備為主軸，
+                        目的在於協助使用者透過互動式生命樹旅程，思考個人對未來醫療與照護安排的想法。
+                    </p>
+
+                    <p>
+                        本網站之內容不具法律效力，亦不作為正式醫療決策文件。
+                        個人探索紀錄供您回顧與下載，研究資料則依研究說明及同意範圍進行蒐集與分析。
+                        本研究成果將以匿名方式呈現，以保護您的個人隱私。
+                    </p>
+
+                    <p>
+                        您可以自由使用本網站進行紀錄、探索與下載個人結果。
+                        若您在使用過程中感到不適、想暫停，或不想繼續填寫，皆可隨時停止。
+                        即使您未完成所有頁面、未填寫部分內容，或中途離開網站，
+                        也不會影響您的任何權益。
+                    </p>
+
+                    <p>
+                        本研究為許樹珍教授獲國科會補助，主持之
+                        「反思和創新本土預立醫療決策輔助模式：敘事、未來觀與設計思考的網站建構」
+                        研究計畫，並獲國科會人文與社會科學領域博士候選人撰寫博士論文獎學金支持。
+                    </p>
+
+                    <p>
+                        本計畫已通過國立陽明交通大學人體研究倫理審查委員會審查，
+                        審查編號為 <strong>NYCU115060AE</strong>。
+                    </p>
+
+                    <p>
+                        本網站所使用之圖片皆為 ChatGPT 與 Gemini 產生之圖檔，
+                        僅作為網站視覺輔助與研究展示用途。
+                    </p>
+
+                </div>
+
+            </details>
+
+        </div>
+
+        <!-- 生命樹旅程開場 -->
+
+        <div class="survey-intro">
+
+            <h1>開始前，看看你的生命樹現在在哪裡</h1>
+
+            <p>
+                每個人的生命，都像一棵正在生長的樹。<br>
+                有些時刻，我們回望過去的年輪；<br>
+                有些時刻，我們專注於眼前的枝葉；<br>
+                有些時刻，我們開始想像未來的方向。
+            </p>
+
+            <p class="small-note">
+                帶您一起進入生命樹小檢核。完成後，將會告訴您目前的生命樹狀態，
+                並引導您進入生命軌跡探索。
+            </p>
+
+        </div>
+
+        <!-- 個人探索紀錄說明 -->
+
+        <div class="storage-notice">
+
+            <strong>關於您的生命樹探索紀錄</strong>
+
+            <br>
+
+            本網站將逐步提供個人探索紀錄的暫存功能，
+            讓您在同一裝置及瀏覽器中繼續探索。
+
+            <br>
+
+            在旅程的最後，您將可以回顧已儲存的紀錄，
+            並整理成個人專屬的生命旅程手冊。
+
+            <br>
+
+            建議使用個人裝置，避免在公共或共用電腦留下個人資料。
+            SurveyCake 問卷資料則依研究說明另行處理。
+
+        </div>
+
+        <!-- SurveyCake 問卷 -->
+
+        <div class="surveycake-box">
+
+            <iframe
+                sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals"
+                width="100%"
+                height="760px"
+                src="https://www.surveycake.com/s/7zp0A"
+                style="border:0;"
+                title="生命樹小檢核問卷"
+                allowTransparency="true"
+                frameborder="0">
+            </iframe>
+
+        </div>
+
+        <!-- 下一站 -->
+
+        <div class="journey-actions">
+
+            <h2>讓我們一起踏上生命樹旅程</h2>
+
+            <p>
+                每一棵樹，都有屬於自己的成長故事。<br>
+                接下來，讓我們一起回望生命中的每一段旅程，<br>
+                看看自己的生命樹是如何成長至今。
+            </p>
+
+            <a href="p5.html" class="life-button">
+                下一站｜畫畫生命軌跡 →
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Footer -->
+
+<footer>
+
+    生命旅程中的決策輔助網｜本網站目前為測試階段，感謝您的參與與回饋
+
+</footer>
 
 </body>
+
 </html>

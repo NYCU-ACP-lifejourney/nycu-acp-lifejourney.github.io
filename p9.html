@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>望望生命大樹｜生命旅程中的決策輔助網</title>
+
+    <link href="css/common.css" rel="stylesheet">
+    <link href="css/today9.css" rel="stylesheet">
+
+    <!-- PDF 產生套件 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"
+            defer></script>
+
+    <!-- 全站共用程式 -->
+    <script src="js/life-storage.js" defer></script>
+    <script src="js/life-progress.js" defer></script>
+
+    <!-- P9 專屬程式 -->
+    <script src="js/today9.js" defer></script>
+</head>
+
+<body>
+
+<!-- 全站統一 Header -->
+
+<header>
+
+    <a href="index.html" class="logo-link">
+        <img class="logo"
+             src="images/TLOGO.png"
+             alt="網站Logo">
+    </a>
+
+    <input type="checkbox" id="menu-toggle">
+
+    <label for="menu-toggle" class="hamburger">
+        &#9776;
+    </label>
+
+    <nav>
+        <a href="p3.html">探探生命樹</a>
+        <a href="p5.html">畫畫生命軌跡</a>
+        <a href="p6.html">聽聽生命故事</a>
+        <a href="p4.html">聊聊重要關係</a>
+        <a href="p7.html">寫寫未來準備</a>
+        <a href="p2.html">想想醫療選擇</a>
+        <a href="p9.html">望望生命大樹</a>
+        <a href="p8.html">看看延伸資源</a>
+    </nav>
+
+</header>
+
+<main class="p9-page">
+
+    <!-- 四季生命大樹主視覺 -->
+
+    <section class="hero-tree">
+
+        <img src="images/final.png"
+             alt="四季生命大樹下，人們相聚、談天與休憩">
+
+    </section>
+
+    <!-- 全站探索進度 -->
+
+    <div id="life-progress"
+         class="life-progress"></div>
+
+    <div class="p9-content">
+
+        <!-- ========================================
+             一、回望我的生命旅程
+        ========================================= -->
+
+        <section class="journey-review">
+
+            <div class="section-heading">
+
+                <h1>回望我的生命旅程</h1>
+
+            </div>
+
+            <div class="journey-grid">
+
+                <!-- P3 生命樹 -->
+
+                <button type="button"
+                        class="journey-card"
+                        data-review="p3">
+
+                    <img src="images/trrbg.png"
+                         alt="探探生命樹">
+
+                    <span class="journey-card-content">
+
+                        <span class="journey-card-title">
+                            探探生命樹
+                        </span>
+
+                        <span class="journey-card-subtitle">
+                            認識自己的生命特質
+                        </span>
+
+                        <span id="status-p3"
+                              class="journey-status">
+                            檢視紀錄 →
+                        </span>
+
+                    </span>
+
+                </button>
+
+                <!-- P5 生命軌跡 -->
+
+                <button type="button"
+                        class="journey-card"
+                        data-review="p5">
+
+                    <img src="images/treedraw.png"
+                         alt="畫畫生命軌跡">
+
+                    <span class="journey-card-content">
+
+                        <span class="journey-card-title">
+                            畫畫生命軌跡
+                        </span>
+
+                        <span class="journey-card-subtitle">
+                            回顧走過的生命經歷
+                        </span>
+
+                        <span id="status-p5"
+                              class="journey-status">
+                            檢視紀錄 →
+                        </span>
+
+                    </span>
+
+                </button>
+
+                <!-- P6 生命故事 -->
+
+                <button type="button"
+                        class="journey-card"
+                        data-review="p6">
+
+                    <img src="images/tstore.png"
+                         alt="聽聽生命故事">
+
+                    <span class="journey-card-content">
+
+                        <span class="journey-card-title">
+                            聽聽生命故事
+                        </span>
+
+                        <span class="journey-card-subtitle">
+                            生命故事帶來的啟發
+                        </span>
+
+                        <span id="status-p6"
+                              class="journey-status">
+                            檢視紀錄 →
+                        </span>
+
+                    </span>
+
+                </button>
+
+                <!-- P4 重要關係 -->
+
+                <button type="button"
+                        class="journey-card"
+                        data-review="p4">
+
+                    <img src="images/people.png"
+                         alt="聊聊重要關係">
+
+                    <span class="journey-card-content">
+
+                        <span class="journey-card-title">
+                            聊聊重要關係
+                        </span>
+
+                        <span class="journey-card-subtitle">
+                            想起生命中重要的人
+                        </span>
+
+                        <span id="status-p4"
+                              class="journey-status">
+                            檢視紀錄 →
+                        </span>
+
+                    </span>
+
+                </button>
+
+                <!-- P7 未來準備 -->
+
+                <button type="button"
+                        class="journey-card"
+                        data-review="p7">
+
+                    <img src="images/pfuture.png"
+                         alt="寫寫未來準備">
+
+                    <span class="journey-card-content">
+
+                        <span class="journey-card-title">
+                            寫寫未來準備
+                        </span>
+
+                        <span class="journey-card-subtitle">
+                            整理生命價值與心願
+                        </span>
+
+                        <span id="status-p7"
+                              class="journey-status">
+                            檢視紀錄 →
+                        </span>
+
+                    </span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             二、個人生命探索手冊
+        ========================================= -->
+
+        <section class="handbook-section">
+
+            <h2>帶走我的生命探索手冊</h2>
+
+            <p>
+                將一路走來的經歷、想法與心願，
+                收藏成一份屬於自己的生命紀錄。
+            </p>
+
+            <div class="handbook-actions">
+
+                <button type="button"
+                        id="generatePdfBtn"
+                        class="life-button generate-button">
+
+                    產生我的 PDF 手冊
+
+                </button>
+
+                <div class="pdf-action-row">
+
+                    <button type="button"
+                            id="downloadPdfBtn"
+                            class="life-button secondary"
+                            disabled>
+
+                        下載 PDF
+
+                    </button>
+
+                    <button type="button"
+                            id="sharePdfBtn"
+                            class="life-button secondary"
+                            disabled>
+
+                        分享至 LINE／Email
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="pdfStatus"
+                 class="save-status"
+                 role="status"
+                 aria-live="polite"></div>
+
+            <small class="share-note">
+                若裝置不支援直接分享，
+                請先下載 PDF 再自行傳送。
+            </small>
+
+        </section>
+
+        <!-- ========================================
+             三、SurveyCake 後測與使用回饋
+        ========================================= -->
+
+        <section class="research-section">
+
+            <h2>分享您的生命探索體驗</h2>
+
+            <p>
+                邀請您填寫後測及網站使用回饋，
+                並依個人意願提供生命探索手冊供研究使用。
+            </p>
+
+            <button type="button"
+                    id="surveyBtn"
+                    class="life-button"
+                    disabled>
+
+                前往填寫後測與使用回饋 ↗
+
+            </button>
+
+            <p id="surveyStatus"
+               class="survey-status"
+               aria-live="polite"></p>
+
+            <small>
+                是否提供研究資料，
+                不影響個人手冊的下載與使用。
+            </small>
+
+        </section>
+
+        <!-- ========================================
+             四、個人紀錄管理
+        ========================================= -->
+
+        <details class="privacy-section">
+
+            <summary>
+                我的個人紀錄管理
+            </summary>
+
+            <div class="privacy-content">
+
+                <p>
+                    個人紀錄暫存於目前使用的瀏覽器。
+                    若使用共用裝置，建議保存 PDF 後清除紀錄。
+                </p>
+
+                <button type="button"
+                        id="clearAllBtn"
+                        class="clear-all-button">
+
+                    清除所有個人探索紀錄
+
+                </button>
+
+                <small>
+                    清除後無法復原，
+                    但不影響已下載、分享或上傳的檔案。
+                </small>
+
+                <p id="privacyStatus"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </div>
+
+        </details>
+
+        <!-- ========================================
+             五、頁面導覽
+        ========================================= -->
+
+        <section class="journey-actions">
+
+            <div class="journey-buttons">
+
+                <a href="p2.html"
+                   class="life-button secondary">
+
+                    ← 上一站｜想想醫療選擇
+
+                </a>
+
+                <a href="p8.html"
+                   class="life-button">
+
+                    看看延伸資源 →
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<!-- ========================================
+     個人探索紀錄檢視視窗
+========================================= -->
+
+<dialog id="reviewDialog"
+        class="review-dialog"
+        aria-labelledby="reviewDialogTitle">
+
+    <div class="dialog-header">
+
+        <h2 id="reviewDialogTitle">
+            我的生命探索紀錄
+        </h2>
+
+        <button type="button"
+                id="closeReviewBtn"
+                class="dialog-close"
+                aria-label="關閉個人紀錄">
+
+            ×
+
+        </button>
+
+    </div>
+
+    <div id="reviewDialogContent"
+         class="dialog-content"></div>
+
+    <div class="dialog-actions">
+
+        <a id="editReviewLink"
+           href="p3.html"
+           class="life-button secondary">
+
+            返回原網頁
+
+        </a>
+
+        <button type="button"
+                id="finishReviewBtn"
+                class="life-button">
+
+            返回生命大樹
+
+        </button>
+
+    </div>
+
+</dialog>
+
+<footer>
+    生命旅程中的決策輔助網｜本網站目前為測試階段，感謝您的參與與回饋
+</footer>
+
+</body>
+</html>

@@ -1,515 +1,1298 @@
-@import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap');
+/* ========================================
+   P2｜想想醫療選擇
 
-/* 基本設定 */
-*{
-    padding: 0;
+   Header / NAV / Footer
+   由 common.css 統一管理
+======================================== */
+
+.p2-page {
+    width: 100%;
+    min-height: 100vh;
+
+    padding-top: var(--header-height, 100px);
+
+    color: #6c584c;
+}
+
+/* ========================================
+   一、主視覺
+======================================== */
+
+.p2-page .hero-tree {
+    width: 100%;
+
     margin: 0;
-    box-sizing: border-box;
-}
+    padding: 0;
 
-html,
-body{
-    overflow-x: hidden;
-}
+    overflow: hidden;
 
-body{
-    font-family: "Chiron GoRound TC", sans-serif;
-    font-size: 1.2rem;
     background: #f0ead2;
 }
 
-/* header：和首頁 NAV 一樣 */
-header{
-    position: fixed;
-    top: 0;
+.p2-page .hero-tree img {
+    display: block;
+
     width: 100%;
-    height: 100px;
-    z-index: 1000;
+    height: 320px;
+
+    object-fit: cover;
+    object-position: center center;
+
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* ========================================
+   二、全站探索進度
+======================================== */
+
+.p2-page .life-progress {
+    width: 96%;
+    max-width: none;
+
+    margin: 16px auto 0;
+    padding: 14px 24px;
+
+    background: rgba(254, 250, 224, 0.86);
+
+    border: 1px solid rgba(169, 132, 103, 0.16);
+    border-radius: 18px;
+
+    box-shadow:
+        0 4px 12px rgba(108, 88, 76, 0.06);
+}
+
+.p2-content {
+    width: 96%;
+    max-width: none;
+
+    margin: 18px auto 20px;
+}
+
+/* ========================================
+   三、收合式操作說明
+======================================== */
+
+.medical-guide {
+    width: 100%;
+
+    margin-bottom: 18px;
+
+    background: rgba(254, 250, 224, 0.86);
+
+    border: 1px solid rgba(169, 132, 103, 0.18);
+    border-radius: 20px;
+
+    box-shadow:
+        0 5px 18px rgba(108, 88, 76, 0.06);
+
+    overflow: hidden;
+}
+
+.guide-summary {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 18px 55px;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.guide-summary::-webkit-details-marker {
+    display: none;
+}
+
+.guide-summary::marker {
+    content: "";
+}
+
+.guide-summary:hover {
+    background: rgba(169, 132, 103, 0.08);
+}
+
+.guide-heading {
+    width: 100%;
+
+    text-align: center;
+}
+
+.guide-heading h1 {
+    margin-bottom: 5px;
+
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.guide-heading p {
+    color: #887768;
+
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.guide-open-text {
+    display: none;
+}
+
+.medical-guide[open] .guide-open-text {
+    display: block;
+}
+
+.medical-guide[open] .guide-closed-text {
+    display: none;
+}
+
+/* 收合箭頭 */
+
+.guide-arrow {
+    position: absolute;
+
+    right: 28px;
+    top: 50%;
+
+    width: 12px;
+    height: 12px;
+
+    border-right: 2px solid #6c584c;
+    border-bottom: 2px solid #6c584c;
+
+    transform:
+        translateY(-70%) rotate(45deg);
+
+    transition: transform 0.2s ease;
+}
+
+.medical-guide[open] .guide-arrow {
+    transform:
+        translateY(-30%) rotate(225deg);
+}
+
+.medical-guide[open] .guide-summary {
+    border-bottom:
+        1px solid rgba(169, 132, 103, 0.2);
+}
+
+/* ========================================
+   四、展開後的操作說明
+======================================== */
+
+.medical-intro {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 55fr)
+        minmax(0, 45fr);
+
+    align-items: center;
+
+    gap: 24px;
+
+    padding: 20px 32px;
+}
+
+/* 左側引導 */
+
+.intro-story {
+    min-width: 0;
+
+    padding: 10px 20px;
+
+    text-align: center;
+}
+
+.intro-story h2 {
+    margin-bottom: 14px;
+
+    font-size: 24px;
+    line-height: 1.5;
+}
+
+.intro-story p {
+    margin-bottom: 10px;
+
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+.intro-story .story-note {
+    margin: 12px 0 0;
+
+    color: #65764c;
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* 右側操作 */
+
+.intro-steps {
+    min-width: 0;
+
+    padding: 4px 0 4px 36px;
+
+    border-left:
+        1px solid rgba(169, 132, 103, 0.3);
+}
+
+.intro-steps h2 {
+    margin-bottom: 12px;
+
+    font-size: 20px;
+}
+
+.steps-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+.step-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+}
+
+.step-item span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 27px;
+    height: 27px;
+
+    background: #87986a;
+    color: #ffffff;
+
+    border-radius: 50%;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.step-item p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   五、主要內容區塊
+======================================== */
+
+.medical-section,
+.challenge-section,
+.rights-section {
+    width: 100%;
+
+    margin-bottom: 18px;
+    padding: 22px;
+
+    background: rgba(254, 250, 224, 0.9);
+
+    border: 1px solid rgba(169, 132, 103, 0.18);
+    border-radius: 20px;
+
+    box-shadow:
+        0 5px 18px rgba(108, 88, 76, 0.06);
+}
+
+.section-heading {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+
+    border-bottom:
+        1px solid rgba(169, 132, 103, 0.2);
+
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin-bottom: 5px;
+
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.section-heading p {
+    color: #887768;
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   六、人體及醫療器材
+
+   左側35%
+   右側65%
+   左右自動等高
+======================================== */
+
+.medical-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 35fr)
+        minmax(0, 65fr);
+
+    align-items: stretch;
+
+    gap: 16px;
+}
+
+.body-section,
+.device-section {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: 18px;
+
+    background: #f4f3e6;
+
+    border: 1px solid #e0ddcb;
+    border-radius: 16px;
+}
+
+/* ========================================
+   七、左側人體器官圖
+======================================== */
+
+.body-section {
+    text-align: center;
+}
+
+.body-section h3 {
+    margin-bottom: 10px;
+
+    font-size: 22px;
+    line-height: 1.5;
+}
+
+.body-image-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 8px 0;
+}
+
+.body-image {
+    display: block;
+
+    width: 100%;
+    max-width: 480px;
+
+    height: auto;
+    max-height: 680px;
+
+    object-fit: contain;
+    object-position: center center;
+
+    border-radius: 12px;
+}
+
+/* ========================================
+   八、右側醫療器材
+======================================== */
+
+.device-heading {
+    margin-bottom: 14px;
+}
+
+.device-heading h3 {
+    margin-bottom: 5px;
+
+    font-size: 22px;
+    line-height: 1.5;
+}
+
+.device-heading p {
+    color: #887768;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.device-list {
+    display: grid;
+
+    grid-template-rows:
+        repeat(4, 1fr);
+
+    flex: 1;
+
+    gap: 10px;
+}
+
+/* 單一醫療器材卡片 */
+
+.device-card {
+    display: grid;
+
+    grid-template-columns:
+        minmax(100px, 30fr)
+        minmax(0, 70fr);
+
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 16px;
+
+    padding: 12px 16px;
+
+    background: #fffdf5;
+    color: #6c584c;
+
+    border: 1px solid #e0d7c5;
+    border-radius: 15px;
+
+    font: inherit;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.device-card:hover {
+    background: #eef0e1;
+
+    border-color: #a1ae88;
+
+    box-shadow:
+        0 4px 12px rgba(108, 88, 76, 0.08);
+}
+
+/* 醫療器材圖片 */
+
+.device-card img {
+    display: block;
+
+    width: 100%;
+    height: 130px;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+/* 醫療器材文字 */
+
+.device-text {
+    display: block;
+
+    min-width: 0;
+}
+
+.organ-label {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #65764c;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.device-title {
+    display: block;
+
+    margin-bottom: 2px;
+
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.device-name {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.device-description {
+    display: block;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.device-action {
+    display: block;
+
+    margin-top: 8px;
+
+    color: #65764c;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ========================================
+   九、理解醫療的幫助與挑戰
+======================================== */
+
+.challenge-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 14px;
+
+    margin-bottom: 16px;
+}
+
+.challenge-card {
+    padding: 18px;
+
+    background: #fffdf5;
+
+    border: 1px solid #ded5c3;
+    border-radius: 14px;
+
+    text-align: center;
+}
+
+.challenge-icon {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 30px;
+}
+
+.challenge-card h3 {
+    margin-bottom: 8px;
+
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.challenge-card p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* 簡短的反思引導 */
+
+.challenge-reflection {
+    padding: 20px;
+
+    background: #e9eddf;
+
+    border: 1px solid #d5dfc7;
+    border-radius: 14px;
+
+    text-align: center;
+}
+
+.challenge-reflection h3 {
+    margin-bottom: 10px;
+
+    color: #53613f;
+
+    font-size: 21px;
+    line-height: 1.7;
+}
+
+.challenge-reflection p {
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* ========================================
+   十、病人自主權利法簡介
+======================================== */
+
+.rights-section {
+    padding: 26px 32px;
+
+    text-align: center;
+}
+
+.rights-section h2 {
+    margin-bottom: 16px;
+
+    font-size: 24px;
+    line-height: 1.5;
+}
+
+.rights-section > p {
+    max-width: 1050px;
+
+    margin: 0 auto 12px;
+
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* 延伸資源連結 */
+
+.resource-link {
+    margin-top: 18px;
+    padding-top: 16px;
+
+    border-top:
+        1px solid rgba(169, 132, 103, 0.2);
+}
+
+.resource-link a {
+    display: inline-block;
+
+    color: #65764c;
+
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.8;
+
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.resource-link a:hover {
+    color: #53613f;
+}
+
+/* ========================================
+   十一、醫療器材詳細視窗
+======================================== */
+
+.device-dialog {
+    position: fixed;
+    inset: 0;
+
+    width: min(880px, 94vw);
+    max-width: 94vw;
+
+    max-height: 90vh;
+    max-height: 90dvh;
+
+    margin: auto;
+    padding: 0;
+
+    background: #fefae0;
+    color: #6c584c;
+
+    border: none;
+    border-radius: 20px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.25);
+
+    overflow: auto;
+
+    font-family: inherit;
+}
+
+.device-dialog::backdrop {
+    background: rgba(50, 43, 37, 0.58);
+}
+
+/* 視窗上方標題 */
+
+.dialog-header {
+    position: sticky;
+    top: 0;
+
+    z-index: 5;
 
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    background: rgb(247,252,236);
+    gap: 15px;
+
+    padding: 16px 24px;
+
+    background: #f7f4e3;
+
+    border-bottom: 1px solid #ded5c3;
 }
 
-/* logo */
-.logo{
-    width: 70px;
-    background: none;
-    margin-left: 0;
-}
-
-.logo img{
-    width: 100%;
+.dialog-category {
     display: block;
+
+    margin-bottom: 5px;
+
+    color: #65764c;
+
+    font-size: 13px;
+    font-weight: 700;
 }
 
-nav{
-    flex: 1;
+.dialog-header h2 {
+    font-size: 24px;
+    line-height: 1.5;
+}
+
+/* 關閉按鈕 */
+
+.dialog-close {
     display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 24px;
-
-    padding-right: 36px;
-    background: none;
-
-    white-space: nowrap;
-}
-
-nav a{
-    display: block;
-    padding: 0;
-    text-decoration: none;
-    color: rgba(108,88,76,1);
-    font-weight: bold;
-    font-size: 1.05em;
-    transition: transform 0.3s ease;
-    background: none;
-}
-
-nav a:hover{
-    text-decoration: underline;
-    color: rgba(108,88,76,1);
-    font-weight: 800;
-    transform: scale(1.08);
-    background: none;
-}
-
-/* 隱藏 checkbox */
-#nav-toggle{
-    display: none;
-}
-
-/* 桌機版不顯示三條線 */
-.nav-btn{
-    display: none;
-}
-
-/* 頁面標題區 */
-.page-title{
-    width: 78%;
-    max-width: 1200px;
-    margin: 115px auto 45px;
-    text-align: center;
-
-    background: rgba(108,88,76,0.52);
-    padding: 34px 58px;
-    border-radius: 32px;
-
-    animation: fadeUp 1.5s ease-out forwards;
-    opacity: 0;
-}
-
-.page-title h1{
-    margin: 0 0 16px;
-    font-size: 42px;
-    color: rgba(108,88,76,1);
-
-    animation-name: fadeUp;
-    animation-duration: 1.5s;
-    animation-fill-mode: forwards;
-    animation-timing-function: ease-out;
-    opacity: 0;
-}
-
-.page-title p{
-    margin: 0;
-    font-size: 20px;
-    line-height: 1.8;
-    color: rgba(108,88,76,1);
-
-    animation-name: fadeUp;
-    animation-duration: 1.8s;
-    animation-delay: 0.4s;
-    animation-fill-mode: forwards;
-    animation-timing-function: ease-out;
-    opacity: 0;
-}
-
-/* 動畫設定 */
-@keyframes fadeUp{
-    from{
-        opacity: 0;
-        transform: translateY(35px);
-    }
-
-    to{
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* 主版面：左邊身體圖，右邊器材列表 */
-.medical-layout{
-    width: 85%;
-    margin: 0 auto 40px;
-
-    display: grid;
-    grid-template-columns: 1fr 1.45fr;
-    gap: 28px;
-    align-items: stretch;
-}
-
-/* 左側身體圖 */
-.body-section{
-    background: rgba(240,234,210,1);
-    padding: 25px;
-    height: 100%;
-}
-
-.body-section img{
-    width: 100%;
-    height: 760px;
-    object-fit: contain;
-    object-position: center;
-    display: block;
-}
-
-/* 右側器材區：總高度跟左邊貓咪一樣 */
-.device-section{
-    height: 760px;
-
-    display: grid;
-    grid-template-rows: repeat(4, 1fr);
-    gap: 14px;
-}
-
-/* fancybox 點擊連結 */
-.device-link{
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    min-height: 0;
-    height: 100%;
-}
-
-/* 每一張器材卡片：固定在右側總高度內 */
-.device-section article{
-    display: grid;
-    grid-template-columns: 235px 1fr;
-    gap: 20px;
+    justify-content: center;
     align-items: center;
 
-    height: 100%;
-    min-height: 0;
-    padding: 14px 22px;
+    flex-shrink: 0;
 
-    background: #fefae0;
-    border-radius: 24px;
-    transition: 0.4s ease;
+    width: 42px;
+    height: 42px;
 
-    overflow: hidden;
-}
+    background: #e8dfcc;
+    color: #6c584c;
 
-/* 器材圖片：圖片放大，但不撐爆卡片 */
-.device-section article img{
-    width: 100%;
-    height: 142px;
-    object-fit: contain;
-    display: block;
-}
+    border: none;
+    border-radius: 50%;
 
-/* 右側文字外層：避免文字把卡片撐爆 */
-.device-text{
-    min-width: 0;
-    overflow: hidden;
-}
+    font: inherit;
+    font-size: 28px;
 
-/* 右側文字標題 */
-.device-text h2{
-    margin: 0 0 6px;
-    font-size: 21px;
-    line-height: 1.22;
-    color: rgba(108,88,76,1);
-}
-
-/* 右側文字內文 */
-.device-text p{
-    margin: 0;
-    font-size: 14.5px;
-    line-height: 1.45;
-    color: rgba(108,88,76,1);
-}
-
-/* hover 效果 */
-.device-section article:hover{
-    background: #a98467;
-    transform: translateY(-6px);
-    box-shadow: 0 12px 24px rgba(108,88,76,0.25);
     cursor: pointer;
 }
 
-.device-section article:hover h2,
-.device-section article:hover p{
-    color: #fefae0;
+.dialog-close:hover {
+    background: #dcd0b7;
 }
 
-/* fancybox 跳出說明外框：修正版 */
-.device-popup{
-    width: auto;
-    max-width: 90vw;
-    height: auto;
-    max-height: 86vh;
+.dialog-content {
+    padding: 20px;
+}
 
-    padding: 24px;
-    background: rgba(240,234,210,1);
-    color: rgba(108,88,76,1);
-    line-height: 1.8;
-    border-radius: 18px;
-    font-family: "Chiron GoRound TC", sans-serif;
+/* ========================================
+   十二、原本的詳細操作圖片
+
+   支援放大及捲動檢視
+======================================== */
+
+.dialog-image-area {
+    margin-bottom: 14px;
+
+    background: #fffdf5;
+
+    border: 1px solid #ded5c3;
+    border-radius: 14px;
 
     overflow: hidden;
-    text-align: center;
 }
 
-/* fancybox 裡面的圖片：置中、等比例縮小、不拖曳 */
-.device-popup img{
+.image-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 14px;
+
+    background: #e9eddf;
+    color: #65764c;
+
+    font-size: 13px;
+}
+
+.image-toolbar button {
+    padding: 7px 12px;
+
+    background: #79895e;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.dialog-image-scroll {
+    max-height: 65vh;
+
+    padding: 12px;
+
+    overflow: auto;
+}
+
+.dialog-image-scroll img {
     display: block;
 
-    max-width: 86vw;
-    max-height: 78vh;
-
     width: auto;
+    max-width: 100%;
+
     height: auto;
+    max-height: 62vh;
+
+    margin: 0 auto;
 
     object-fit: contain;
-    margin: 0 auto;
 }
 
-/* 讓 fancybox 跳出視窗蓋在 NAV 上面 */
-.fancybox-overlay{
-    z-index: 99999 !important;
+/* 圖片放大 */
+
+.dialog-image-scroll.zoomed img {
+    width: 160%;
+    max-width: none;
+
+    height: auto;
+    max-height: none;
+
+    margin: 0;
 }
 
-.fancybox-wrap{
-    z-index: 100000 !important;
+/* ========================================
+   十三、詳細衛教文字
+======================================== */
+
+.dialog-info {
+    margin-bottom: 10px;
+
+    padding: 14px 16px;
+
+    border-radius: 12px;
 }
 
-/* fancybox 外框置中 */
-.fancybox-skin,
-.fancybox-outer{
-    text-align: center !important;
-    background: transparent !important;
+.dialog-info h3 {
+    margin-bottom: 6px;
+
+    font-size: 18px;
+    line-height: 1.5;
 }
 
-/* 防止 fancybox 內部出現水平拖曳條 */
-.fancybox-inner{
-    overflow: hidden !important;
-    text-align: center !important;
+.dialog-info p {
+    font-size: 15px;
+    line-height: 1.85;
 }
 
-/* 如果你是直接點圖片開大圖，這段會生效 */
-.fancybox-image{
-    display: block !important;
+/* 醫療的幫助 */
 
-    max-width: 86vw !important;
-    max-height: 78vh !important;
+.benefit-info {
+    background: #e9eddf;
 
-    width: auto !important;
-    height: auto !important;
-
-    object-fit: contain !important;
-    margin: 0 auto !important;
+    border-left: 5px solid #87986a;
 }
 
-/* footer */
-footer{
-    clear: both;
-    width: 100%;
-    padding: 20px 40px;
-    text-align: center;
-    color: rgba(108,88,76,1);
-    font-weight: bold;
-    font-size: 14px;
+/* 醫療的挑戰 */
+
+.challenge-info {
+    background: #f2eadc;
+
+    border-left: 5px solid #a98467;
+}
+
+.dialog-reminder {
+    margin: 12px 0;
+
+    color: #887768;
+
+    font-size: 13px;
     line-height: 1.8;
 }
 
-/* 平板 */
-@media only screen and (max-width: 1200px){
+.dialog-actions {
+    display: flex;
+    justify-content: center;
 
-    nav{
-        padding-right: 20px;
+    padding-top: 6px;
+}
+
+/* ========================================
+   十四、鍵盤操作
+======================================== */
+
+.p2-page button:focus-visible,
+.p2-page summary:focus-visible,
+.p2-page a:focus-visible,
+.device-dialog button:focus-visible {
+    outline: 2px solid #65764c;
+
+    outline-offset: 3px;
+}
+
+/* ========================================
+   十五、上一站與下一站
+======================================== */
+
+.journey-actions {
+    width: 100%;
+
+    margin: 20px auto 0;
+    padding: 10px 0 20px;
+
+    text-align: center;
+}
+
+.journey-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 14px;
+}
+
+.journey-buttons .life-button {
+    border-radius: 25px;
+}
+
+/* ========================================
+   十六、平板版
+======================================== */
+
+@media screen and (max-width: 1100px) {
+
+    .p2-page .hero-tree img {
+        height: 280px;
     }
 
-    nav a{
-        padding: 20px 18px;
-        font-size: 0.95em;
+    .medical-intro {
+        padding: 20px 24px;
+
+        gap: 18px;
     }
 
-    .medical-layout{
-        width: 90%;
-        grid-template-columns: 1fr 1.35fr;
-        gap: 24px;
+    .intro-story {
+        padding: 10px 12px;
     }
 
-    .device-section{
-        height: 760px;
+    .intro-steps {
+        padding-left: 24px;
+    }
+
+    .medical-layout {
+        grid-template-columns:
+            minmax(0, 36fr)
+            minmax(0, 64fr);
+
+        gap: 12px;
+    }
+
+    .body-section,
+    .device-section {
+        padding: 14px;
+    }
+
+    .device-card {
+        gap: 12px;
+
+        padding: 12px;
+    }
+
+    .device-card img {
+        height: 115px;
+    }
+
+    .device-title {
+        font-size: 18px;
+    }
+
+    .device-name {
+        font-size: 15px;
+    }
+
+    .device-description {
+        font-size: 14px;
+    }
+
+}
+
+/* ========================================
+   十七、手機版
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    .p2-page .hero-tree img {
+        height: 190px;
+    }
+
+    .p2-page .life-progress {
+        width: 96%;
+
+        margin: 12px auto 0;
+        padding: 12px 16px;
+
+        border-radius: 14px;
+    }
+
+    .p2-content {
+        width: 96%;
+
+        margin: 14px auto;
+    }
+
+    .medical-guide {
+        margin-bottom: 14px;
+    }
+
+    .guide-summary {
+        padding: 16px 36px;
+    }
+
+    .guide-heading h1 {
+        font-size: 22px;
+    }
+
+    .guide-heading p {
+        font-size: 14px;
+    }
+
+    .guide-arrow {
+        right: 18px;
+
+        width: 10px;
+        height: 10px;
+    }
+
+    /* 操作說明改為上下排列 */
+
+    .medical-intro {
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+
+        padding: 18px;
+    }
+
+    .intro-story {
+        padding: 4px 0;
+    }
+
+    .intro-story h2 {
+        font-size: 21px;
+    }
+
+    .intro-story p {
+        font-size: 15px;
+    }
+
+    .intro-steps {
+        padding: 16px 0 0;
+
+        border-left: none;
+
+        border-top:
+            1px solid rgba(169, 132, 103, 0.3);
+    }
+
+    .intro-steps h2 {
+        font-size: 19px;
+    }
+
+    .step-item p {
+        font-size: 14px;
+    }
+
+    /* 主要內容 */
+
+    .medical-section,
+    .challenge-section,
+    .rights-section {
+        margin-bottom: 14px;
+
+        padding: 16px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .section-heading p {
+        font-size: 14px;
+    }
+
+    /* 人體圖與器材上下排列 */
+
+    .medical-layout {
+        grid-template-columns: 1fr;
+
+        align-items: start;
+
         gap: 14px;
     }
 
-    .device-section article{
-        grid-template-columns: 210px 1fr;
-        gap: 18px;
-        padding: 14px 18px;
+    .body-image {
+        max-width: 380px;
+        max-height: 480px;
     }
 
-    .device-section article img{
-        height: 130px;
+    .device-list {
+        grid-template-rows: none;
     }
 
-    .device-text h2{
+    .device-card img {
+        height: 125px;
+    }
+
+    /* 醫療挑戰 */
+
+    .challenge-grid {
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+    }
+
+    .challenge-card {
+        padding: 16px;
+    }
+
+    .challenge-reflection h3 {
         font-size: 19px;
-        line-height: 1.22;
     }
 
-    .device-text p{
-        font-size: 13.5px;
-        line-height: 1.45;
+    .challenge-reflection p {
+        font-size: 15px;
     }
+
+    /* 病人自主權利法 */
+
+    .rights-section h2 {
+        font-size: 22px;
+    }
+
+    .rights-section > p {
+        font-size: 15px;
+    }
+
+    .resource-link a {
+        font-size: 15px;
+    }
+
+    /* 詳細醫療圖片視窗 */
+
+    .dialog-header {
+        padding: 14px 16px;
+    }
+
+    .dialog-header h2 {
+        font-size: 20px;
+    }
+
+    .dialog-content {
+        padding: 14px;
+    }
+
+    .journey-actions {
+        margin-top: 14px;
+
+        padding: 8px 0 14px;
+    }
+
 }
 
-/* RWD：螢幕變小才出現三條線 */
-@media only screen and (max-width: 768px){
+/* ========================================
+   十八、小尺寸手機
+======================================== */
 
-    header{
-        height: auto;
-        min-height: 90px;
-        align-items: center;
-        background: rgba(240,234,210,1);
+@media screen and (max-width: 480px) {
+
+    .medical-section,
+    .challenge-section,
+    .rights-section {
+        padding: 12px;
     }
 
-    .logo{
-        width: 70px;
+    .body-section,
+    .device-section {
+        padding: 12px;
     }
 
-    .nav-btn{
-        display: block;
-        padding: 25px 30px;
-        font-size: 36px;
-        color: rgba(108,88,76,1);
-        cursor: pointer;
-        font-weight: bold;
-        line-height: 1;
+    .body-image {
+        max-height: 390px;
     }
 
-    nav{
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        padding: 0;
-        background: rgba(240,234,210,1);
-        text-align: center;
+    .body-section h3,
+    .device-heading h3 {
+        font-size: 20px;
     }
 
-    nav a{
-        display: block;
-        padding: 18px 0;
-        font-size: 1.1em;
-        border-top: 1px solid rgba(108,88,76,0.25);
-    }
+    .device-card {
+        grid-template-columns:
+            minmax(80px, 30fr)
+            minmax(0, 70fr);
 
-    #nav-toggle:checked ~ nav{
-        display: block;
-    }
+        gap: 10px;
 
-    .page-title{
-        width: 88%;
-        margin-top: 130px;
-        padding: 26px 24px;
-    }
-
-    .page-title h1{
-        font-size: 26px;
-    }
-
-    .page-title p{
-        font-size: 13px;
-        line-height: 1.7;
-    }
-
-    .medical-layout{
-        width: 90%;
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .body-section{
         padding: 10px;
     }
 
-    .body-section img{
-        height: 420px;
+    .device-card img {
+        height: 105px;
     }
 
-    .device-section{
-        height: auto;
-        display: grid;
-        grid-template-rows: none;
-        gap: 24px;
+    .device-title {
+        font-size: 17px;
     }
 
-    .device-link{
-        height: auto;
+    .device-name {
+        font-size: 14px;
     }
 
-    .device-section article{
-        grid-template-columns: 1fr;
-        text-align: center;
-        min-height: auto;
-        height: auto;
-        padding: 28px 22px;
-        overflow: visible;
+    .device-description {
+        font-size: 14px;
     }
 
-    .device-section article img{
-        height: 180px;
-        margin: 0 auto;
+    .section-heading h2 {
+        font-size: 20px;
     }
 
-    .device-text{
-        overflow: visible;
+    .challenge-reflection {
+        padding: 15px;
     }
 
-    .device-text h2{
-        margin: 0 0 8px;
-        font-size: 22px;
-        line-height: 1.3;
+    .challenge-reflection h3 {
+        font-size: 18px;
     }
 
-    .device-text p{
-        margin: 0;
-        font-size: 15px;
-        line-height: 1.6;
+    .rights-section {
+        padding: 20px 16px;
     }
 
-    .device-popup{
-        width: auto;
-        max-width: 90vw;
-        max-height: 84vh;
-        padding: 16px;
-        overflow: hidden;
-        text-align: center;
+    .journey-buttons {
+        flex-direction: column;
     }
 
-    .device-popup img{
-        max-width: 82vw;
-        max-height: 76vh;
-        width: auto;
-        height: auto;
-        object-fit: contain;
-        margin: 0 auto;
+    .journey-buttons .life-button {
+        width: 100%;
+        max-width: 340px;
     }
 
-    .fancybox-image{
-        max-width: 82vw !important;
-        max-height: 76vh !important;
-        width: auto !important;
-        height: auto !important;
-        object-fit: contain !important;
-        margin: 0 auto !important;
+}
+
+/* 減少不必要的動畫 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .guide-arrow,
+    .device-card {
+        transition: none;
     }
+
 }

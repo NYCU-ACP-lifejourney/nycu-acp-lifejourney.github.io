@@ -1,501 +1,1062 @@
-@import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap');
 
-/* 基本設定 */
-*{
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
+/* ========================================
+   P5｜畫畫生命軌跡
+
+   Header、NAV、Footer、共用按鈕
+   由 common.css 統一管理
+======================================== */
+
+/* 頁面基本設定 */
+
+.p5-page {
+    width: 100%;
+    min-height: 100vh;
+    padding-top: var(--header-height, 100px);
 }
 
-body{
-    font-family: "Chiron GoRound TC", sans-serif;
-    font-size: 1.2rem;
+/* ========================================
+   Hero：與 P3 完全一致
+======================================== */
+
+.hero-tree {
+    width: 100%;
     background: #f0ead2;
-    color: rgba(108,88,76,1);
-}
-
-/* header */
-header{
-    position: fixed;
-    top: 0;
-    width: 100%;
-    height: 100px;
-    z-index: 1000;
-
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    background: rgb(247,252,236);
-}
-
-/* logo */
-.logo{
-    width: 70px;
-    background: none;
-    margin-left: 0;
-}
-
-.logo img{
-    width: 100%;
-    display: block;
-}
-
-/* nav */
-nav{
-    flex: 1;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 24px;
-
-    padding-right: 36px;
-    background: none;
-
-    white-space: nowrap;
-}
-
-nav a{
-    display: block;
-    padding: 0;
-    text-decoration: none;
-    color: rgba(108,88,76,1);
-    font-weight: bold;
-    font-size: 1.05em;
-    transition: transform 0.3s ease;
-    background: none;
-}
-
-nav a:hover{
-    text-decoration: underline;
-    color: rgba(108,88,76,1);
-    font-weight: 800;
-    transform: scale(1.08);
-    background: none;
-}
-
-/* 隱藏 checkbox */
-#nav-toggle{
-    display: none;
-}
-
-/* 桌機版不顯示三條線 */
-.nav-btn{
-    display: none;
-}
-
-/* 頁面標題 */
-.page-title{
-    width: 78%;
-    max-width: 1200px;
-    margin: 125px auto 45px;
-    text-align: center;
-
-    background: rgba(108,88,76,0.52);
-    padding: 34px 58px;
-    border-radius: 32px;
-
-    animation: fadeUp 1.5s ease-out forwards;
-    opacity: 0;
-}
-
-.page-title h1{
-    margin-bottom: 16px;
-    font-size: 42px;
-    color: rgba(108,88,76,1);
-}
-
-.page-title p{
-    font-size: 20px;
-    line-height: 1.8;
-    color: rgba(108,88,76,1);
-}
-
-@keyframes fadeUp{
-    from{
-        opacity: 0;
-        transform: translateY(35px);
-    }
-
-    to{
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* 操作方式區塊 */
-.steps-banner{
-    width: 88%;
-    max-width: 1280px;
-    margin: -15px auto 45px;
-    padding: 26px 30px;
-
-    background: #fefae0;
-    border-radius: 28px;
-    box-shadow: 0 10px 24px rgba(108,88,76,0.12);
-}
-
-.steps-banner h2{
-    text-align: center;
-    font-size: 28px;
-    margin-bottom: 22px;
-    color: rgba(108,88,76,1);
-}
-
-.steps-grid{
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px 22px;
-}
-
-.step-item{
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-
-    font-size: 16px;
-    line-height: 1.65;
-    color: rgba(108,88,76,1);
-}
-
-.step-item span{
-    flex: 0 0 28px;
-    width: 28px;
-    height: 28px;
-
-    display: inline-flex;
     justify-content: center;
     align-items: center;
-
-    border-radius: 50%;
-    background: rgba(108,88,76,1);
-    color: #fefae0;
-    font-size: 15px;
-    font-weight: bold;
-}
-
-/* 主工具區 */
-.trajectory-wrap{
-    width: 88%;
-    max-width: 1280px;
-    margin: 0 auto 70px;
-
-    display: grid;
-    grid-template-columns: 360px 1fr;
-    gap: 28px;
-    align-items: stretch;
-}
-
-/* 左側說明與控制 */
-.tool-panel{
-    background: #fefae0;
-    border-radius: 28px;
-    padding: 28px;
-    box-shadow: 0 10px 24px rgba(108,88,76,0.12);
-}
-
-.tool-panel h2{
-    font-size: 28px;
-    line-height: 1.4;
-    margin-bottom: 18px;
-    color: rgba(108,88,76,1);
-}
-
-.tool-panel p{
-    font-size: 16px;
-    line-height: 1.75;
-    margin-bottom: 20px;
-}
-
-.input-group{
-    margin-bottom: 18px;
-}
-
-.input-group label{
-    display: block;
-    font-weight: bold;
-    margin-bottom: 8px;
-    font-size: 16px;
-}
-
-.input-group input{
-    width: 100%;
-    padding: 12px 14px;
-    border: 2px solid rgba(108,88,76,0.25);
-    border-radius: 14px;
-    background: #fffdf0;
-    color: rgba(108,88,76,1);
-    font-family: "Chiron GoRound TC", sans-serif;
-    font-size: 16px;
-}
-
-.input-group textarea{
-    width: 100%;
-    min-height: 76px;
-    resize: vertical;
-    padding: 12px 14px;
-    border: 2px solid rgba(108,88,76,0.25);
-    border-radius: 14px;
-    background: #fffdf0;
-    color: rgba(108,88,76,1);
-    font-family: "Chiron GoRound TC", sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-}
-
-.hint{
-    background: rgba(169,132,103,0.2);
-    padding: 14px 16px;
-    border-radius: 18px;
-    font-size: 15px;
-    line-height: 1.7;
-    margin: 20px 0;
-}
-
-/* 點的編輯區 */
-.point-editor{
-    display: none;
-    background: rgba(255,253,240,0.95);
-    border: 2px solid rgba(108,88,76,0.18);
-    border-radius: 20px;
-    padding: 18px;
-    margin-top: 20px;
-}
-
-.point-editor h3{
-    font-size: 20px;
-    margin-bottom: 14px;
-    color: rgba(108,88,76,1);
-}
-
-#deletePointBtn{
-    width: 100%;
-    background: #a98467;
-    margin-top: 8px;
-}
-
-#deletePointBtn:hover{
-    background: rgba(108,88,76,1);
-}
-
-/* 按鈕 */
-.btn-group{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 22px;
-}
-
-button{
-    border: none;
-    padding: 13px 14px;
-    border-radius: 18px;
-    font-family: "Chiron GoRound TC", sans-serif;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    background: rgba(108,88,76,1);
-    color: #fefae0;
-    transition: 0.3s ease;
-}
-
-button:hover{
-    background: #a98467;
-    transform: translateY(-3px);
-}
-
-/* 右側畫布區 */
-.canvas-card{
-    background: #fefae0;
-    border-radius: 28px;
-    padding: 30px;
-    box-shadow: 0 10px 24px rgba(108,88,76,0.12);
-}
-
-.canvas-top{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 18px;
-    gap: 20px;
-}
-
-.canvas-top h2{
-    font-size: 30px;
-    color: rgba(108,88,76,1);
-}
-
-.today{
-    font-size: 16px;
-    color: rgba(108,88,76,0.82);
-}
-
-.canvas-box{
-    width: 100%;
-    background: #fffdf0;
-    border-radius: 24px;
-    padding: 18px;
+    padding: 0;
+    margin: 0;
     overflow: hidden;
 }
 
-#lifeCanvas{
+.hero-tree img {
     width: 100%;
-    height: 620px;
+    height: 320px;
+    object-fit: cover;
+    object-position: center center;
     display: block;
-    border-radius: 20px;
-    background: #fffdf0;
-    cursor: crosshair;
-    touch-action: none;
+    border-radius: 0;
+    box-shadow: none;
 }
 
-/* 下面提醒 */
-.note{
-    width: 88%;
-    max-width: 1280px;
-    margin: -35px auto 60px;
-    padding: 22px 28px;
-    border-radius: 24px;
-    background: rgba(169,132,103,0.18);
-    line-height: 1.8;
-    font-size: 17px;
+/* ========================================
+   全站生命樹探索進度
+======================================== */
+
+.p5-page .life-progress {
+    width: 84%;
+    max-width: 1180px;
+    margin: 16px auto 0;
+    padding: 14px 24px;
+    border-radius: 18px;
+    background: rgba(254, 250, 224, 0.86);
+    border: 1px solid rgba(169, 132, 103, 0.16);
+    box-shadow: 0 4px 12px rgba(108, 88, 76, 0.06);
 }
 
-/* footer */
-footer{
-    clear: both;
+/* ========================================
+   全頁共同內容寬度
+
+   說明區、生命軌跡圖、編輯區
+   全部使用相同的左右邊界
+======================================== */
+
+.p5-content {
+    width: 96%;
+    max-width: none;
+    margin: 18px auto 40px;
+}
+
+/* ========================================
+   生命軌跡引導與操作方式
+   左右合併為同一個區塊
+======================================== */
+
+.trajectory-intro {
     width: 100%;
-    padding: 25px 40px;
+    margin: 0 0 18px;
+    padding: 20px 32px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+
+    align-items: center;
+    gap: 24px;
+
+    background: rgba(254, 250, 224, 0.86);
+    border: 1px solid rgba(169, 132, 103, 0.18);
+    border-radius: 20px;
+
+    color: #6c584c;
+    box-shadow: 0 5px 18px rgba(108, 88, 76, 0.06);
+}
+
+/* ========================================
+   左側：生命樹故事引導
+======================================== */
+
+.intro-story {
+    min-width: 0;
+    padding: 10px 20px;
     text-align: center;
-    color: rgba(108,88,76,1);
-    font-weight: bold;
+}
+
+.intro-story h1 {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 16px;
+    letter-spacing: 0.3px;
+    color: #6c584c;
+}
+
+.intro-story p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+    letter-spacing: 0;
+    color: #6c584c;
+}
+
+.intro-story .trajectory-note {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 12px;
+    margin-bottom: 0;
+    color: #887768;
+}
+
+/* ========================================
+   右側：繪圖操作方式
+======================================== */
+
+.intro-steps {
+    min-width: 0;
+    padding: 4px 0 4px 36px;
+    border-left: 1px solid rgba(169, 132, 103, 0.3);
+}
+
+.intro-steps h2 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 12px;
+    color: #6c584c;
+}
+
+/* 六個步驟由上往下直排 */
+
+.steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.steps-list .step-item {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 0;
+    margin: 0;
+}
+
+/* 數字圓圈 */
+
+.steps-list .step-item span {
+    width: 27px;
+    height: 27px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #87986a;
+    color: #ffffff;
+
+    border-radius: 50%;
+
     font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* 步驟文字 */
+
+.steps-list .step-item p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #6c584c;
+
+    padding: 0;
+    margin: 0;
+
+    letter-spacing: 0;
+}
+
+/* ========================================
+   生命軌跡主要操作區
+======================================== */
+
+.trajectory-wrap {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 18px;
+}
+
+/* ========================================
+   生命軌跡繪圖卡片
+======================================== */
+
+.canvas-card {
+    width: 100%;
+    min-width: 0;
+
+    padding: 20px;
+
+    background: #ffffff;
+    border: 1px solid rgba(169, 132, 103, 0.18);
+    border-radius: 20px;
+
+    box-shadow: 0 5px 18px rgba(108, 88, 76, 0.08);
+}
+
+.canvas-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 12px;
+}
+
+.canvas-top h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #6c584c;
+}
+
+.today {
+    font-size: 15px;
+    color: #887768;
+}
+
+/* ========================================
+   滿版繪圖畫布
+======================================== */
+
+.canvas-box {
+    width: 100%;
+    height: clamp(420px, 58vh, 680px);
+
+    position: relative;
+    overflow: hidden;
+
+    background: #fffdf0;
+    border-radius: 12px;
+}
+
+#lifeCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    touch-action: none;
+    cursor: crosshair;
+}
+
+/* ========================================
+   下方填寫與編輯區
+======================================== */
+
+.tool-panel {
+    width: 100%;
+    min-width: 0;
+    padding: 24px 28px;
+
+    background: rgba(254, 250, 224, 0.9);
+    border: 1px solid rgba(169, 132, 103, 0.18);
+    border-radius: 20px;
+
+    box-shadow: 0 5px 18px rgba(108, 88, 76, 0.08);
+}
+
+.tool-panel h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #6c584c;
+    margin-bottom: 8px;
+}
+
+.tool-panel > p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #6c584c;
+    margin-bottom: 16px;
+}
+
+/* ========================================
+   基本資料
+======================================== */
+
+.basic-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* 輸入框 */
+
+.input-group {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    margin-bottom: 12px;
+}
+
+.input-group label {
+    font-size: 16px;
+    color: #6c584c;
+    font-weight: 600;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+
+    border: 1px solid #d7cbb8;
+    border-radius: 10px;
+    background: #ffffff;
+
+    color: #6c584c;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.6;
+
+    outline: none;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: #87986a;
+    box-shadow: 0 0 0 3px rgba(135, 152, 106, 0.12);
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+    color: #a4988b;
+}
+
+.input-group textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+/* ========================================
+   生命事件編輯
+======================================== */
+
+.point-editor {
+    margin: 10px 0 20px;
+    padding: 18px;
+
+    border-radius: 15px;
+    border: 1px solid #ded5c3;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.point-editor h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #6c584c;
+}
+
+.event-info {
+    display: grid;
+    grid-template-columns: minmax(140px, 1fr) minmax(0, 4fr);
+    gap: 18px;
+    align-items: start;
+}
+
+/* 移除事件點 */
+
+#deletePointBtn {
+    padding: 9px 16px;
+
+    border-radius: 10px;
+    border: 1px solid #dbb9ad;
+
+    background: #f1dfd7;
+    color: #926152;
+
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#deletePointBtn:hover {
+    background: #eacdc1;
+}
+
+#deletePointBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   繪圖工具按鈕
+======================================== */
+
+.btn-group {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.btn-group button {
+    width: 100%;
+    padding: 13px 10px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #e8dfcc;
+    color: #6c584c;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-group button:hover {
+    background: #dcd0b7;
+}
+
+/* 暫存按鈕 */
+
+#saveBtn {
+    background: #79895e;
+    color: #ffffff;
+}
+
+#saveBtn:hover {
+    background: #65764c;
+}
+
+/* ========================================
+   自動暫存狀態
+======================================== */
+
+.save-status {
+    color: #65764c;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 12px 0 0;
+}
+
+.save-status:empty {
+    display: none;
+}
+
+/* ========================================
+   個人紀錄提醒
+======================================== */
+
+.storage-notice {
+    width: 100%;
+    margin: 16px 0;
+    padding: 12px 20px;
+
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+
+    color: #65764c;
+    background: #e9eddf;
+
+    border: 1px solid #d5dfc7;
+    border-radius: 12px;
+}
+
+/* ========================================
+   生命樹旅程：下一站
+======================================== */
+
+.journey-actions {
+    width: 100%;
+    margin: 24px auto 10px;
+    padding: 18px 20px;
+
+    text-align: center;
+}
+
+.journey-actions h2 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #6c584c;
+    margin-bottom: 12px;
+}
+
+.journey-actions p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #6c584c;
+    margin-bottom: 18px;
+}
+
+.journey-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.journey-buttons .life-button {
+    border-radius: 25px;
+}
+
+/* ========================================
+   平板版
+======================================== */
+
+@media screen and (max-width: 1100px) {
+
+    /* Hero */
+
+    .hero-tree img {
+        height: 280px;
+    }
+
+    /* 探索進度 */
+
+    .p5-page .life-progress {
+        width: 88%;
+        margin-top: 14px;
+    }
+
+    /* 共同內容區 */
+
+    .p5-content {
+        width: 96%;
+        margin-top: 16px;
+    }
+
+    /* 生命軌跡說明 */
+
+    .trajectory-intro {
+        padding: 20px 24px;
+        gap: 20px;
+    }
+
+    .intro-story {
+        padding: 10px 12px;
+    }
+
+    .intro-story h1 {
+        font-size: 26px;
+    }
+
+    .intro-story p {
+        font-size: 16px;
+    }
+
+    .intro-steps {
+        padding-left: 24px;
+    }
+
+    .intro-steps h2 {
+        font-size: 19px;
+    }
+
+    .steps-list .step-item p {
+        font-size: 15px;
+    }
+
+    /* 繪圖區 */
+
+    .canvas-box {
+        height: 480px;
+    }
+
+    /* 按鈕 */
+
+    .btn-group {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+/* ========================================
+   手機版
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    /* Hero */
+
+    .hero-tree img {
+        height: 190px;
+    }
+
+    /* 探索進度 */
+
+    .p5-page .life-progress {
+        width: 90%;
+        margin-top: 12px;
+        padding: 12px 16px;
+        border-radius: 14px;
+    }
+
+    /* 共同內容區 */
+
+    .p5-content {
+        width: 96%;
+        margin: 14px auto 30px;
+    }
+
+    /* 說明區改成上下排列 */
+
+    .trajectory-intro {
+        width: 100%;
+        grid-template-columns: 1fr;
+
+        margin: 0 0 14px;
+        padding: 18px;
+        gap: 16px;
+
+        border-radius: 16px;
+    }
+
+    /* 生命樹故事 */
+
+    .intro-story {
+        padding: 4px 0;
+    }
+
+    .intro-story h1 {
+        font-size: 24px;
+        margin-bottom: 12px;
+    }
+
+    .intro-story p {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 8px;
+    }
+
+    .intro-story .trajectory-note {
+        font-size: 14px;
+        margin-top: 10px;
+    }
+
+    /* 繪圖操作方式 */
+
+    .intro-steps {
+        border-left: none;
+        border-top: 1px solid rgba(169, 132, 103, 0.3);
+
+        padding: 16px 0 0;
+    }
+
+    .intro-steps h2 {
+        font-size: 19px;
+        margin-bottom: 12px;
+    }
+
+    .steps-list {
+        gap: 9px;
+    }
+
+    .steps-list .step-item {
+        gap: 10px;
+    }
+
+    .steps-list .step-item span {
+        width: 26px;
+        height: 26px;
+        font-size: 13px;
+    }
+
+    .steps-list .step-item p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    /* 生命軌跡繪圖區 */
+
+    .trajectory-wrap {
+        gap: 14px;
+    }
+
+    .canvas-card {
+        padding: 10px;
+        border-radius: 14px;
+    }
+
+    .canvas-top {
+        flex-wrap: wrap;
+    }
+
+    .canvas-top h2 {
+        font-size: 20px;
+    }
+
+    .today {
+        font-size: 12px;
+    }
+
+    .canvas-box {
+        height: 360px;
+        border-radius: 8px;
+    }
+
+    /* 填寫與編輯區 */
+
+    .tool-panel {
+        padding: 18px 14px;
+        border-radius: 14px;
+    }
+
+    .tool-panel h2 {
+        font-size: 20px;
+    }
+
+    .tool-panel > p {
+        font-size: 14px;
+    }
+
+    .basic-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .event-info {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .point-editor {
+        padding: 14px;
+    }
+
+    /* 操作按鈕 */
+
+    .btn-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .btn-group button {
+        font-size: 14px;
+        padding: 12px 8px;
+    }
+
+    /* 暫存提醒 */
+
+    .storage-notice {
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+
+    .save-status {
+        font-size: 14px;
+    }
+
+    /* 下一站 */
+
+    .journey-actions {
+        margin-top: 18px;
+        padding: 14px 10px;
+    }
+
+    .journey-actions h2 {
+        font-size: 21px;
+    }
+
+    .journey-actions p {
+        font-size: 15px;
+    }
+
+}
+
+/* ========================================
+   小尺寸手機
+======================================== */
+
+@media screen and (max-width: 480px) {
+
+    .basic-info {
+        grid-template-columns: 1fr;
+    }
+
+    .journey-buttons {
+        flex-direction: column;
+    }
+
+    .journey-buttons .life-button {
+        width: 100%;
+        max-width: 320px;
+    }
+
+}
+
+/* ========================================
+   生命軌跡引導：收合式說明區
+======================================== */
+
+.trajectory-guide {
+    width: 100%;
+    margin: 0 0 18px;
+
+    background: rgba(254, 250, 224, 0.86);
+    border: 1px solid rgba(169, 132, 103, 0.18);
+    border-radius: 20px;
+
+    box-shadow: 0 5px 18px rgba(108, 88, 76, 0.06);
+    overflow: hidden;
+}
+
+/* ========================================
+   收合時顯示的標題
+======================================== */
+
+.guide-summary {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 18px 55px;
+
+    color: #6c584c;
+    cursor: pointer;
+    list-style: none;
+
+    transition: background 0.3s ease;
+}
+
+/* 移除瀏覽器預設箭頭 */
+
+.guide-summary::-webkit-details-marker {
+    display: none;
+}
+
+.guide-summary::marker {
+    content: "";
+}
+
+/* 滑鼠移入效果 */
+
+.guide-summary:hover {
+    background: rgba(169, 132, 103, 0.08);
+}
+
+.guide-summary:focus-visible {
+    outline: 2px solid #79895e;
+    outline-offset: -4px;
+}
+
+/* 標題文字 */
+
+.guide-heading {
+    width: 100%;
+    text-align: center;
+}
+
+.guide-heading h1 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 5px;
+    letter-spacing: 0.3px;
+}
+
+.guide-heading p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #887768;
+    margin: 0;
+}
+
+/* ========================================
+   右側展開箭頭
+======================================== */
+
+.guide-arrow {
+    position: absolute;
+    right: 28px;
+    top: 50%;
+
+    width: 12px;
+    height: 12px;
+
+    border-right: 2px solid #6c584c;
+    border-bottom: 2px solid #6c584c;
+
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform 0.3s ease;
+}
+
+/* 展開後箭頭朝上 */
+
+.trajectory-guide[open] .guide-arrow {
+    transform: translateY(-30%) rotate(225deg);
+}
+
+/* 展開後增加細分隔線 */
+
+.trajectory-guide[open] .guide-summary {
+    border-bottom: 1px solid rgba(169, 132, 103, 0.2);
+}
+
+/* ========================================
+   展開後的內容
+======================================== */
+
+.trajectory-guide .trajectory-intro {
+    width: 100%;
+    margin: 0;
+    padding: 20px 32px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+
+    align-items: center;
+    gap: 24px;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* 左側引導文字 */
+
+.trajectory-guide .intro-story {
+    padding: 10px 20px;
+    text-align: center;
+}
+
+.trajectory-guide .intro-story p {
+    font-size: 17px;
     line-height: 1.8;
 }
 
-/* 平板 */
-@media only screen and (max-width: 1100px){
-    nav a{
-        padding: 20px 16px;
-        font-size: 0.92em;
-    }
-
-    .trajectory-wrap{
-        grid-template-columns: 1fr;
-    }
-
-    #lifeCanvas{
-        height: 560px;
-    }
+.trajectory-guide .intro-story .trajectory-note {
+    font-size: 15px;
+    color: #887768;
 }
 
-/* 手機版 */
-@media only screen and (max-width: 768px){
+/* 右側操作說明 */
 
-    header{
-        height: auto;
-        min-height: 90px;
-        align-items: center;
-        background: rgba(240,234,210,1);
+.trajectory-guide .intro-steps {
+    padding: 4px 0 4px 36px;
+    border-left: 1px solid rgba(169, 132, 103, 0.3);
+}
+
+/* ========================================
+   平板版
+======================================== */
+
+@media screen and (max-width: 1100px) {
+
+    .guide-heading h1 {
+        font-size: 26px;
     }
 
-    .logo{
-        width: 70px;
+    .trajectory-guide .trajectory-intro {
+        padding: 20px 24px;
+        gap: 18px;
     }
 
-    .nav-btn{
-        display: block;
-        padding: 25px 30px;
-        font-size: 36px;
-        color: rgba(108,88,76,1);
-        cursor: pointer;
-        font-weight: bold;
-        line-height: 1;
+    .trajectory-guide .intro-steps {
+        padding-left: 24px;
     }
 
-    nav{
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        padding: 0;
-        background: rgba(240,234,210,1);
-        text-align: center;
+}
+
+/* ========================================
+   手機版
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    .trajectory-guide {
+        border-radius: 16px;
+        margin-bottom: 14px;
     }
 
-    nav a{
-        display: block;
-        padding: 18px 0;
-        font-size: 1.1em;
-        border-top: 1px solid rgba(108,88,76,0.25);
+    .guide-summary {
+        padding: 16px 36px;
     }
 
-    #nav-toggle:checked ~ nav{
-        display: block;
+    .guide-heading h1 {
+        font-size: 22px;
     }
 
-    .page-title{
-        width: 88%;
-        margin-top: 110px;
-        padding: 28px 24px;
+    .guide-heading p {
+        font-size: 14px;
     }
 
-    .page-title h1{
-        font-size: 30px;
+    .guide-arrow {
+        right: 18px;
+        width: 10px;
+        height: 10px;
     }
 
-    .page-title p{
-        font-size: 15px;
-    }
-
-    .steps-banner{
-        width: 88%;
-        margin: -20px auto 35px;
-        padding: 22px 20px;
-    }
-
-    .steps-banner h2{
-        font-size: 24px;
-    }
-
-    .steps-grid{
+    .trajectory-guide .trajectory-intro {
         grid-template-columns: 1fr;
-        gap: 12px;
+        padding: 18px;
+        gap: 16px;
     }
 
-    .step-item{
+    .trajectory-guide .intro-story {
+        padding: 4px 0;
+    }
+
+    .trajectory-guide .intro-story p {
         font-size: 15px;
     }
 
-    .trajectory-wrap{
-        width: 90%;
-        gap: 24px;
+    .trajectory-guide .intro-story .trajectory-note {
+        font-size: 14px;
     }
 
-    .tool-panel,
-    .canvas-card{
-        padding: 22px;
+    .trajectory-guide .intro-steps {
+        padding: 16px 0 0;
+        border-left: none;
+        border-top: 1px solid rgba(169, 132, 103, 0.3);
     }
 
-    .canvas-top{
-        display: block;
-    }
+}
+/* 探索進度與生命軌跡區塊等寬 */
 
-    .canvas-top h2{
-        font-size: 24px;
-        margin-bottom: 6px;
-    }
-
-    #lifeCanvas{
-        height: 460px;
-    }
-
-    .btn-group{
-        grid-template-columns: 1fr;
-    }
-
-    .note{
-        width: 90%;
-        font-size: 15px;
-    }
+.p5-page .life-progress,
+.p5-content {
+    width: 96%;
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
 }

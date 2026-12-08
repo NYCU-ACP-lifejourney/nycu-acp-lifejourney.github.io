@@ -1,434 +1,1243 @@
-@import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap');
 
-/* 基本設定 */
-*{
+/* ========================================
+   P6｜聽聽生命故事
+
+   Header、NAV、Logo、Footer
+   由 common.css 統一管理
+======================================== */
+
+.p6-page {
+    width: 100%;
+    min-height: 100vh;
+    padding-top: var(--header-height, 100px);
+}
+
+/* ========================================
+   Hero 主題圖片
+======================================== */
+
+.hero-tree {
+    width: 100%;
+    background: #f0ead2;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     padding: 0;
     margin: 0;
-    box-sizing: border-box;
+
+    overflow: hidden;
 }
 
-body{
-    font-family: "Chiron GoRound TC", sans-serif;
-    font-size: 1.2rem;
-    background: #f0ead2;
-    color: rgba(108,88,76,1);
-}
-
-/* header */
-header{
-    position: fixed;
-    top: 0;
+.hero-tree img {
     width: 100%;
-    height: 100px;
-    z-index: 1000;
+    height: 320px;
+
+    object-fit: cover;
+    object-position: center center;
+
+    display: block;
+
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* ========================================
+   生命樹探索進度
+======================================== */
+
+.p6-page .life-progress {
+    width: 96%;
+    max-width: none;
+
+    margin: 16px auto 0;
+    padding: 14px 24px;
+
+    background: rgba(254, 250, 224, 0.86);
+
+    border: 1px solid rgba(169, 132, 103, 0.16);
+    border-radius: 18px;
+
+    box-shadow: 0 4px 12px rgba(108, 88, 76, 0.06);
+}
+
+/* ========================================
+   全頁內容寬度
+======================================== */
+
+.p6-content {
+    width: 96%;
+    max-width: none;
+
+    margin: 18px auto 20px;
+}
+
+/* ========================================
+   收合式操作說明
+======================================== */
+
+.story-guide {
+    width: 100%;
+    margin: 0 0 18px;
+
+    background: rgba(254, 250, 224, 0.86);
+
+    border: 1px solid rgba(169, 132, 103, 0.18);
+    border-radius: 20px;
+
+    box-shadow: 0 5px 18px rgba(108, 88, 76, 0.06);
+
+    overflow: hidden;
+}
+
+.guide-summary {
+    position: relative;
 
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
 
-    background: rgb(247,252,236);
+    padding: 18px 55px;
+
+    color: #6c584c;
+
+    cursor: pointer;
+    list-style: none;
+
+    transition: background 0.3s ease;
 }
 
-.logo{
-    width: 70px;
-    background: none;
-    margin-left: 0;
-}
-
-.logo img{
-    width: 100%;
-    display: block;
-}
-
-/* nav */
-nav{
-    flex: 1;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 24px;
-
-    padding-right: 36px;
-    background: none;
-
-    white-space: nowrap;
-}
-
-nav a{
-    display: block;
-    padding: 0;
-    text-decoration: none;
-    color: rgba(108,88,76,1);
-    font-weight: bold;
-    font-size: 1.05em;
-    transition: transform 0.3s ease;
-    background: none;
-}
-nav a:hover{
-    text-decoration: underline;
-    color: rgba(108,88,76,1);
-    font-weight: 800;
-    transform: scale(1.08);
-    background: none;
-}
-
-#nav-toggle{
+.guide-summary::-webkit-details-marker {
     display: none;
 }
 
-.nav-btn{
-    display: none;
+.guide-summary::marker {
+    content: "";
 }
 
-/* 頁面標題 */
-.page-title{
-    width: 78%;
-    max-width: 1200px;
-    margin: 125px auto 35px;
+.guide-summary:hover {
+    background: rgba(169, 132, 103, 0.08);
+}
+
+.guide-summary:focus-visible {
+    outline: 2px solid #79895e;
+    outline-offset: -4px;
+}
+
+.guide-heading {
+    width: 100%;
     text-align: center;
-
-    background: rgba(108,88,76,0.52);
-    padding: 34px 58px;
-    border-radius: 32px;
-
-    animation: fadeUp 1.5s ease-out forwards;
-    opacity: 0;
 }
 
-.page-title h1{
-    margin-bottom: 16px;
-    font-size: 42px;
-    color: rgba(108,88,76,1);
-}
-
-.page-title p{
-    font-size: 20px;
-    line-height: 1.8;
-    color: rgba(108,88,76,1);
-}
-
-@keyframes fadeUp{
-    from{
-        opacity: 0;
-        transform: translateY(35px);
-    }
-
-    to{
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* 填寫提醒 */
-.privacy-note{
-    width: 88%;
-    max-width: 1280px;
-    margin: 0 auto 40px;
-    padding: 24px 30px;
-
-    background: #fefae0;
-    border-radius: 28px;
-    box-shadow: 0 10px 24px rgba(108,88,76,0.12);
-}
-
-.privacy-note h2{
-    text-align: center;
+.guide-heading h1 {
     font-size: 28px;
-    margin-bottom: 14px;
-    color: rgba(108,88,76,1);
+    font-weight: 700;
+    line-height: 1.4;
+
+    margin: 0 0 5px;
+
+    letter-spacing: 0.3px;
+    color: #6c584c;
 }
 
-.privacy-note p{
-    font-size: 16px;
-    line-height: 1.8;
-    text-align: center;
+.guide-heading p {
+    font-size: 15px;
+    line-height: 1.6;
+
+    color: #887768;
+    margin: 0;
 }
 
-/* 主版面 */
-.story-layout{
-    width: 88%;
-    max-width: 1280px;
-    margin: 0 auto 70px;
+/* 展開與收合文字 */
+
+.guide-open-text {
+    display: none;
+}
+
+.story-guide[open] .guide-open-text {
+    display: block;
+}
+
+.story-guide[open] .guide-closed-text {
+    display: none;
+}
+
+/* 右側箭頭 */
+
+.guide-arrow {
+    position: absolute;
+
+    right: 28px;
+    top: 50%;
+
+    width: 12px;
+    height: 12px;
+
+    border-right: 2px solid #6c584c;
+    border-bottom: 2px solid #6c584c;
+
+    transform: translateY(-70%) rotate(45deg);
+
+    transition: transform 0.3s ease;
+}
+
+.story-guide[open] .guide-arrow {
+    transform: translateY(-30%) rotate(225deg);
+}
+
+.story-guide[open] .guide-summary {
+    border-bottom:
+        1px solid rgba(169, 132, 103, 0.2);
+}
+
+/* ========================================
+   展開後的左右操作說明
+======================================== */
+
+.story-intro {
+    width: 100%;
+    padding: 20px 32px;
 
     display: grid;
-    grid-template-columns: 420px 1fr;
-    gap: 28px;
-    align-items: start;
+
+    grid-template-columns:
+        minmax(0, 55fr)
+        minmax(0, 45fr);
+
+    align-items: center;
+
+    gap: 24px;
 }
 
-/* 左側 SurveyCake 問卷區 */
-.survey-form{
-    background: #fefae0;
-    border-radius: 28px;
-    padding: 28px;
-    box-shadow: 0 10px 24px rgba(108,88,76,0.12);
+.intro-story {
+    min-width: 0;
+
+    padding: 10px 20px;
+
+    text-align: center;
+    color: #6c584c;
 }
 
-.survey-form h2{
-    font-size: 28px;
+.intro-story h2 {
+    font-size: 24px;
+    font-weight: 700;
     line-height: 1.4;
+
     margin-bottom: 16px;
 }
 
-.survey-form p{
-    font-size: 16px;
-    line-height: 1.75;
-    margin-bottom: 20px;
+.intro-story p {
+    font-size: 17px;
+    line-height: 1.8;
+
+    margin-bottom: 10px;
 }
 
-.survey-box{
-    width: 100%;
-    overflow: hidden;
-    border-radius: 20px;
-    background: #fffdf0;
-}
-
-.survey-box iframe{
-    display: block;
-    width: 100%;
-    min-height: 600px;
-    border-radius: 20px;
-}
-
-.hint{
-    background: rgba(169,132,103,0.2);
-    padding: 14px 16px;
-    border-radius: 18px;
+.intro-story .story-note {
     font-size: 15px;
     line-height: 1.7;
-    margin-top: 20px;
+
+    color: #887768;
+
+    margin-top: 12px;
+    margin-bottom: 0;
 }
 
-/* 故事牆 */
-.story-wall{
-    background: #fefae0;
-    border-radius: 28px;
-    padding: 30px;
-    box-shadow: 0 10px 24px rgba(108,88,76,0.12);
+.intro-steps {
+    min-width: 0;
+
+    padding: 4px 0 4px 36px;
+
+    border-left:
+        1px solid rgba(169, 132, 103, 0.3);
 }
 
-.wall-top{
+.intro-steps h2 {
+    font-size: 20px;
+    font-weight: 700;
+
+    margin-bottom: 12px;
+
+    color: #6c584c;
+}
+
+.steps-list {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.step-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+}
+
+.step-item span {
+    width: 27px;
+    height: 27px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
     align-items: center;
-    gap: 18px;
-    margin-bottom: 24px;
+
+    background: #87986a;
+    color: #ffffff;
+
+    border-radius: 50%;
+
+    font-size: 14px;
+    font-weight: 700;
 }
 
-.wall-top h2{
-    font-size: 30px;
-    color: rgba(108,88,76,1);
+.step-item p {
+    font-size: 15px;
+    line-height: 1.8;
+
+    margin: 0;
+
+    color: #6c584c;
 }
 
-.story-grid{
+/* ========================================
+   主要內容配置
+   左側表單 35%
+   右側故事牆 65%
+======================================== */
+
+.story-layout {
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
+
+    grid-template-columns:
+        minmax(0, 35fr)
+        minmax(0, 65fr);
+
+    grid-template-areas: "form wall";
+
+    align-items: start;
+
+    gap: 18px;
 }
 
-/* 單張故事卡 */
-.story-card{
-    position: relative;
-    background: #fffdf0;
-    border-radius: 24px;
+/* ========================================
+   左側個人填寫區
+======================================== */
+
+.story-form-panel {
+    grid-area: form;
+
+    width: 100%;
+    min-width: 0;
+
     padding: 24px;
+
+    background: rgba(254, 250, 224, 0.9);
+
+    border: 1px solid rgba(169, 132, 103, 0.18);
+    border-radius: 20px;
+
+    box-shadow: 0 5px 18px rgba(108, 88, 76, 0.08);
+}
+
+.form-heading {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+
+    border-bottom:
+        1px solid rgba(169, 132, 103, 0.2);
+}
+
+.form-heading h2 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    color: #6c584c;
+
+    margin-bottom: 10px;
+}
+
+.form-heading p {
+    font-size: 16px;
+    line-height: 1.75;
+
+    color: #6c584c;
+
+    margin-bottom: 8px;
+}
+
+.form-heading p:last-child {
+    margin-bottom: 0;
+}
+
+/* ========================================
+   個人資料輸入欄位
+======================================== */
+
+.input-group {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.6;
+
+    color: #6c584c;
+}
+
+.optional {
+    font-size: 14px;
+    font-weight: 400;
+
+    color: #887768;
+}
+
+.input-group input,
+.input-group textarea {
+    display: block;
+
+    width: 100%;
+
+    padding: 11px 14px;
+
+    background: #ffffff;
+    color: #6c584c;
+
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.75;
+
+    border: 1px solid #d7cbb8;
+    border-radius: 12px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: #87986a;
+
+    box-shadow:
+        0 0 0 3px rgba(135, 152, 106, 0.12);
+}
+
+.input-group textarea {
+    min-height: 110px;
+
+    resize: vertical;
+}
+
+#storyReason {
+    height: 125px;
+}
+
+#storyReflection {
+    height: 145px;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+    color: #948678;
+}
+
+.field-hint {
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: #887768;
+}
+
+.character-count {
+    font-size: 12px;
+    text-align: right;
+
+    color: #887768;
+}
+
+/* ========================================
+   故事公開分享意願
+======================================== */
+
+.consent-group {
+    min-width: 0;
+
+    margin-top: 4px;
+    padding: 16px;
+
+    border: 1px solid rgba(169, 132, 103, 0.24);
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.consent-group legend {
+    max-width: 100%;
+
+    padding: 0 6px;
+
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.6;
+
+    color: #6c584c;
+}
+
+/* 公開分享說明 */
+
+.consent-notice {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+
+    background: #e9eddf;
+
+    border: 1px solid #d5dfc7;
+    border-radius: 10px;
+
+    color: #65764c;
+}
+
+.consent-notice h3 {
+    font-size: 15px;
+    font-weight: 700;
+
+    margin-bottom: 6px;
+}
+
+.consent-notice p {
+    font-size: 14px;
+    line-height: 1.75;
+
+    margin-bottom: 6px;
+}
+
+.consent-notice p:last-child {
+    margin-bottom: 0;
+}
+
+/* 公開分享單選題 */
+
+.consent-option {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin-bottom: 8px;
+    padding: 12px;
+
+    background: rgba(255, 255, 255, 0.65);
+
+    border: 1px solid #ded5c3;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.consent-option:hover {
+    background: #f3f5eb;
+    border-color: #a7b295;
+}
+
+.consent-option:has(input:checked) {
+    background: #e9eddf;
+    border-color: #87986a;
+}
+
+.consent-option input {
+    width: 19px;
+    height: 19px;
+
+    margin-top: 3px;
+
+    flex-shrink: 0;
+
+    accent-color: #79895e;
+
+    cursor: pointer;
+}
+
+.consent-option span {
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: #6c584c;
+}
+
+.consent-reminder {
+    font-size: 13px;
+    line-height: 1.7;
+
+    color: #887768;
+
+    margin-top: 10px;
+}
+
+/* ========================================
+   清除及暫存按鈕
+======================================== */
+
+.form-buttons {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 2fr);
+
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+.form-buttons .life-button {
+    width: 100%;
+
+    padding: 12px 10px;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    border-radius: 16px;
+}
+
+/* 僅在有儲存訊息時顯示 */
+
+.save-status {
+    color: #65764c;
+
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin: 10px 0 0;
+}
+
+.save-status:empty {
+    display: none;
+}
+
+.save-status.is-error {
+    color: #98644e;
+}
+
+/* ========================================
+   右側 ACP 生命故事牆
+======================================== */
+
+.story-wall {
+    grid-area: wall;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 24px;
+
+    background: rgba(254, 250, 224, 0.9);
+
+    border: 1px solid rgba(169, 132, 103, 0.18);
+    border-radius: 20px;
+
+    box-shadow: 0 5px 18px rgba(108, 88, 76, 0.08);
+}
+
+.wall-top {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+
+    border-bottom:
+        1px solid rgba(169, 132, 103, 0.2);
+}
+
+.wall-top h2 {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    color: #6c584c;
+
+    margin-bottom: 8px;
+}
+
+.wall-top p {
+    font-size: 16px;
+    line-height: 1.7;
+
+    color: #887768;
+}
+
+.wall-notice {
+    padding: 12px 16px;
+
+    margin-bottom: 18px;
+
+    background: rgba(169, 132, 103, 0.1);
+
+    border-radius: 12px;
+
+    font-size: 15px;
+    line-height: 1.75;
+
+    color: #6c584c;
+}
+
+/* ========================================
+   生命故事卡片
+======================================== */
+
+.story-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 18px;
+}
+
+.story-card {
+    position: relative;
+
+    min-width: 0;
     min-height: 210px;
-    box-shadow: 0 8px 20px rgba(108,88,76,0.10);
-    border: 2px solid rgba(108,88,76,0.08);
+
+    padding: 24px;
 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+
+    background: #fffdf0;
+
+    border: 1px solid rgba(108, 88, 76, 0.1);
+    border-radius: 18px;
+
+    box-shadow: 0 5px 14px rgba(108, 88, 76, 0.08);
+
+    overflow-wrap: anywhere;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
-.story-card::before{
+.story-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(108, 88, 76, 0.12);
+}
+
+/* 交錯配色 */
+
+.story-card:nth-child(4n + 1) {
+    background: #eef0e1;
+}
+
+.story-card:nth-child(4n + 2) {
+    background: #fff9e9;
+}
+
+.story-card:nth-child(4n + 3) {
+    background: #f3eadc;
+}
+
+.story-card:nth-child(4n + 4) {
+    background: #edf0e6;
+}
+
+/* 引號裝飾 */
+
+.story-card::before {
     content: "“";
+
     position: absolute;
+
     top: 6px;
     left: 18px;
+
     font-size: 76px;
-    line-height: 1;
-    color: rgba(169,132,103,0.22);
     font-weight: bold;
+    line-height: 1;
+
+    color: rgba(169, 132, 103, 0.22);
+
+    pointer-events: none;
 }
 
-.story-reason{
+/* 思索預立醫療的原因 */
+
+.story-reason {
     position: relative;
     z-index: 1;
+
     display: inline-block;
     align-self: flex-start;
-    background: rgba(169,132,103,0.22);
+
     padding: 7px 14px;
-    border-radius: 30px;
-    font-size: 14px;
-    font-weight: bold;
+
     margin-bottom: 16px;
+
+    background: rgba(135, 152, 106, 0.2);
+
+    color: #59694a;
+
+    border-radius: 16px;
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.7;
+
+    white-space: pre-wrap;
 }
 
-.story-text{
+/* 故事內容 */
+
+.story-text {
     position: relative;
     z-index: 1;
-    font-size: 18px;
-    line-height: 1.8;
-    color: rgba(108,88,76,1);
+
+    flex: 1;
+
+    font-size: 17px;
+    line-height: 1.85;
+
+    color: #6c584c;
+
     margin-bottom: 18px;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
-.story-footer{
+/* 故事作者 */
+
+.story-footer {
     position: relative;
     z-index: 1;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    flex-wrap: wrap;
+
+    gap: 8px 12px;
+
+    padding-top: 12px;
+
+    border-top:
+        1px solid rgba(108, 88, 76, 0.12);
 
     font-size: 14px;
-    color: rgba(108,88,76,0.75);
+    line-height: 1.6;
+
+    color: rgba(108, 88, 76, 0.8);
 }
 
-/* 下面提醒 */
-.note{
-    width: 88%;
-    max-width: 1280px;
-    margin: -35px auto 60px;
-    padding: 22px 28px;
-    border-radius: 24px;
-    background: rgba(169,132,103,0.18);
-    line-height: 1.8;
-    font-size: 17px;
-}
+/* 尚無公開故事時 */
 
-/* footer */
-footer{
-    clear: both;
-    width: 100%;
-    padding: 25px 40px;
+.empty-story {
+    grid-column: 1 / -1;
+
+    padding: 30px 20px;
+
+    background: rgba(255, 255, 255, 0.45);
+
+    border: 1px dashed #c8cdb7;
+    border-radius: 15px;
+
+    color: #887768;
+
     text-align: center;
-    color: rgba(108,88,76,1);
-    font-weight: bold;
-    font-size: 14px;
+
+    font-size: 16px;
     line-height: 1.8;
 }
 
-/* 平板 */
-@media only screen and (max-width: 1100px){
-    nav a{
-        padding: 20px 16px;
-        font-size: 0.92em;
-    }
+/* 故事牆更新提醒 */
 
-    .story-layout{
-        grid-template-columns: 1fr;
-    }
+.wall-bottom {
+    margin-top: 18px;
 
-    .survey-box iframe{
-        min-height: 650px;
-    }
+    padding: 12px 16px;
+
+    background: #e9eddf;
+
+    border-radius: 12px;
+
+    color: #65764c;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    text-align: center;
 }
 
-/* 手機版 */
-@media only screen and (max-width: 768px){
+/* ========================================
+   簡潔版上一站與下一站
+======================================== */
 
-    header{
-        height: auto;
-        min-height: 90px;
-        align-items: center;
-        background: rgba(240,234,210,1);
+.journey-actions {
+    width: 100%;
+
+    margin: 20px auto 0;
+    padding: 10px 0 20px;
+
+    text-align: center;
+}
+
+.journey-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin: 0;
+}
+
+.journey-buttons .life-button {
+    border-radius: 25px;
+}
+
+/* ========================================
+   平板版
+======================================== */
+
+@media screen and (max-width: 1100px) {
+
+    .hero-tree img {
+        height: 280px;
     }
 
-    .logo{
-        width: 70px;
+    .p6-page .life-progress {
+        width: 96%;
+        margin-top: 14px;
     }
 
-    .nav-btn{
-        display: block;
-        padding: 25px 30px;
-        font-size: 36px;
-        color: rgba(108,88,76,1);
-        cursor: pointer;
-        font-weight: bold;
-        line-height: 1;
+    .p6-content {
+        width: 96%;
+        margin-top: 16px;
     }
 
-    nav{
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        padding: 0;
-        background: rgba(240,234,210,1);
-        text-align: center;
+    .guide-heading h1 {
+        font-size: 26px;
     }
 
-    nav a{
-        display: block;
-        padding: 18px 0;
-        font-size: 1.1em;
-        border-top: 1px solid rgba(108,88,76,0.25);
+    .story-intro {
+        padding: 20px 24px;
+        gap: 18px;
     }
 
-    #nav-toggle:checked ~ nav{
-        display: block;
+    .intro-story {
+        padding: 10px 12px;
     }
 
-    .page-title{
-        width: 88%;
-        margin-top: 110px;
-        padding: 28px 24px;
+    .intro-story p {
+        font-size: 16px;
     }
 
-    .page-title h1{
-        font-size: 30px;
+    .intro-steps {
+        padding-left: 24px;
     }
 
-    .page-title p{
-        font-size: 15px;
+    .story-layout {
+        grid-template-columns:
+            minmax(0, 42fr)
+            minmax(0, 58fr);
+
+        gap: 14px;
     }
 
-    .privacy-note{
-        width: 88%;
-        padding: 22px 20px;
+    .story-form-panel,
+    .story-wall {
+        padding: 20px;
     }
 
-    .privacy-note h2{
-        font-size: 24px;
-    }
-
-    .privacy-note p{
-        font-size: 15px;
-        text-align: left;
-    }
-
-    .story-layout{
-        width: 90%;
-        gap: 24px;
-    }
-
-    .survey-form,
-    .story-wall{
-        padding: 22px;
-    }
-
-    .survey-form h2,
-    .wall-top h2{
-        font-size: 24px;
-    }
-
-    .survey-box iframe{
-        min-height: 720px;
-    }
-
-    .wall-top{
-        display: block;
-    }
-
-    .story-grid{
+    .story-grid {
         grid-template-columns: 1fr;
+        gap: 14px;
     }
 
-    .note{
-        width: 90%;
-        font-size: 15px;
+}
+
+/* ========================================
+   手機版
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    .hero-tree img {
+        height: 190px;
     }
+
+    .p6-page .life-progress {
+        width: 96%;
+
+        margin: 12px auto 0;
+        padding: 12px 16px;
+
+        border-radius: 14px;
+    }
+
+    .p6-content {
+        width: 96%;
+
+        margin: 14px auto;
+    }
+
+    /* 收合操作說明 */
+
+    .story-guide {
+        border-radius: 16px;
+        margin-bottom: 14px;
+    }
+
+    .guide-summary {
+        padding: 16px 36px;
+    }
+
+    .guide-heading h1 {
+        font-size: 22px;
+    }
+
+    .guide-heading p {
+        font-size: 14px;
+    }
+
+    .guide-arrow {
+        right: 18px;
+
+        width: 10px;
+        height: 10px;
+    }
+
+    .story-intro {
+        grid-template-columns: 1fr;
+
+        padding: 18px;
+        gap: 16px;
+    }
+
+    .intro-story {
+        padding: 4px 0;
+    }
+
+    .intro-story h2 {
+        font-size: 21px;
+        margin-bottom: 12px;
+    }
+
+    .intro-story p {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    .intro-story .story-note {
+        font-size: 14px;
+    }
+
+    .intro-steps {
+        padding: 16px 0 0;
+
+        border-left: none;
+
+        border-top:
+            1px solid rgba(169, 132, 103, 0.3);
+    }
+
+    .intro-steps h2 {
+        font-size: 19px;
+    }
+
+    .steps-list {
+        gap: 9px;
+    }
+
+    .step-item span {
+        width: 26px;
+        height: 26px;
+
+        font-size: 13px;
+    }
+
+    .step-item p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    /* 手機版先閱讀故事，再填寫 */
+
+    .story-layout {
+        grid-template-columns: 1fr;
+
+        grid-template-areas:
+            "wall"
+            "form";
+
+        gap: 14px;
+    }
+
+    .story-form-panel,
+    .story-wall {
+        padding: 18px;
+
+        border-radius: 16px;
+    }
+
+    .form-heading h2,
+    .wall-top h2 {
+        font-size: 22px;
+    }
+
+    .form-heading p,
+    .wall-top p {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    .wall-notice {
+        font-size: 14px;
+    }
+
+    /* 輸入欄位 */
+
+    .input-group label {
+        font-size: 16px;
+    }
+
+    .input-group input,
+    .input-group textarea {
+        font-size: 16px;
+    }
+
+    /* 公開分享 */
+
+    .consent-group {
+        padding: 14px;
+    }
+
+    .consent-group legend {
+        font-size: 16px;
+    }
+
+    .consent-option span {
+        font-size: 14px;
+    }
+
+    .consent-notice p {
+        font-size: 13px;
+    }
+
+    /* 生命故事卡片 */
+
+    .story-grid {
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+    }
+
+    .story-card {
+        min-height: auto;
+
+        padding: 20px;
+
+        border-radius: 16px;
+    }
+
+    .story-reason {
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    .story-text {
+        font-size: 16px;
+        line-height: 1.85;
+    }
+
+    .story-footer {
+        font-size: 13px;
+    }
+
+    /* 簡潔版頁面結尾 */
+
+    .journey-actions {
+        margin-top: 14px;
+        padding: 8px 0 14px;
+    }
+
+}
+
+/* ========================================
+   小尺寸手機
+======================================== */
+
+@media screen and (max-width: 480px) {
+
+    .story-form-panel,
+    .story-wall {
+        padding: 16px;
+    }
+
+    .form-buttons .life-button {
+        font-size: 14px;
+
+        padding: 12px 8px;
+    }
+
+    .journey-buttons {
+        flex-direction: column;
+    }
+
+    .journey-buttons .life-button {
+        width: 100%;
+        max-width: 340px;
+    }
+
+}
+
+/* ========================================
+   減少不必要的動畫
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .story-card,
+    .guide-summary,
+    .guide-arrow,
+    .consent-option {
+        transition: none;
+    }
+
+    .story-card:hover {
+        transform: none;
+    }
+
 }
